@@ -573,7 +573,7 @@ function updateUI(){
   if(onDone){
     $('tbSub').textContent = '완료 · ' + st.total + '단어';
   } else {
-    $('tbSub').textContent = pi.ord + ' / ' + pi.total;
+    $('tbSub').textContent = '전체 ' + (state.deck[pos] + 1) + ' / ' + N;
   }
   $('tbBarOk').style.width = pctWidth(st.known, st.total);
   $('tbBarRev').style.width = pctWidth(st.review, st.total);

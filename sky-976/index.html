@@ -511,7 +511,7 @@ function wordSlideHTML(si){
   const koCls = w.ko.length > 30 ? ' xlong' : (w.ko.length > 20 ? ' long' : '');
   return '<section class="slide" data-si="'+si+'" data-wi="'+wi+'">'
     + '<article class="card'+(hide?' veiled':'')+'">'
-    + '<div class="card-top"><span class="pill src">'+w.book+'권 Day '+w.day+'</span>'+extraPill+revPill+'</div>'
+    + '<div class="card-top"><span class="pill src">'+(Math.floor(w.i / GROUP) + 1)+'과</span>'+extraPill+revPill+'</div>'
     + '<button class="art-wrap" type="button" data-act="speak" aria-label="단어 소리 듣기"><div class="art">'+ILL[w.ill].svg+'</div></button>'
     + '<div class="word-row"><button class="word-btn" type="button" data-act="speak"><span class="word" style="--wsize:'+wordFontSize(w.w)+'px">'+esc(w.w)+'</span></button>'
     + '<button class="speak-btn" type="button" data-act="speak" aria-label="발음 듣기">'+speakerSvg()+'</button></div>'
@@ -605,7 +605,7 @@ function updateUI(){
   if(onDone){
     $('tbSub').textContent = '완료 · ' + st.total + '단어';
   } else {
-    $('tbSub').textContent = pi.ord + ' / ' + pi.total;
+    $('tbSub').textContent = '전체 ' + (state.deck[pos] + 1) + ' / ' + N;
   }
   $('tbBarOk').style.width = pctWidth(st.known, st.total);
   $('tbBarRev').style.width = pctWidth(st.review, st.total);
