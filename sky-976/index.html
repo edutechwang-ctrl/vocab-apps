@@ -320,7 +320,7 @@ button:active{ transform:scale(.975); }
 
   <header class="topbar">
     <button class="tb-btn" id="btnMenu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>과 선택</span></button>
-    <div class="tb-title"><b id="tbTitle">전체 976</b><small id="tbSub"></small></div>
+    <div class="tb-title"><b id="tbTitle">1과(1~90)</b><small id="tbSub"></small></div>
     <button class="tb-btn" id="btnStatus" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>현황</span></button>
     <div class="tb-bar" id="tbBar" aria-hidden="true"><i class="p-ok" id="tbBarOk"></i><i class="p-rev" id="tbBarRev"></i></div>
   </header>
@@ -385,23 +385,26 @@ const WORDS = DATA.words;
 const ILL = DATA.ill;
 const N = WORDS.length;
 const PFX = 'sky_vocab_';
-const GROUP = 90;                                  // 90단어씩 과(세트)로 나누는 단위
+const GROUP = 90;                                  // 90단어씩 과(세트)로 나누는 단위 — 유일한 학습 단위
 const NGROUP = Math.ceil(N / GROUP);               // 976 → 11개 과 (11과는 76단어)
-const D_FRONT = 90, D_BACK = 91;                   // 권별 앞 90 / 뒤 나머지 선택값
-const B_GROUP = 8;                                 // 90단어 과 전체 탭
-const BOOK_IDS = {};
-for(let bi = 0; bi < N; bi++){ const bb = WORDS[bi].book; (BOOK_IDS[bb] = BOOK_IDS[bb] || []).push(bi); }
-function bookTotal(b){ return (BOOK_IDS[b] || []).length; }
+const B_GROUP = 8;                                 // 90단어 과 (b:8, d:1~11)
 
 const store = {
   get(k){ try{ return localStorage.getItem(PFX + k); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(PFX + k, String(v)); }catch(e){} },
   del(k){ try{ localStorage.removeItem(PFX + k); }catch(e){} }
 };
+/* 지금 보는 과·카드 위치(pos)는 기기별 저장소(sessionStorage)에만 둔다.
+   함께 쓰는 사람과 공유되는 localStorage 값은 예전 저장값을 90단어 과로 옮길 때만 읽고,
+   정리는 한 번만 한다(이후 카드 이동으로 공유 위치를 덮어쓰지 않는다). */
+const posStore = {
+  get(k){ try{ return sessionStorage.getItem(PFX + k); }catch(e){ return null; } },
+  set(k,v){ try{ sessionStorage.setItem(PFX + k, String(v)); }catch(e){} }
+};
 const known = new Set();
 const review = new Set();
 const revealed = new Set();
-const state = { sel:{b:0,d:0}, deck:[], hide:false, rate:1.0, includeKnown:false, order:'set' };
+const state = { sel:{b:B_GROUP,d:1}, deck:[], hide:false, rate:1.0, includeKnown:false, order:'set' };
 
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -412,34 +415,35 @@ let H = window.innerHeight || 800;
 let pos = 0, offset = 1, animating = false, animToken = 0, drag = null;
 let pendingAdvance = false, feedbackTimer = 0;
 const STAMP_MS = 140;
-let sheetBook = 0, statusTab = 'known';
+let statusTab = 'known';
 let toastTimer = 0;
 
 /* ================= 데이터 · 세트 ================= */
-function bookName(b){ return (b>=1 && b<=6) ? b+'권' : '전체'; }
 function selLabel(b,d){
   if(b===7) return '다시 볼 단어';
-  if(b===B_GROUP){
-    const lo = (d-1)*GROUP + 1, hi = Math.min(N, d*GROUP);
-    return d+'과('+lo+'~'+hi+')';
-  }
-  if(b===0) return '전체 976';
-  if(d===D_FRONT) return b+'권 앞(1~'+Math.min(GROUP, bookTotal(b))+')';
-  if(d===D_BACK) return b+'권 뒤('+(GROUP+1)+'~'+bookTotal(b)+')';
-  if(d===0) return b+'권 전체';
-  return b+'권 · Day '+d;
+  const g = (b===B_GROUP && d>=1 && d<=NGROUP) ? d : 1;
+  const lo = (g-1)*GROUP + 1, hi = Math.min(N, g*GROUP);
+  return g+'과('+lo+'~'+hi+')';
 }
+/* 학습 단위는 90단어 과(1~11과)뿐이다. b가 8이 아니어도 d가 과 번호면 그 과로 해석한다. */
 function setIds(b,d){
   if(b===7) return WORDS.filter(w => review.has(w.i) && !known.has(w.i)).map(w => w.i);
-  if(b===B_GROUP){
-    const lo = Math.max(0, (d-1)*GROUP), hi = Math.min(N, d*GROUP);
-    return WORDS.slice(lo, hi).map(w => w.i);
-  }
-  if(b>=1 && b<=6){
-    if(d===D_FRONT) return (BOOK_IDS[b] || []).slice(0, GROUP);
-    if(d===D_BACK) return (BOOK_IDS[b] || []).slice(GROUP);
-  }
-  return WORDS.filter(w => (b===0 || w.book===b) && (d===0 || w.day===d)).map(w => w.i);
+  const g = Math.max(1, Math.min(NGROUP, Math.floor(d || 1)));
+  const lo = (g-1)*GROUP, hi = Math.min(N, g*GROUP);
+  return WORDS.slice(lo, hi).map(w => w.i);
+}
+/* 저장된 위치를 90단어 과(b:8, d:1~11) 형식으로 맞춘다.
+   예전 '전체 976'(b:0)·'1~6권 Day/앞/뒤'(b:1~6) 값은 보던 단어(i)가 속한 과로 옮기고 i는 유지한다.
+   k<i>·r<i> 기록은 건드리지 않는다. */
+function normPos(saved){
+  if(!saved || typeof saved !== 'object') return null;
+  const iOk = (typeof saved.i === 'number' && isFinite(saved.i) && saved.i >= 0 && saved.i < N) ? Math.floor(saved.i) : null;
+  const b = (typeof saved.b === 'number' && isFinite(saved.b)) ? Math.floor(saved.b) : NaN;
+  const d = (typeof saved.d === 'number' && isFinite(saved.d)) ? Math.floor(saved.d) : 0;
+  if(b === 7) return { b:7, d:0, i:iOk };
+  if(b === B_GROUP && d >= 1 && d <= NGROUP) return { b:B_GROUP, d:d, i:iOk };
+  const idx = (iOk != null) ? iOk : 0;
+  return { b:B_GROUP, d:Math.floor(idx / GROUP) + 1, i:idx };
 }
 function setStatOf(ids){
   let kn = 0, rv = 0;
@@ -475,14 +479,10 @@ function orderReviewFirst(ids){
   const a = ids.filter(i => review.has(i)), b = ids.filter(i => !review.has(i));
   return a.concat(b);
 }
+/* 다음 과는 항상 90단어 과 안에서만 돈다: 1과 → 2과 → … → 11과 → 1과 */
 function nextSet(b,d){
-  if(b===B_GROUP) return (d >= 1 && d < NGROUP) ? [B_GROUP, d+1] : null;
-  if(b<1 || b>6 || d<1) return null;
-  if(d===D_FRONT) return [b, D_BACK];
-  if(d===D_BACK) return (b < 6) ? [b+1, D_FRONT] : null;
-  if(d<20) return [b, d+1];
-  if(b<6) return [b+1, 1];
-  return null;
+  if(b !== B_GROUP) return null;
+  return [B_GROUP, (d >= 1 && d < NGROUP) ? d+1 : 1];
 }
 
 /* ================= 슬라이드 HTML ================= */
@@ -543,22 +543,13 @@ function doneHTML(){
     sub = '한 바퀴 다 돌았어요 · 외움 ' + knownN + ' · 도전 ' + reviewN + ' · 남음 ' + (total - knownN - reviewN);
   }
   const ns = nextSet(b, d);
-  let nextLabel = '', nextAct = 'nextset';
-  if(ns){
-    if(ns[0] === B_GROUP) nextLabel = '📚 다음 단어장(' + ns[1] + '과 · ' + groupSpan(ns[1]) + ')으로 갈까요?';
-    else if(d === D_FRONT) nextLabel = '📚 다음 과(' + b + '권 뒤)로 가기';
-    else if(d === D_BACK) nextLabel = '📚 다음 과(' + (b+1) + '권 앞)로 가기';
-    else if(d < 20) nextLabel = '📚 다음 과(Day ' + (d+1) + ')로 가기';
-    else nextLabel = '📚 다음 권 ' + (b+1) + '권 Day 1로 가기';
-  } else if(b === B_GROUP && d === NGROUP){
-    nextLabel = '📚 1과(' + groupSpan(1) + ')부터 다시 보기';
-    nextAct = 'firstset';
-  }
+  let nextLabel = '';
+  if(ns) nextLabel = '📚 다음 단어장(' + ns[1] + '과 · ' + groupSpan(ns[1]) + ')으로 갈까요?';
   const restartLabel = (b === 7) ? '↺ 처음부터 다시 보기' : '↺ 외운 단어 포함 처음부터';
   /* 90단어 과: 다음 단어장 대표 버튼(초록)을 맨 위에 · 나머지 세트는 기존 순서·색 그대로 */
   const isGroup = (b === B_GROUP);
   const repeatBtn = '<button class="' + (isGroup ? 'done-sec' : 'done-main') + '" type="button" data-act="repeat"' + (remainN===0?' disabled':'') + '>↻ 도전 ' + remainN + '개 다시 반복</button>';
-  const nextBtn = nextLabel ? '<button class="' + (isGroup ? 'done-main done-go' : 'done-sec') + '" type="button" data-act="' + nextAct + '">' + nextLabel + '</button>' : '';
+  const nextBtn = nextLabel ? '<button class="' + (isGroup ? 'done-main done-go' : 'done-sec') + '" type="button" data-act="nextset">' + nextLabel + '</button>' : '';
   const restBtn = '<button class="done-ghost" type="button" data-act="restart">' + restartLabel + '</button>';
   const resetBtn = (b !== 7) ? '<button class="done-ghost done-reset" type="button" data-act="resetcur">↺ 이 과만 리셋</button>' : '';
   const btnsHTML = isGroup ? (nextBtn + repeatBtn + resetBtn + restBtn) : (repeatBtn + nextBtn + restBtn + resetBtn);
@@ -639,7 +630,7 @@ function updateUI(){
 }
 function savePos(){
   const i = pos < state.deck.length ? state.deck[pos] : null;
-  store.set('pos', JSON.stringify({ b: state.sel.b, d: state.sel.d, i: i }));
+  posStore.set('pos', JSON.stringify({ b: state.sel.b, d: state.sel.d, i: i }));
 }
 function onSlideChange(){
   TTS.stop();
@@ -862,13 +853,11 @@ function goNextSet(){
   selectSet(ns[0], ns[1]);
   toast(selLabel(ns[0], ns[1]) + ' 시작!');
 }
-function goFirstSet(){
-  if(!(state.sel.b === B_GROUP && state.sel.d === NGROUP)) return;
-  selectSet(B_GROUP, 1);
-  toast(selLabel(B_GROUP, 1) + ' 시작!');
-}
 function selectSet(b, d){
   cancelPendingAdvance();
+  if(b === 7){ b = 7; d = 0; }
+  else if(b === B_GROUP && d >= 1 && d <= NGROUP){ b = B_GROUP; d = Math.floor(d); }
+  else { b = B_GROUP; d = 1; }   /* 90단어 과만 학습 단위 — 예전 권/Day 값이 와도 1과로 */
   state.sel = { b:b, d:d };
   state.includeKnown = false;
   state.order = 'set';
@@ -905,7 +894,6 @@ track.addEventListener('click', function(e){
   else if(act === 'review'){ markReview(); }
   else if(act === 'repeat'){ repeatUnlearned(); }
   else if(act === 'nextset'){ goNextSet(); }
-  else if(act === 'firstset'){ goFirstSet(); }
   else if(act === 'restart'){ restartSet(); }
   else if(act === 'resetcur'){ askResetCurrentSet(); }
 });
@@ -1184,7 +1172,6 @@ $('btnReview').addEventListener('click', function(){ markReview(); });
 $('btnPrev').addEventListener('click', function(){ go(-1); });
 $('btnNext').addEventListener('click', function(){ go(1); });
 $('btnMenu').addEventListener('click', function(){
-  sheetBook = (state.sel.b >= 1 && state.sel.b <= 6) ? state.sel.b : B_GROUP;
   renderSets();
   openSheet('sheetSets');
 });
@@ -1253,85 +1240,28 @@ function tileHTML(b, d, title, rangeTxt, total, st){
     + '</button>';
 }
 function renderSets(){
-  const b = sheetBook;
-  let html = '<div class="tabs">';
-  [B_GROUP,0,1,2,3,4,5,6].forEach(function(x){
-    const lab = (x === B_GROUP) ? '90단어 과' : (x === 0 ? '전체' : x + '권');
-    html += '<button class="tab' + (x === b ? ' on' : '') + '" type="button" data-sbook="' + x + '">' + lab + '</button>';
-  });
-  html += '</div>';
-
-  if(b === B_GROUP){
-    const pctAll = Math.round(known.size / N * 100);
-    const revAvail = WORDS.filter(function(w){ return review.has(w.i) && !known.has(w.i); }).length;
-    let doneGroups = 0;
-    for(let g = 1; g <= NGROUP; g++){ const t = setStatOf(setIds(B_GROUP, g)); if(t.total > 0 && t.remain === 0 && t.review === 0) doneGroups++; }
-    html += '<div class="stat-top"><div class="num">' + known.size + ' <small>/ ' + N + ' 단어 외움 (' + pctAll + '%)</small></div>'
-      + '<div class="bar"><i style="width:' + pctAll + '%"></i></div>'
-      + '<p>90단어씩 ' + NGROUP + '개 과 · 완료 ' + doneGroups + '개 · 남은 ' + (N - known.size) + '단어</p></div>';
-    if(revAvail > 0){
-      html += '<button class="gobtn rev" type="button" data-pick="7:0">🔁 다시 볼 단어 모아 보기 (' + revAvail + '개)</button>';
-    }
-    html += '<div class="sec-title">90단어 과 · 1과부터 차례로 외우기</div><div class="groups">';
-    for(let g = 1; g <= NGROUP; g++){
-      const ids = setIds(B_GROUP, g);
-      const st = setStatOf(ids);
-      const lo = (g - 1) * GROUP + 1, hi = Math.min(N, g * GROUP);
-      html += tileHTML(B_GROUP, g, g + '과', lo + '~' + hi, ids.length, st);
-    }
-    html += '</div>';
-  } else if(b >= 1 && b <= 6){
-    const st = bookStats(b);
-    const pct = st.total ? Math.round(st.known / st.total * 100) : 0;
-    const bt = bookTotal(b);
-    const fIds = setIds(b, D_FRONT), kIds = setIds(b, D_BACK);
-    html += '<div class="stat-top"><div class="num">' + st.known + ' <small>/ ' + st.total + ' 단어 외움 (' + pct + '%)</small></div>'
-      + '<div class="bar"><i style="width:' + pct + '%"></i></div>'
-      + '<p>' + b + '권 전체 · 남은 ' + st.remain + '단어</p></div>';
-    html += '<div class="sec-title">90단어씩 앞 · 뒤로 나눠 외우기</div><div class="groups">';
-    html += tileHTML(b, D_FRONT, b + '권 앞', '1~' + Math.min(GROUP, bt), fIds.length, setStatOf(fIds));
-    html += tileHTML(b, D_BACK, b + '권 뒤', (GROUP + 1) + '~' + bt, kIds.length, setStatOf(kIds));
-    html += '</div>';
-    html += '<button class="gobtn alt" type="button" data-pick="' + b + ':0">📚 ' + b + '권 전체 (' + st.remain + '단어 남음) 공부하기</button>';
-    html += '<div class="sec-title">Day 1 ~ 20 · 과별로 공부하기</div><div class="days">';
-    for(let d = 1; d <= 20; d++){
-      let total = 0, kn = 0;
-      for(let i = 0; i < N; i++){
-        const w = WORDS[i];
-        if(w.book === b && w.day === d){ total++; if(known.has(i)) kn++; }
-      }
-      const remain = total - kn;
-      const cur = (state.sel.b === b && state.sel.d === d);
-      const label = total === 0 ? '—' : (remain === 0 ? '완료 ✓' : kn + '/' + total);
-      html += '<button class="day' + (remain === 0 && total > 0 ? ' done' : '') + (cur ? ' cur' : '') + '" type="button" data-pick="' + b + ':' + d + '">'
-        + '<b>Day ' + d + '</b><span>' + label + '</span></button>';
-    }
-    html += '</div>';
-  } else {
-    const all = { total:N, known:known.size, remain:N - known.size };
-    const pct = Math.round(all.known / N * 100);
-    html += '<div class="stat-top"><div class="num">' + all.known + ' <small>/ ' + N + ' 단어 외움 (' + pct + '%)</small></div>'
-      + '<div class="bar"><i style="width:' + pct + '%"></i></div>'
-      + '<p>전체 976단어 · 아직 안 외운 ' + all.remain + '단어</p></div>';
-    html += '<button class="gobtn" type="button" data-pick="0:0">📚 전체 976단어 외우기</button>';
-    const revAvail = WORDS.filter(function(w){ return review.has(w.i) && !known.has(w.i); }).length;
-    if(revAvail > 0){
-      html += '<button class="gobtn rev" type="button" data-pick="7:0">🔁 다시 볼 단어 모아 보기 (' + revAvail + '개)</button>';
-    }
-    html += '<div class="sec-title">권별로 골라 공부하기</div>';
-    for(let x = 1; x <= 6; x++){
-      const st = bookStats(x);
-      const p = st.total ? Math.round(st.known / st.total * 100) : 0;
-      html += '<button class="bookrow" type="button" data-sbook="' + x + '"><b>' + x + '권</b>'
-        + '<span class="bar"><i style="width:' + p + '%"></i></span>'
-        + '<small>' + st.known + '/' + st.total + ' 외움</small></button>';
-    }
+  /* 학습 단위는 90단어 과(1과~11과) 하나뿐이다 — 권/Day 탭·타일·진입 경로 없음 */
+  const pctAll = Math.round(known.size / N * 100);
+  const revAvail = WORDS.filter(function(w){ return review.has(w.i) && !known.has(w.i); }).length;
+  let doneGroups = 0;
+  for(let g = 1; g <= NGROUP; g++){ const t = setStatOf(setIds(B_GROUP, g)); if(t.total > 0 && t.remain === 0 && t.review === 0) doneGroups++; }
+  let html = '<div class="stat-top"><div class="num">' + known.size + ' <small>/ ' + N + ' 단어 외움 (' + pctAll + '%)</small></div>'
+    + '<div class="bar"><i style="width:' + pctAll + '%"></i></div>'
+    + '<p>90단어씩 ' + NGROUP + '개 과 · 완료 ' + doneGroups + '개 · 남은 ' + (N - known.size) + '단어</p></div>';
+  if(revAvail > 0){
+    html += '<button class="gobtn rev" type="button" data-pick="7:0">🔁 다시 볼 단어 모아 보기 (' + revAvail + '개)</button>';
   }
+  html += '<div class="sec-title">90단어 과 · 1과부터 차례로 외우기</div><div class="groups">';
+  for(let g = 1; g <= NGROUP; g++){
+    const ids = setIds(B_GROUP, g);
+    const st = setStatOf(ids);
+    const lo = (g - 1) * GROUP + 1, hi = Math.min(N, g * GROUP);
+    html += tileHTML(B_GROUP, g, g + '과', lo + '~' + hi, ids.length, st);
+  }
+  html += '</div>';
   $('setsBody').innerHTML = html;
 }
 $('setsBody').addEventListener('click', function(e){
-  const t = e.target.closest('[data-sbook]');
-  if(t){ sheetBook = +t.dataset.sbook; renderSets(); return; }
   const p = e.target.closest('[data-pick]');
   if(p){
     const parts = p.dataset.pick.split(':');
@@ -1521,23 +1451,24 @@ function init(){
     if(store.get('k' + i) === '1') known.add(i);
     if(store.get('r' + i) === '1') review.add(i);
   }
-  let saved = null;
-  try{ saved = JSON.parse(store.get('pos') || 'null'); }catch(e){}
-  if(saved && typeof saved.b === 'number' && saved.b >= 0 && saved.b <= B_GROUP){
-    /* 90단어 과 기본 전환(1회): 예전 '전체 976'(b:0) 저장값은 보던 단어가 속한 90단어 과로 옮긴다.
-       k<i>·r<i> 기록은 그대로 두고, sky_vocab_migrated90 플래그가 생기면 다시 튕기지 않는다. */
-    if(saved.b === 0 && store.get('migrated90') !== '1'){
-      const idx = (typeof saved.i === 'number' && saved.i >= 0 && saved.i < N) ? Math.floor(saved.i) : 0;
-      saved = { b:B_GROUP, d:Math.floor(idx / GROUP) + 1, i:idx };
-    }
-    let sb = saved.b, sd = (sb === 7 ? 0 : (saved.d || 0));
-    if(sb === B_GROUP && !(sd >= 1 && sd <= NGROUP)){ sb = 0; sd = 0; }
-    if(sb >= 1 && sb <= 6 && sd !== 0 && sd !== D_FRONT && sd !== D_BACK && !(sd >= 1 && sd <= 20)) sd = 0;
-    state.sel = { b:sb, d:sd };
+  /* 위치(pos)는 이 기기의 sessionStorage를 먼저 본다 — 함께 쓰는 사람의 터치와 섞이지 않는다.
+     이 세션에 위치가 없으면(앱을 완전히 새로 열었을 때) 공유 저장값을 90단어 과 형식으로 바꿔 시작한다.
+     예전 '전체 976'(b:0)·'1~6권 Day/앞/뒤'(b:1~6) 값은 보던 단어(i)가 속한 90단어 과로 옮기고 i는 유지한다.
+     k<i>·r<i> 기록은 하나도 건드리지 않는다. */
+  let raw = null;
+  try{ raw = JSON.parse(posStore.get('pos') || 'null'); }catch(e){}
+  const fromSession = !!raw;
+  if(!raw){ try{ raw = JSON.parse(store.get('pos') || 'null'); }catch(e){} }
+  let saved = normPos(raw);
+  if(saved){
+    state.sel = { b:saved.b, d:saved.d };
+    const normStr = JSON.stringify({ b:saved.b, d:saved.d, i:saved.i });
+    /* 공유 저장값은 예전 형식일 때만 한 번 정리한다 — 이후 카드 이동으로 공유 위치를 덮어쓰지 않는다 */
+    if(!fromSession && store.get('pos') !== normStr) store.set('pos', normStr);
+    if(posStore.get('pos') !== normStr) posStore.set('pos', normStr);
   } else {
-    state.sel = { b:0, d:0 };
+    state.sel = { b:B_GROUP, d:1 };
   }
-  store.set('migrated90', '1');
   state.includeKnown = false;
   state.order = 'set';
   buildDeck(false);
