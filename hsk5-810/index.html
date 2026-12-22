@@ -75,50 +75,46 @@ button:active{ transform:scale(.975); }
 .card > *{ flex-shrink:0; }
 .art{ position:relative; flex:1; min-width:0; border-radius:24px; overflow:hidden; background:var(--card2); box-shadow:0 12px 26px rgba(90,60,30,.14); display:flex; align-items:center; justify-content:center; padding:0; border:0; font:inherit; color:var(--ink); }
 .art svg{ width:100%; height:100%; object-fit:contain; object-position:center; display:block; overflow:visible; }
-/* 그림 · 획순 보기 · 따라 쓰기: 기본 삽화 + 좌하단 ✍ 획순 버튼 → 큰 네모 판으로 확장(board-open) */
+/* 그림 기본 화면: 삽화 + 좌하단 ✍ 획순 버튼 → 누르면 화면 전체를 덮는 큰 쓰기 판(#padOverlay)이 열린다.
+   평상시 카드의 삽화 크기·높이·스크롤은 그대로(카드 안에서 판을 키우지 않는다). */
 .art-ill{ display:flex; width:100%; height:100%; align-items:center; justify-content:center; }
-.art[data-mode="view"] .art-ill, .art[data-mode="trace"] .art-ill{ display:none; }
 .art-badge{ position:absolute; left:8px; bottom:8px; z-index:6; border:0; min-height:44px; padding:0 15px; border-radius:999px; background:var(--art-badge-bg); color:var(--art-badge-ink); font-size:15.5px; font-weight:800; line-height:1; letter-spacing:.01em; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; box-shadow:0 4px 14px rgba(20,16,8,.28); }
-.art[data-mode="view"] .art-badge, .art[data-mode="trace"] .art-badge{ display:none; }
-/* 네모 판 모드: .art-wrap을 기본 삽화의 flex 크기(30vh)에서 내용 높이만큼 아래로 펼친다 */
-.art-wrap.board-open{ flex:0 0 auto; min-height:0; max-height:none; }
-.art-wrap.board-open .art{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:6px; padding:8px; box-sizing:border-box; }
-/* 상단 3분할 캡슐 버튼바 — 캔버스 바깥 위쪽 normal flow · 순서 고정: ✍ 따라 쓰기(왼쪽) · 👀 획순 보기(가운데) · 🖼 그림(오른쪽) */
-.art-bar{ display:none; flex:0 0 auto; align-items:center; gap:4px; padding:4px; width:100%; box-sizing:border-box; border-radius:999px; background:var(--card); box-shadow:0 2px 8px rgba(20,16,8,.12); }
-.art[data-mode="view"] .art-bar, .art[data-mode="trace"] .art-bar{ display:flex; }
-.seg-btn{ flex:1 1 0; min-width:0; height:36px; border:0; border-radius:999px; padding:0 6px; font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:transparent; color:var(--quiet); }
-.seg-btn .ico{ font-size:15px; line-height:1; flex:0 0 auto; }
+/* ---------- 전체 화면 큰 쓰기 판(오버레이) ---------- */
+.pad-overlay{ position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; gap:8px; background:var(--ground); color:var(--ink);
+  padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 10px); box-sizing:border-box;
+  overscroll-behavior:none; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+/* 상단 한 줄 바 — 순서 고정: ✍ 따라 쓰기(왼쪽) · 👀 획순 보기(가운데) · 🖼 그림(오른쪽 · 누르면 닫힘) */
+.pad-bar{ flex:0 0 auto; display:flex; align-items:center; gap:4px; padding:4px; width:100%; max-width:420px; margin:0 auto; box-sizing:border-box; border-radius:999px; background:var(--card); box-shadow:0 2px 8px rgba(20,16,8,.12); }
+.seg-btn{ flex:1 1 0; min-width:0; height:42px; border:0; border-radius:999px; padding:0 6px; font-size:14.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:transparent; color:var(--quiet); }
+.seg-btn .ico{ font-size:16px; line-height:1; flex:0 0 auto; }
 .seg-btn.on{ background:var(--ink); color:var(--ground); }
-/* 글자 칸 판(.hz-stage): 정사각형 칸들 + 칸 위만 정확히 덮는 따라 쓰기 캔버스(버튼·안내·지우기는 캔버스 바깥) */
-.hz-stage{ position:relative; width:100%; flex:0 0 auto; display:none; }
-.art[data-mode="view"] .hz-stage, .art[data-mode="trace"] .hz-stage{ display:block; }
-.hz-board{ display:none; align-items:flex-start; justify-content:center; gap:8px; width:100%; padding:0; box-sizing:border-box; }
-.art[data-mode="view"] .hz-board, .art[data-mode="trace"] .hz-board{ display:flex; }
-.hz-char{ flex:1 1 0; min-width:0; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; box-sizing:border-box;
-  background:var(--card); border-radius:14px; box-shadow:inset 0 0 0 1.5px var(--line); }
-.hz-board[data-n="1"] .hz-char{ flex:0 0 auto; width:170px; max-width:100%; }
-.hz-board[data-n="2"] .hz-char{ flex:1 1 0; max-width:170px; }
-.hz-char svg{ width:100%; height:100%; display:block; }
-.hz-char .hz-txt{ font-family:'Noto Sans SC', 'PingFang SC', sans-serif; font-weight:800; font-size:clamp(34px, 11vw, 76px); line-height:1; color:var(--hz-ink); }
+/* 단어 표시 한 줄(便利 biàn lì) — 작게, 칸 크기를 방해하지 않음 */
+.pad-word{ flex:0 0 auto; display:flex; align-items:baseline; justify-content:center; gap:8px; min-height:24px; line-height:1.2; white-space:nowrap; }
+.pad-word b{ font-family:'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size:19px; font-weight:800; color:var(--ink); }
+.pad-word .py{ font-size:16px; font-weight:700; color:var(--py); }
+/* 가운데 큰 글자 칸 판: 남은 높이를 다 쓰는 정사각형 칸들 + 칸 위만 정확히 덮는 따라 쓰기 캔버스 */
+.pad-stage{ position:relative; flex:1 1 auto; min-height:0; width:100%; max-width:420px; margin:0 auto; display:flex; align-items:center; justify-content:center; }
+.pad-board{ display:grid; grid-template-columns:repeat(1, var(--pad-cell, 200px)); grid-auto-rows:var(--pad-cell, 200px); gap:var(--pad-gap, 10px); justify-content:center; align-content:center; width:100%; height:100%; box-sizing:border-box; }
+.pad-board .hz-char{ width:var(--pad-cell, 200px); height:var(--pad-cell, 200px); display:flex; align-items:center; justify-content:center; box-sizing:border-box; background:var(--card); border-radius:22px; box-shadow:inset 0 0 0 2px var(--line); overflow:hidden; }
+.pad-board[data-n="3"] .hz-char:nth-child(3){ grid-column:1 / span 2; justify-self:center; }
+.pad-board .hz-char svg{ width:100%; height:100%; display:block; }
+.pad-board .hz-char .hz-txt{ font-family:'Noto Sans SC', 'PingFang SC', sans-serif; font-weight:800; font-size:clamp(48px, 22vw, 150px); line-height:1; color:var(--hz-ink); }
 .hz-guide path{ fill:var(--hz-guide); }
 .hz-live path{ stroke:var(--hz-ink); transition:stroke .18s ease-out; }
 .hz-live path.cur{ stroke:var(--hz-accent); transition:none; }
 .hz-live path.done{ stroke:var(--hz-ink); }
 @media (prefers-reduced-motion: reduce){ .hz-live path{ transition:none; } }
-.art.tracing .hz-guide path{ fill:var(--hz-guide-trace); }
-.art.tracing .hz-live{ display:none; }
-/* 안내 문구 · 🧽 지우기: 캔버스 바깥 아래쪽 normal flow 별도 줄(글자 1픽셀도 가리지 않음) */
-.trace-hint{ align-self:center; flex:0 0 auto; z-index:4; pointer-events:none; background:var(--ink); color:var(--ground); opacity:.82; font-size:12px; font-weight:700; line-height:1.2; padding:5px 10px; border-radius:999px; white-space:nowrap; display:none; max-width:100%; box-sizing:border-box; overflow:hidden; text-overflow:ellipsis; }
-.art.tracing .trace-hint{ display:block; }
-.art.tracing.has-ink .trace-hint{ display:none; }
-.trace-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; z-index:3; touch-action:none; pointer-events:none; }
-.art.tracing .trace-canvas{ pointer-events:auto; cursor:crosshair; }
-.trace-clear{ align-self:flex-end; flex:0 0 auto; z-index:6; height:38px; padding:0 13px; border:0; border-radius:999px; background:var(--rev-bg); color:var(--rev); font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; box-shadow:0 3px 10px rgba(20,16,8,.2); }
-.art:not(.tracing) .trace-clear{ display:none; }
-.trace-clear .ico{ font-size:15px; line-height:1; }
-/* 네모 판이 카드 높이를 넘을 때만: 카드 안에서 자연스럽게 세로 스크롤(그 밖의 카드 스와이프는 그대로) */
-.card.board-scroll{ overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; }
-#vp.board-scroll{ touch-action:pan-y; }
+.pad-overlay.tracing .hz-guide path{ fill:var(--hz-guide-trace); }
+.pad-overlay.tracing .hz-live{ display:none; }
+.pad-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; z-index:3; touch-action:none; pointer-events:none; }
+.pad-overlay.tracing .pad-canvas{ pointer-events:auto; cursor:crosshair; }
+/* 맨 아래 바: 안내 문구(왼쪽) + 🧽 지우기(오른쪽 · 46px) — 글자 칸 바깥 별도 줄(겹침 0) */
+.pad-foot{ flex:0 0 auto; display:flex; align-items:center; gap:8px; width:100%; max-width:420px; margin:0 auto; min-height:48px; }
+.pad-hint{ flex:1; min-width:0; font-size:14px; font-weight:700; color:var(--quiet); line-height:1.25; word-break:keep-all; }
+.pad-overlay:not(.tracing) .pad-hint{ visibility:hidden; }
+.pad-clear{ flex:0 0 auto; height:46px; padding:0 16px; border:0; border-radius:999px; background:var(--rev-bg); color:var(--rev); font-size:15.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 3px 10px rgba(20,16,8,.18); }
+.pad-overlay:not(.tracing) .pad-clear{ visibility:hidden; }
+.pad-clear .ico{ font-size:16px; line-height:1; }
 
 .word-row{ display:flex; align-items:center; gap:10px; }
 .word-btn{ flex:1; min-width:0; border:0; background:none; padding:0; text-align:left; display:flex; align-items:baseline; }
@@ -375,7 +371,10 @@ button:active{ transform:scale(.975); }
   .done-sub{ font-size:15px; }
   .done-btns button{ min-height:50px; font-size:16px; padding:8px 12px; }
   .done-btns button.done-go{ min-height:58px; font-size:17.5px; }
-  .seg-btn{ height:34px; font-size:13px; }
+  .seg-btn{ height:38px; font-size:13.5px; }
+  .pad-overlay{ gap:6px; }
+  .pad-foot{ min-height:44px; }
+  .pad-clear{ height:44px; }
 }
 @media (max-width:359px){
   .card-top{ padding-right:220px; }
@@ -396,8 +395,9 @@ button:active{ transform:scale(.975); }
 @media (max-width:380px){
   .tb-btn{ padding:0 7px; font-size:14.5px; }
   .tb-title b{ font-size:15.5px; }
-  .seg-btn{ font-size:12.5px; padding:0 4px; gap:3px; }
+  .seg-btn{ font-size:13px; padding:0 4px; gap:3px; }
   .seg-btn .ico{ font-size:14px; }
+  .pad-hint{ font-size:13px; }
 }
 @media (max-width:360px){
   .tb-title b{ font-size:14.5px; }
@@ -437,6 +437,23 @@ button:active{ transform:scale(.975); }
       <button class="big known" id="btnKnown" type="button" data-act="known">✅ 외웠어요 <small>다음 회독부터 생략</small></button>
     </div>
   </footer>
+
+  <div class="pad-overlay" id="padOverlay" hidden role="dialog" aria-modal="true" aria-label="큰 쓰기 판">
+    <div class="pad-bar" id="padBar" role="group" aria-label="보기 방식">
+      <button class="seg-btn" type="button" data-act="mode" data-mode-btn="trace" aria-pressed="false"><span class="ico" aria-hidden="true">✍</span>따라 쓰기</button>
+      <button class="seg-btn" type="button" data-act="mode" data-mode-btn="view" aria-pressed="false"><span class="ico" aria-hidden="true">👀</span>획순 보기</button>
+      <button class="seg-btn" type="button" data-act="mode" data-mode-btn="illust" aria-pressed="false"><span class="ico" aria-hidden="true">🖼</span>그림</button>
+    </div>
+    <div class="pad-word" id="padWord" aria-live="polite"></div>
+    <div class="pad-stage" id="padStage">
+      <div class="hz-board pad-board" id="padBoard" aria-hidden="true"></div>
+      <canvas class="pad-canvas" id="padCanvas" aria-label="손가락으로 따라 쓰기"></canvas>
+    </div>
+    <div class="pad-foot">
+      <span class="pad-hint" id="padHint">회색 글자 위에 손가락으로 따라 써 보세요</span>
+      <button class="pad-clear" id="padClear" type="button" data-act="clear"><span class="ico" aria-hidden="true">🧽</span>지우기</button>
+    </div>
+  </div>
 
   <div class="scrim" id="scrim" hidden></div>
 
@@ -720,17 +737,6 @@ function wordSlideHTML(si){
     + '<div class="art-wrap"><div class="art" data-mode="illust">'
     +   '<span class="art-ill" aria-hidden="true">' + ILL[w.ill].svg + '</span>'
     +   '<button class="art-badge" type="button" data-act="stroke" aria-label="한자 획순 보기">✍ 획순</button>'
-    +   '<div class="art-bar" role="group" aria-label="보기 방식">'
-    +     '<button class="seg-btn" type="button" data-act="mode" data-mode-btn="trace" aria-pressed="false"><span class="ico" aria-hidden="true">✍</span>따라 쓰기</button>'
-    +     '<button class="seg-btn" type="button" data-act="mode" data-mode-btn="view" aria-pressed="false"><span class="ico" aria-hidden="true">👀</span>획순 보기</button>'
-    +     '<button class="seg-btn" type="button" data-act="mode" data-mode-btn="illust" aria-pressed="false"><span class="ico" aria-hidden="true">🖼</span>그림</button>'
-    +   '</div>'
-    +   '<div class="hz-stage">'
-    +     '<div class="hz-board" aria-hidden="true"></div>'
-    +     '<canvas class="trace-canvas" aria-label="손가락으로 따라 쓰기"></canvas>'
-    +   '</div>'
-    +   '<div class="trace-hint" aria-hidden="true">✍ 회색 글자 위에 손가락으로 따라 써 보세요</div>'
-    +   '<button class="trace-clear" type="button" data-act="clear"><span class="ico" aria-hidden="true">🧽</span>지우기</button>'
     + '</div></div>'
     + '<div class="word-row"><button class="word-btn" type="button" data-act="speak"><span class="word" style="--wsize:' + wordFontSize(w.w) + '">' + esc(w.w) + '</span></button>'
     + '<button class="speak-btn" type="button" data-act="speak" aria-label="발음 듣기">' + speakerSvg() + '</button></div>'
@@ -783,7 +789,6 @@ function slideHTML(si){
 /* ================= 창 렌더링 · 이동 ================= */
 function renderWindow(){
   HZ.reset();
-  try{ if(vp && vp.classList) vp.classList.remove('board-scroll'); }catch(e){}
   H = vp.clientHeight || window.innerHeight;
   const total = state.deck.length + 1;
   if(pos < 0) pos = 0;
@@ -918,16 +923,9 @@ function snapBack(){
 }
 
 /* ================= 제스처 · 휠 · 키보드 ================= */
-/* 따라 쓰기 영역(.art.tracing) 안에서 시작한 터치·마우스·휠은 카드 스와이프로 가로채지 않는다 */
-function traceTarget(t){
-  try{ return !!(t && t.closest && t.closest('.art.tracing')); }catch(e){ return false; }
-}
-/* 네모 판이 카드보다 길어 안에서 스크롤되는 카드(.card.board-scroll)의 터치·마우스·휠은 스크롤에 맡긴다 */
-function boardScrollTarget(t){
-  try{ return !!(t && t.closest && t.closest('.card.board-scroll')); }catch(e){ return false; }
-}
+/* 큰 쓰기 판(오버레이)이 열려 있는 동안에는 배경 카드 스와이프·휠·키 이동을 완전히 막는다 */
 function dragStart(y, id){
-  if(animating || anySheetOpen()) return;
+  if(animating || anySheetOpen() || padOpen()) return;
   if(pendingAdvance) cancelPendingAdvance();
   drag = { y0:y, t0:performance.now(), dy:0, active:false, id:id };
 }
@@ -963,7 +961,7 @@ function dragEnd(){
 }
 vp.addEventListener('touchstart', function(e){
   if(e.touches.length !== 1) return;
-  if(traceTarget(e.target) || boardScrollTarget(e.target)) return;
+  if(padOpen()) return;
   dragStart(e.touches[0].clientY, e.touches[0].identifier);
 }, { passive:true });
 vp.addEventListener('touchmove', function(e){
@@ -985,7 +983,7 @@ vp.addEventListener('touchcancel', function(){ if(drag){ drag = null; snapBack()
 let mouseDrag = null;
 vp.addEventListener('mousedown', function(e){
   if(e.button !== 0) return;
-  if(traceTarget(e.target) || boardScrollTarget(e.target)) return;
+  if(padOpen()) return;
   mouseDrag = { y0:e.clientY, t0:performance.now(), dy:0, active:false };
   drag = { y0:e.clientY, t0:performance.now(), dy:0, active:false, id:'mouse' };
 });
@@ -999,7 +997,7 @@ window.addEventListener('mouseup', function(){
 
 let wheelAcc = 0, wheelTimer = 0, wheelLock = 0;
 vp.addEventListener('wheel', function(e){
-  if(anySheetOpen() || traceTarget(e.target) || boardScrollTarget(e.target)) return;
+  if(anySheetOpen() || padOpen()) return;
   e.preventDefault();
   wheelAcc += e.deltaY;
   clearTimeout(wheelTimer);
@@ -1015,6 +1013,7 @@ vp.addEventListener('wheel', function(e){
 
 document.addEventListener('keydown', function(e){
   if(!$('confirm').hidden){ if(e.key === 'Escape') closeConfirm(); return; }
+  if(padOpen()){ if(e.key === 'Escape') closePad(); return; }
   if(anySheetOpen()){ if(e.key === 'Escape') closeSheets(); return; }
   if(e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); go(1); }
   else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(-1); }
@@ -1022,9 +1021,10 @@ document.addEventListener('keydown', function(e){
 
 window.addEventListener('resize', function(){
   H = vp.clientHeight || window.innerHeight;
+  if(padOpen()){ layoutPad(); sizePadCanvas(); redrawPad(); return; }
   if(!animating && !drag) renderWindow();
 });
-window.addEventListener('orientationchange', function(){ setTimeout(function(){ H = vp.clientHeight || window.innerHeight; renderWindow(); }, 220); });
+window.addEventListener('orientationchange', function(){ setTimeout(function(){ H = vp.clientHeight || window.innerHeight; if(padOpen()){ layoutPad(); sizePadCanvas(); redrawPad(); return; } renderWindow(); }, 220); });
 
 /* ================= 터치 동작 (외움/다시/더보기/완료) ================= */
 function cancelPendingAdvance(){
@@ -1123,13 +1123,7 @@ track.addEventListener('click', function(e){
     if(sl) TTS.toggle(+sl.dataset.wi, el);
   } else if(act === 'stroke'){
     const sl = el.closest('.slide');
-    if(sl) setMode(sl, 'view');
-  } else if(act === 'mode'){
-    const sl = el.closest('.slide');
-    if(sl) setMode(sl, el.dataset.modeBtn);
-  } else if(act === 'clear'){
-    const sl = el.closest('.slide');
-    if(sl) clearTrace(sl);
+    if(sl) openPad(+sl.dataset.wi, 'view');
   } else if(act === 'copyreport'){
     copyReport();
   } else if(act === 'reveal'){
@@ -1512,10 +1506,17 @@ function popDetailHistoryOnClose(){
 }
 window.addEventListener('popstate', function(){
   if(detailHistoryOwnBack){ detailHistoryOwnBack = false; return; }   /* 우리가 부른 history.back()의 응답 */
+  if(padHistoryOwnBack){ padHistoryOwnBack = false; return; }
   const sd = $('sheetDetail');
   if(sd && !sd.hidden){
     detailHistoryPushed = false;   /* 항목은 이미 되돌아갔으니 추가 history.back() 없음 */
     closeSheets(true);
+    return;
+  }
+  /* 큰 쓰기 판이 열려 있으면 웹뷰 뒤로가기는 앱을 닫지 않고 판만 닫는다 */
+  if(padOpen()){
+    padHistoryPushed = false;
+    closePad(true);
   }
 });
 function resetDetailSwipe(animate){
@@ -2014,68 +2015,8 @@ function drawTraceOnCanvas(cvs, wi){
   const list = traces.get(wi) || [];
   const color = traceInkColor();
   for(let s = 0; s < list.length; s++) drawStrokeFull(ctx, list[s], W, Hh, color);
-  const art = cvs.closest ? cvs.closest('.art') : null;
-  if(art && art.classList) art.classList.toggle('has-ink', list.length > 0);
-}
-function redrawTrace(sl){
-  const cvs = sl.querySelector('.trace-canvas');
-  if(!cvs) return;
-  drawTraceOnCanvas(cvs, +sl.dataset.wi);
-}
-function clearTrace(sl){
-  if(!sl) return;
-  traces.set(+sl.dataset.wi, []);
-  redrawTrace(sl);
-}
-/* 네모 판 모드(board-open)와 넘칠 때만 카드 내부 스크롤(board-scroll) 클래스를 맞춘다.
-   모드·보드 내용이 바뀐 뒤 레이아웃을 재야 하므로 setMode 마지막에서 호출한다. */
-function syncBoardLayout(sl){
-  try{
-    const art = sl.querySelector('.art');
-    const wrap = sl.querySelector('.art-wrap');
-    const card = sl.querySelector('.card');
-    const open = !!(art && art.dataset && art.dataset.mode && art.dataset.mode !== 'illust');
-    if(wrap && wrap.classList) wrap.classList.toggle('board-open', open);
-    let hasScroll = false;
-    if(card && card.classList){
-      card.classList.remove('board-scroll');
-      if(open && card.scrollHeight > card.clientHeight + 1){ card.classList.add('board-scroll'); hasScroll = true; }
-      if(!open) card.scrollTop = 0;
-    }
-    if(vp && vp.classList) vp.classList.toggle('board-scroll', hasScroll);
-  }catch(e){}
-}
-/* 그림(illust) · 획순 보기(view) · 따라 쓰기(trace) 모드 전환.
-   ✍ 획순 배지 → view로 바로 진입해 자동 획순 재생. 그림 버튼 또는 단어 이동 시 삽화 + ✍ 획순 배지로 복귀. */
-function setMode(sl, mode){
-  if(!sl) return;
-  const art = sl.querySelector('.art');
-  if(!art) return;
-  const wi = +sl.dataset.wi;
-  if(mode !== 'illust' && mode !== 'view' && mode !== 'trace') mode = 'illust';
-  art.dataset.mode = mode;
-  art.classList.toggle('tracing', mode === 'trace');
-  sl.querySelectorAll('.seg-btn').forEach(function(b){
-    const on = b.dataset.modeBtn === mode;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  if(mode === 'illust'){
-    syncBoardLayout(sl);
-    HZ.cancel();
-    return;
-  }
-  $('hint').classList.remove('show');
-  if(HZ.wi !== wi || HZ.artEl !== art || !HZ.strokes.length) HZ.build(art, wi);
-  if(mode === 'view'){
-    HZ.replay();
-  } else {
-    HZ.cancel();
-    const cvs = sl.querySelector('.trace-canvas');
-    sizeCanvas(cvs);
-    redrawTrace(sl);
-  }
-  syncBoardLayout(sl);
+  const host = cvs.closest ? (cvs.closest('.art') || cvs.closest('#padOverlay')) : null;
+  if(host && host.classList) host.classList.toggle('has-ink', list.length > 0);
 }
 let drawing = null;
 function drawLiveSegment(d){
@@ -2103,38 +2044,6 @@ function drawLiveSegment(d){
   }
   ctx.stroke();
 }
-track.addEventListener('pointerdown', function(e){
-  const cvs = e.target.closest ? e.target.closest('.trace-canvas') : null;
-  if(!cvs) return;
-  const sl = cvs.closest('.slide');
-  const art = sl ? sl.querySelector('.art') : null;
-  if(!art || !art.classList.contains('tracing')) return;
-  if(e.pointerType === 'mouse' && e.button !== 0) return;
-  if(e.preventDefault) e.preventDefault();
-  const r = cvs.getBoundingClientRect();
-  if(!(r.width > 0) || !(r.height > 0)) return;
-  sizeCanvas(cvs);
-  const wi = +sl.dataset.wi;
-  const stroke = { w:12, pts:[{ x:(e.clientX - r.left) / r.width, y:(e.clientY - r.top) / r.height }] };
-  if(!traces.has(wi)) traces.set(wi, []);
-  traces.get(wi).push(stroke);
-  art.classList.add('has-ink');
-  drawing = { cvs:cvs, wi:wi, stroke:stroke, pointerId:e.pointerId, ctx:cvs.getContext('2d') };
-  try{ if(cvs.setPointerCapture) cvs.setPointerCapture(e.pointerId); }catch(err){}
-  drawLiveSegment(drawing);
-});
-track.addEventListener('pointermove', function(e){
-  if(!drawing || e.pointerId !== drawing.pointerId) return;
-  if(e.preventDefault) e.preventDefault();
-  const r = drawing.cvs.getBoundingClientRect();
-  if(!(r.width > 0) || !(r.height > 0)) return;
-  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-  const pts = drawing.stroke.pts;
-  const last = pts[pts.length - 1];
-  if(Math.sqrt((x - last.x) * (x - last.x) + (y - last.y) * (y - last.y)) < 0.003) return;
-  pts.push({ x:x, y:y });
-  drawLiveSegment(drawing);
-});
 function endTraceStroke(e){
   if(!drawing) return;
   if(e && e.pointerId !== drawing.pointerId) return;
@@ -2142,8 +2051,41 @@ function endTraceStroke(e){
   try{ if(d.cvs.releasePointerCapture) d.cvs.releasePointerCapture(d.pointerId); }catch(err){}
   drawTraceOnCanvas(d.cvs, d.wi);
 }
-track.addEventListener('pointerup', endTraceStroke);
-track.addEventListener('pointercancel', endTraceStroke);
+(function bindPadCanvas(){
+  const cvs = $('padCanvas');
+  if(!cvs || !cvs.addEventListener) return;
+  cvs.addEventListener('pointerdown', function(e){
+    if(padWi == null || padMode !== 'trace') return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(e.preventDefault) e.preventDefault();
+    const r = cvs.getBoundingClientRect();
+    if(!(r.width > 0) || !(r.height > 0)) return;
+    sizeCanvas(cvs);
+    const wi = padWi;
+    const sw = Math.max(12, Math.round(r.width * 0.045));
+    const stroke = { w:sw, pts:[{ x:(e.clientX - r.left) / r.width, y:(e.clientY - r.top) / r.height }] };
+    if(!traces.has(wi)) traces.set(wi, []);
+    traces.get(wi).push(stroke);
+    const ov = $('padOverlay'); if(ov) ov.classList.add('has-ink');
+    drawing = { cvs:cvs, wi:wi, stroke:stroke, pointerId:e.pointerId, ctx:cvs.getContext('2d') };
+    try{ if(cvs.setPointerCapture) cvs.setPointerCapture(e.pointerId); }catch(err){}
+    drawLiveSegment(drawing);
+  });
+  cvs.addEventListener('pointermove', function(e){
+    if(!drawing || e.pointerId !== drawing.pointerId) return;
+    if(e.preventDefault) e.preventDefault();
+    const r = drawing.cvs.getBoundingClientRect();
+    if(!(r.width > 0) || !(r.height > 0)) return;
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const pts = drawing.stroke.pts;
+    const last = pts[pts.length - 1];
+    if(Math.sqrt((x - last.x) * (x - last.x) + (y - last.y) * (y - last.y)) < 0.003) return;
+    pts.push({ x:x, y:y });
+    drawLiveSegment(drawing);
+  });
+  cvs.addEventListener('pointerup', endTraceStroke);
+  cvs.addEventListener('pointercancel', endTraceStroke);
+})();
 
 const HZ = {
   token: 0, raf: 0, playing: false, t0: 0, cur: 0,
@@ -2231,6 +2173,145 @@ const HZ = {
     this.artEl = null; this.board = null; this.wi = null;
   }
 };
+
+/* ================= 전체 화면 큰 쓰기 판(오버레이) =================
+   평상시 카드의 삽화·높이는 그대로 두고, 좌하단 ✍ 획순 버튼을 누르면 화면 전체를 덮는 판이 열린다.
+   - 상단 바: ✍ 따라 쓰기 · 👀 획순 보기 · 🖼 그림(누르면 닫힘)
+   - 글자 수에 맞춘 큰 정사각형 칸: 1글자 1칸 · 2글자 위아래 세로 2칸 · 3글자 2+1 · 4글자 2×2
+   - layoutPad가 남은 높이·폭에 맞춰 --pad-cell을 계산해 스크롤 없이 한 화면에 다 들어가게 한다 */
+let padWi = null, padMode = 'view', padHistoryPushed = false, padHistoryOwnBack = false;
+function padOpen(){ return padWi !== null; }
+function pushPadHistory(){
+  if(padHistoryPushed) return;
+  try{
+    if(window.history && typeof window.history.pushState === 'function'){
+      window.history.pushState({ hsk5Pad: 'pad' }, '');
+      padHistoryPushed = true;
+    }
+  }catch(e){ padHistoryPushed = false; }
+}
+function popPadHistoryOnClose(){
+  if(!padHistoryPushed) return;
+  padHistoryPushed = false;
+  padHistoryOwnBack = true;
+  try{
+    if(window.history && typeof window.history.back === 'function'){
+      window.history.back();
+      setTimeout(function(){ padHistoryOwnBack = false; }, 500);
+    } else padHistoryOwnBack = false;
+  }catch(e){ padHistoryOwnBack = false; }
+}
+function layoutPad(){
+  const stage = $('padStage'), board = $('padBoard');
+  if(!stage || !board) return;
+  const n = Math.max(1, +(board.dataset.n || 1));
+  const gap = 10;
+  let cols = 1, rows = 1;
+  if(n === 2){ cols = 1; rows = 2; }
+  else if(n === 3 || n === 4){ cols = 2; rows = 2; }
+  else if(n > 4){ cols = Math.ceil(Math.sqrt(n)); rows = Math.ceil(n / cols); }
+  const r = stage.getBoundingClientRect();
+  const W = r.width || 0, Hh = r.height || 0;
+  if(!(W > 0) || !(Hh > 0)) return;
+  let cell = Math.floor(Math.min((W - gap * (cols - 1)) / cols, (Hh - gap * (rows - 1)) / rows));
+  if(n === 1) cell = Math.min(cell, 320);
+  if(n === 2) cell = Math.min(cell, 280);
+  if(n >= 3) cell = Math.min(cell, 300);
+  cell = Math.max(60, cell);
+  board.dataset.cols = String(cols);
+  board.dataset.rows = String(rows);
+  board.style.setProperty('--pad-gap', gap + 'px');
+  board.style.setProperty('--pad-cell', cell + 'px');
+  board.style.gridTemplateColumns = 'repeat(' + cols + ', ' + cell + 'px)';
+}
+function syncPadSeg(){
+  const bar = $('padBar');
+  const btns = bar && bar.querySelectorAll ? bar.querySelectorAll('.seg-btn') : [];
+  for(let k = 0; k < btns.length; k++){
+    const b = btns[k];
+    if(!b || !b.dataset || !b.classList) continue;
+    const on = b.dataset.modeBtn === padMode;
+    b.classList.toggle('on', on);
+    if(b.setAttribute) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    else if(b.attrs) b.attrs['aria-pressed'] = on ? 'true' : 'false';
+  }
+}
+function sizePadCanvas(){
+  const cvs = $('padCanvas');
+  if(cvs) sizeCanvas(cvs);
+}
+function redrawPad(){
+  const cvs = $('padCanvas');
+  if(cvs && padWi != null) drawTraceOnCanvas(cvs, padWi);
+}
+function openPad(wi, mode){
+  if(wi == null || !WORDS[wi]) return;
+  const w = WORDS[wi];
+  const ov = $('padOverlay');
+  if(!ov) return;
+  if(anySheetOpen()) closeSheets(true);
+  cancelPendingAdvance();
+  padWi = wi;
+  ov.hidden = false;
+  ov.dataset.mode = 'view';
+  $('padWord').innerHTML = '<b>' + esc(w.w) + '</b><span class="py" aria-label="병음">' + pyHTML(w.py) + '</span>';
+  $('hint').classList.remove('show');
+  HZ.reset();
+  HZ.build($('padStage'), wi);
+  layoutPad();
+  setPadMode(mode === 'trace' ? 'trace' : 'view');
+  pushPadHistory();
+}
+function closePad(skipHistory){
+  if(padWi == null) return;
+  const ov = $('padOverlay');
+  HZ.reset();
+  if(ov){
+    ov.hidden = true;
+    ov.classList.remove('tracing', 'has-ink');
+    ov.dataset.mode = 'illust';
+  }
+  padWi = null; padMode = 'view';
+  if(skipHistory !== true) popPadHistoryOnClose();
+}
+function setPadMode(mode){
+  if(padWi == null) return;
+  if(mode === 'illust'){ closePad(); return; }
+  padMode = (mode === 'trace') ? 'trace' : 'view';
+  const ov = $('padOverlay');
+  if(!ov) return;
+  ov.dataset.mode = padMode;
+  ov.classList.toggle('tracing', padMode === 'trace');
+  syncPadSeg();
+  if(padMode === 'view'){
+    HZ.replay();
+  } else {
+    HZ.cancel();
+    layoutPad();
+    sizePadCanvas();
+    redrawPad();
+  }
+}
+function clearPad(){
+  if(padWi == null) return;
+  traces.set(padWi, []);
+  redrawPad();
+}
+(function bindPad(){
+  const ov = $('padOverlay');
+  if(!ov || !ov.addEventListener) return;
+  ov.addEventListener('click', function(e){
+    const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if(!el) return;
+    const act = el.dataset ? el.dataset.act : null;
+    if(act === 'mode') setPadMode(el.dataset.modeBtn);
+    else if(act === 'clear') clearPad();
+  });
+  /* iOS 길게 누르기 복사하기 / 찾아보기 / 번역 팝업 차단 */
+  ['contextmenu', 'selectstart', 'dragstart'].forEach(function(ev){
+    ov.addEventListener(ev, function(e){ if(e.preventDefault) e.preventDefault(); });
+  });
+})();
 
 /* ================= 시작 ================= */
 function init(){
