@@ -79,7 +79,7 @@ button:active{ transform:scale(.975); }
 .art-badge{ position:absolute; left:8px; bottom:8px; z-index:5; pointer-events:none; padding:5px 10px; border-radius:999px; background:var(--art-badge-bg); color:var(--art-badge-ink); font-size:12.5px; font-weight:800; line-height:1; letter-spacing:.01em; box-shadow:0 2px 8px rgba(20,16,8,.18); }
 .art.stroke-on .art-badge{ display:none; }
 .art-back{ position:absolute; top:8px; left:8px; z-index:6; min-height:40px; padding:0 14px; border-radius:999px; border:0; background:var(--ink); color:var(--ground); font-size:15px; font-weight:800; line-height:1; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(20,16,8,.28); }
-.hz-board{ display:flex; align-items:stretch; justify-content:center; gap:clamp(2px, 1vw, 10px); width:100%; height:100%; padding:10px 12px; box-sizing:border-box; }
+.hz-board{ display:flex; align-items:stretch; justify-content:center; gap:2px; width:100%; height:100%; padding:4px 8px; box-sizing:border-box; }
 .hz-char{ flex:1 1 0; min-width:0; height:100%; display:flex; align-items:center; justify-content:center; }
 .hz-char svg{ width:100%; height:100%; display:block; }
 .hz-char .hz-txt{ font-family:'Noto Sans SC', 'PingFang SC', sans-serif; font-weight:800; font-size:clamp(34px, 11vw, 76px); line-height:1; color:var(--hz-ink); }
@@ -1683,6 +1683,8 @@ function hzStrokeLen(pts){
 }
 function hzBoardHTML(word, uid){
   let out = '';
+  /* 2글자 단어는 정사각 글자 상자를 아래쪽에 붙여(xMidYMax) 좌측 상단 `그림` 버튼이 첫 글자 획을 덜 가리게 한다 */
+  const par = word.length === 2 ? 'xMidYMax meet' : 'xMidYMid meet';
   for(let ci = 0; ci < word.length; ci++){
     const ch = word.charAt(ci);
     const d = (typeof HZDATA !== 'undefined' && HZDATA) ? HZDATA[ch] : null;
@@ -1704,9 +1706,36 @@ function hzBoardHTML(word, uid){
       guide += '<path d="' + strokes[k] + '"/>';
       live += '<path class="hz-s" data-ci="' + ci + '" data-k="' + k + '" data-len="' + lenS + '" d="' + hzPolyline(ext) + '" fill="none" stroke-width="' + HZ_STROKE_WIDTH + '" stroke-linecap="round" stroke-linejoin="miter" stroke-dasharray="' + lenS + ',' + lenS + '" stroke-dashoffset="' + lenS + '" opacity="0" clip-path="url(#' + cid + ')"/>';
     }
-    out += '<span class="hz-char" data-ch="' + esc(ch) + '"><svg class="hz-svg" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>' + defs + '</defs><g transform="translate(0,900) scale(1,-1)"><g class="hz-guide">' + guide + '</g><g class="hz-live">' + live + '</g></g></svg></span>';
+    out += '<span class="hz-char" data-ch="' + esc(ch) + '"><svg class="hz-svg" viewBox="0 0 1024 1024" preserveAspectRatio="' + par + '" aria-hidden="true"><defs>' + defs + '</defs><g transform="translate(0,900) scale(1,-1)"><g class="hz-guide">' + guide + '</g><g class="hz-live">' + live + '</g></g></svg></span>';
   }
   return out;
+}
+/* 글자 크기: hanzi-writer-data의 1024×1024 상자에는 빈 여백이 있어 글자가 작아 보인다.
+   실제 글리프(.hz-guide)의 getBBox를 재서 1024 중심(512,512)을 기준으로 여백만 잘라낸 정사각 viewBox로 바꾼다.
+   - 획 끝이 잘리지 않게 여백 22단위(+최소 반폭 410 → 최대 1.25배) · 512 초과 시 원래 0 0 1024 1024 유지
+   - 글자 위치(중심)는 그대로 두므로 글자 간 비율·정렬이 유지된다. getBBox가 없는 환경(테스트 DOM)에서는 원래 viewBox 그대로. */
+const HZ_FIT_PAD = 22, HZ_FIT_MIN = 410;
+function hzFitSvg(svg){
+  try{
+    if(!svg || typeof svg.querySelector !== 'function') return;
+    const g = svg.querySelector('.hz-guide');
+    if(!g || typeof g.getBBox !== 'function') return;
+    const b = g.getBBox();
+    if(!b || !(b.width > 0) || !(b.height > 0)) return;
+    const x0 = b.x, x1 = b.x + b.width;
+    const y0 = 900 - (b.y + b.height), y1 = 900 - b.y;
+    const D = Math.max(512 - x0, x1 - 512, 512 - y0, y1 - 512, 0);
+    const half = Math.min(512, Math.max(D + HZ_FIT_PAD, HZ_FIT_MIN));
+    if(!(half > 0) || half >= 512) return;
+    svg.setAttribute('viewBox', (512 - half).toFixed(1) + ' ' + (512 - half).toFixed(1) + ' ' + (2 * half).toFixed(1) + ' ' + (2 * half).toFixed(1));
+  }catch(e){}
+}
+function hzFitBoard(board){
+  try{
+    if(!board || typeof board.querySelectorAll !== 'function') return;
+    const svgs = board.querySelectorAll('.hz-svg');
+    for(let k = 0; k < svgs.length; k++) hzFitSvg(svgs[k]);
+  }catch(e){}
 }
 const HZ = {
   token: 0, raf: 0, playing: false, t0: 0, cur: 0,
@@ -1754,6 +1783,7 @@ const HZ = {
     try{ artEl.classList.add('stroke-on'); }catch(e){}
     try{ if(this.wrap) this.wrap.classList.add('stroke-on'); }catch(e){}
     if(this.back) this.back.hidden = false;
+    hzFitBoard(board);
     const els = board.querySelectorAll ? board.querySelectorAll('.hz-live path') : [];
     this.strokes = this.timeline(els).strokes;
     this.play();
