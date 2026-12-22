@@ -76,7 +76,7 @@ button:active{ transform:scale(.975); }
 /* 그림 탭 → 한자 획순 애니메이션 */
 .art-ill{ display:flex; width:100%; height:100%; align-items:center; justify-content:center; }
 .art.stroke-on .art-ill{ display:none; }
-.art-badge{ position:absolute; left:8px; bottom:8px; z-index:5; pointer-events:none; padding:5px 10px; border-radius:999px; background:var(--art-badge-bg); color:var(--art-badge-ink); font-size:12.5px; font-weight:800; line-height:1; letter-spacing:.01em; box-shadow:0 2px 8px rgba(20,16,8,.18); }
+.art-badge{ position:absolute; left:8px; bottom:8px; z-index:5; pointer-events:none; min-height:44px; padding:0 16px; border-radius:999px; background:var(--art-badge-bg); color:var(--art-badge-ink); font-size:16px; font-weight:800; line-height:1; letter-spacing:.01em; display:inline-flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 4px 14px rgba(20,16,8,.28); }
 .art.stroke-on .art-badge{ display:none; }
 .art-back{ position:absolute; top:8px; left:8px; z-index:6; min-height:40px; padding:0 14px; border-radius:999px; border:0; background:var(--ink); color:var(--ground); font-size:15px; font-weight:800; line-height:1; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(20,16,8,.28); }
 .hz-board{ display:flex; align-items:stretch; justify-content:center; gap:2px; width:100%; height:100%; padding:4px 8px; box-sizing:border-box; }
@@ -332,6 +332,15 @@ button:active{ transform:scale(.975); }
   .tb-title b{ font-size:17px; }
   .chip{ padding:0 10px; font-size:14px; }
 }
+/* 1권·2권 표기로 길어진 상단 제목이 잘리지 않도록 좁은 화면에서 여백·제목 크기만 소폭 조정 */
+@media (max-width:420px){
+  .topbar{ gap:6px; padding-left:8px; padding-right:8px; }
+  .tb-btn{ padding:0 10px; }
+  .tb-title b{ font-size:17px; }
+}
+@media (max-width:360px){
+  .tb-title b{ font-size:15.5px; }
+}
 </style>
 </head>
 <body>
@@ -342,7 +351,7 @@ button:active{ transform:scale(.975); }
 
   <header class="topbar">
     <button class="tb-btn" id="btnMenu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>과 선택</span></button>
-    <div class="tb-title"><b id="tbTitle">5급 1과(1~90)</b><small id="tbSub"></small></div>
+    <div class="tb-title"><b id="tbTitle">5급 2권 1과(1~90)</b><small id="tbSub"></small></div>
     <button class="tb-btn" id="btnStatus" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>현황</span></button>
     <div class="tb-bar" id="tbBar" aria-hidden="true"><i class="p-ok" id="tbBarOk"></i><i class="p-rev" id="tbBarRev"></i></div>
   </header>
@@ -410,6 +419,7 @@ const WORDS = DATA.words;
 const ILL = DATA.ill;
 const N = WORDS.length;
 const PFX = 'hsk5_vocab_v2_';
+const VOL = '2권';
 const GROUP = 90;                         // 90단어 과
 const NGROUP = Math.ceil(N / GROUP);      // 90단어씩 과 (마지막 과는 나머지)
 
@@ -458,7 +468,7 @@ function pyHTML(py){
 /* ================= 데이터 · 과 ================= */
 function groupLo(d){ return (d - 1) * GROUP + 1; }
 function groupHi(d){ return d >= NGROUP ? N : d * GROUP; }
-function selLabel(d){ return '5급 ' + d + '과(' + groupLo(d) + '~' + groupHi(d) + ')'; }
+function selLabel(d){ return '5급 ' + VOL + ' ' + d + '과(' + groupLo(d) + '~' + groupHi(d) + ')'; }
 function setIds(d){
   const lo = (d - 1) * GROUP, hi = (d >= NGROUP) ? N : d * GROUP;
   return WORDS.slice(lo, hi).map(function(w){ return w.i; });
@@ -525,7 +535,7 @@ function wordSlideHTML(si){
   const koCls = w.ko.length > 26 ? ' xlong' : (w.ko.length > 16 ? ' long' : '');
   return '<section class="slide" data-si="' + si + '" data-wi="' + wi + '">'
     + '<article class="card' + (hide ? ' veiled' : '') + '">'
-    + '<div class="card-top"><span class="pill src">5급 ' + state.sel.d + '과</span>' + suppPill + revPill + '</div>'
+    + '<div class="card-top"><span class="pill src">5급 ' + VOL + ' ' + state.sel.d + '과</span>' + suppPill + revPill + '</div>'
     + '<div class="art-wrap"><button class="art" type="button" data-act="stroke" aria-label="한자 획순 쓰기 보기"><span class="art-ill">' + ILL[w.ill].svg + '</span><span class="art-badge" aria-hidden="true">✍ 획순</span><span class="hz-board" hidden></span></button><button class="art-back" type="button" data-act="illust" aria-label="원래 그림 보기" hidden>그림</button></div>'
     + '<div class="word-row"><button class="word-btn" type="button" data-act="speak"><span class="word" style="--wsize:' + wordFontSize(w.w) + '">' + esc(w.w) + '</span></button>'
     + '<button class="speak-btn" type="button" data-act="speak" aria-label="발음 듣기">' + speakerSvg() + '</button></div>'
@@ -555,8 +565,8 @@ function doneHTML(){
   }
   const ns = nextSet(d);
   let nextLabel = '', nextAct = 'nextset';
-  if(ns) nextLabel = '📚 다음 단어장(5급 ' + ns + '과 · ' + groupSpan(ns) + ')으로 갈까요?';
-  else { nextLabel = '📚 5급 1과(' + groupSpan(1) + ')부터 다시 보기'; nextAct = 'firstset'; }
+  if(ns) nextLabel = '📚 다음 단어장(5급 ' + VOL + ' ' + ns + '과 · ' + groupSpan(ns) + ')으로 갈까요?';
+  else { nextLabel = '📚 5급 ' + VOL + ' 1과(' + groupSpan(1) + ')부터 다시 보기'; nextAct = 'firstset'; }
   const repeatBtn = '<button class="done-sec" type="button" data-act="repeat"' + (remainN===0?' disabled':'') + '>↻ 도전 ' + remainN + '개 다시 반복</button>';
   const nextBtn = '<button class="done-main done-go" type="button" data-act="' + nextAct + '">' + nextLabel + '</button>';
   const resetBtn = '<button class="done-ghost done-reset" type="button" data-act="resetcur">↺ 이 과만 리셋</button>';
@@ -1433,7 +1443,7 @@ function renderSets(){
   for(let g = 1; g <= NGROUP; g++){
     const ids = setIds(g);
     const st = setStatOf(ids);
-    html += tileHTML(g, '5급 ' + g + '과', groupLo(g) + '~' + groupHi(g), ids.length, st);
+    html += tileHTML(g, '5급 ' + VOL + ' ' + g + '과', groupLo(g) + '~' + groupHi(g), ids.length, st);
   }
   html += '</div>';
   $('setsBody').innerHTML = html;
@@ -1468,7 +1478,7 @@ function groupBarsHTML(){
   for(let g = 1; g <= NGROUP; g++){
     const st = setStatOf(setIds(g));
     const p = st.total ? Math.round(st.known / st.total * 100) : 0;
-    html += '<div class="stat-book"><b>5급 ' + g + '과</b><span class="bar"><i style="width:' + p + '%"></i></span><small>' + st.known + '/' + st.total + '</small></div>';
+    html += '<div class="stat-book"><b>5급 ' + VOL + ' ' + g + '과</b><span class="bar"><i style="width:' + p + '%"></i></span><small>' + st.known + '/' + st.total + '</small></div>';
   }
   return html + '</div>';
 }
