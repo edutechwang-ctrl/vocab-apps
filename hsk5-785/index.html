@@ -17,7 +17,8 @@
   --py:#37415A; --pos:#6A3410; --pos-bg:#F1DFC6;
   --hj:#1E5F52; --hj-bg:#DDF0E8;
   --t1:#C94A3F; --t2:#C46B18; --t3:#1E7A61; --t4:#2F5DA8; --t5:#667085;
-  --hz-guide:rgba(34,43,64,.16); --hz-ink:#222B40; --hz-accent:#E0664E; --art-badge-bg:rgba(34,43,64,.74); --art-badge-ink:#FFFFFF;
+  --hz-guide:rgba(34,43,64,.16); --hz-ink:#222B40; --hz-accent:#E0664E; --art-badge-bg:rgba(34,43,64,.78); --art-badge-ink:#FFFFFF;
+  --trace-ink:#E0664E; --hz-guide-trace:rgba(34,43,64,.22); --on-accent:#FFFFFF;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -32,6 +33,7 @@
     --hj:#8FE3C8; --hj-bg:#183A31;
     --t1:#FF8C82; --t2:#FFB866; --t3:#5EE0B8; --t4:#7BB0FF; --t5:#9AA4B8;
     --hz-guide:rgba(243,239,229,.18); --hz-ink:#F3EFE5; --hz-accent:#F08B72; --art-badge-bg:rgba(243,239,229,.92); --art-badge-ink:#171B28;
+    --trace-ink:#F08B72; --hz-guide-trace:rgba(243,239,229,.24); --on-accent:#1B120C;
   }
 }
 *{ -webkit-tap-highlight-color:transparent; }
@@ -73,13 +75,20 @@ button:active{ transform:scale(.975); }
 .card > *{ flex-shrink:0; }
 .art{ position:relative; flex:1; min-width:0; border-radius:24px; overflow:hidden; background:var(--card2); box-shadow:0 12px 26px rgba(90,60,30,.14); display:flex; align-items:center; justify-content:center; padding:0; border:0; font:inherit; color:var(--ink); }
 .art svg{ width:100%; height:100%; object-fit:contain; object-position:center; display:block; overflow:visible; }
-/* 그림 탭 → 한자 획순 애니메이션 */
+/* 그림 · 획순 보기 · 따라 쓰기: 기본 삽화 + 좌하단 ✍ 획순 버튼 → 상단 한 줄 3버튼 바 */
 .art-ill{ display:flex; width:100%; height:100%; align-items:center; justify-content:center; }
-.art.stroke-on .art-ill{ display:none; }
-.art-badge{ position:absolute; left:8px; bottom:8px; z-index:5; pointer-events:none; min-height:44px; padding:0 16px; border-radius:999px; background:var(--art-badge-bg); color:var(--art-badge-ink); font-size:16px; font-weight:800; line-height:1; letter-spacing:.01em; display:inline-flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 4px 14px rgba(20,16,8,.28); }
-.art.stroke-on .art-badge{ display:none; }
-.art-back{ position:absolute; top:8px; left:8px; z-index:6; min-height:40px; padding:0 14px; border-radius:999px; border:0; background:var(--ink); color:var(--ground); font-size:15px; font-weight:800; line-height:1; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(20,16,8,.28); }
-.hz-board{ display:flex; align-items:stretch; justify-content:center; gap:2px; width:100%; height:100%; padding:4px 8px; box-sizing:border-box; }
+.art[data-mode="view"] .art-ill, .art[data-mode="trace"] .art-ill{ display:none; }
+.art[data-mode="illust"] .hz-board{ display:none; }
+.art[data-mode="illust"] .trace-hint{ display:none; }
+.art-badge{ position:absolute; left:8px; bottom:8px; z-index:6; border:0; min-height:44px; padding:0 15px; border-radius:999px; background:var(--art-badge-bg); color:var(--art-badge-ink); font-size:15.5px; font-weight:800; line-height:1; letter-spacing:.01em; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; box-shadow:0 4px 14px rgba(20,16,8,.28); }
+.art[data-mode="view"] .art-badge, .art[data-mode="trace"] .art-badge{ display:none; }
+/* 상단 3분할 캡슐 버튼바 — 순서 고정: ✍ 따라 쓰기(왼쪽) · 👀 획순 보기(가운데) · 🖼 그림(오른쪽) */
+.art-bar{ position:absolute; top:8px; left:8px; right:8px; z-index:7; display:none; align-items:center; gap:4px; padding:4px; border-radius:999px; background:var(--card); box-shadow:0 4px 14px rgba(20,16,8,.2); }
+.art[data-mode="view"] .art-bar, .art[data-mode="trace"] .art-bar{ display:flex; }
+.seg-btn{ flex:1 1 0; min-width:0; height:36px; border:0; border-radius:999px; padding:0 6px; font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:transparent; color:var(--quiet); }
+.seg-btn .ico{ font-size:15px; line-height:1; flex:0 0 auto; }
+.seg-btn.on{ background:var(--ink); color:var(--ground); }
+.hz-board{ display:flex; align-items:stretch; justify-content:center; gap:2px; width:100%; height:100%; padding:52px 8px 6px; box-sizing:border-box; }
 .hz-char{ flex:1 1 0; min-width:0; height:100%; display:flex; align-items:center; justify-content:center; }
 .hz-char svg{ width:100%; height:100%; display:block; }
 .hz-char .hz-txt{ font-family:'Noto Sans SC', 'PingFang SC', sans-serif; font-weight:800; font-size:clamp(34px, 11vw, 76px); line-height:1; color:var(--hz-ink); }
@@ -88,6 +97,18 @@ button:active{ transform:scale(.975); }
 .hz-live path.cur{ stroke:var(--hz-accent); transition:none; }
 .hz-live path.done{ stroke:var(--hz-ink); }
 @media (prefers-reduced-motion: reduce){ .hz-live path{ transition:none; } }
+.art.tracing .hz-board{ gap:8px; padding:52px 6px 6px; }
+.art.tracing .hz-char{ background:var(--card); border-radius:14px; box-shadow:inset 0 0 0 1.5px var(--line); }
+.art.tracing .hz-guide path{ fill:var(--hz-guide-trace); }
+.art.tracing .hz-live{ display:none; }
+.trace-hint{ position:absolute; left:50%; top:58px; transform:translateX(-50%); z-index:4; pointer-events:none; background:var(--ink); color:var(--ground); opacity:.82; font-size:12px; font-weight:700; line-height:1.2; padding:5px 10px; border-radius:999px; white-space:nowrap; display:none; max-width:calc(100% - 20px); overflow:hidden; text-overflow:ellipsis; }
+.art.tracing .trace-hint{ display:block; }
+.art.tracing.has-ink .trace-hint{ display:none; }
+.trace-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; z-index:3; touch-action:none; pointer-events:none; }
+.art.tracing .trace-canvas{ pointer-events:auto; cursor:crosshair; }
+.trace-clear{ position:absolute; right:8px; bottom:8px; z-index:6; height:38px; padding:0 13px; border:0; border-radius:999px; background:var(--rev-bg); color:var(--rev); font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; box-shadow:0 3px 10px rgba(20,16,8,.2); }
+.art:not(.tracing) .trace-clear{ display:none; }
+.trace-clear .ico{ font-size:15px; line-height:1; }
 
 .word-row{ display:flex; align-items:center; gap:10px; }
 .word-btn{ flex:1; min-width:0; border:0; background:none; padding:0; text-align:left; display:flex; align-items:baseline; }
@@ -185,23 +206,45 @@ button:active{ transform:scale(.975); }
 @media (max-width:520px){ .nav-arrows{ display:none; } }
 
 /* ---------- completion ---------- */
-.done-card{ flex:1; min-height:0; width:100%; max-width:420px; margin:0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; gap:12px; background:var(--card); border-radius:28px; padding:24px 18px; box-sizing:border-box; overflow-y:auto; }
-.done-badge{ font-size:56px; line-height:1; }
-.done-card h2{ margin:2px 0 0; font-size:30px; font-weight:800; letter-spacing:-.02em; word-break:keep-all; line-height:1.2; }
+.done-card{ flex:1; min-height:0; width:100%; max-width:420px; margin:0 auto; display:flex; flex-direction:column; align-items:stretch;
+  text-align:center; gap:9px; background:var(--card); border-radius:28px; padding:16px 14px; box-sizing:border-box; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.done-badge{ font-size:46px; line-height:1; text-align:center; }
+.done-card h2{ margin:2px 0 0; font-size:30px; font-weight:800; letter-spacing:-.02em; word-break:keep-all; line-height:1.2; text-align:center; }
 .done-sub{ margin:0; color:var(--quiet); font-size:17px; font-weight:600; line-height:1.4; word-break:keep-all; }
 .done-stats{ display:flex; gap:8px; width:100%; margin:6px 0 2px; }
 .done-stats div{ flex:1; background:var(--card2); border-radius:16px; padding:12px 4px; display:flex; flex-direction:column; gap:3px; }
 .done-stats b{ font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.1; }
 .done-stats span{ font-size:14px; color:var(--quiet); font-weight:600; }
 .done-note{ margin:0; font-size:14.5px; color:var(--quiet); line-height:1.45; word-break:keep-all; }
-.done-btns{ display:flex; flex-direction:column; gap:10px; width:100%; margin-top:10px; }
+.done-btns{ display:flex; flex-direction:column; gap:10px; width:100%; margin-top:2px; }
 .done-btns button{ min-height:56px; border:0; border-radius:16px; font-size:17px; font-weight:800; padding:10px 12px; line-height:1.28; word-break:keep-all; }
+.done-btns button:disabled{ opacity:.42; }
 .done-btns button.done-go{ min-height:66px; font-size:19px; font-weight:800; background:var(--ok); color:var(--ok-ink); box-shadow:0 8px 20px rgba(47,138,99,.26); }
 .done-main{ background:var(--accent); color:#fff; }
 .done-sec{ background:var(--ink); color:var(--ground); }
 .done-ghost{ background:var(--card2); color:var(--quiet); }
 .done-btns button.done-reset{ background:transparent; color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--line); }
+
+/* ---------- 카톡 숙제 보고 (완료 카드 · 결과 시트) ---------- */
+.rep-wrap{ display:flex; flex-direction:column; gap:9px; width:100%; }
+.rep-card{ background:var(--card2); border-radius:20px; padding:13px 13px 12px; text-align:left; display:flex; flex-direction:column; gap:8px; }
+.rep-date{ font-size:13.5px; font-weight:800; color:var(--quiet); }
+.rep-title{ font-size:17px; font-weight:800; line-height:1.25; }
+.rep-stats{ display:flex; gap:6px; }
+.rep-stat{ flex:1; background:var(--card); border-radius:13px; padding:8px 4px 7px; display:flex; flex-direction:column; align-items:center; gap:1px; }
+.rep-stat b{ font-size:24px; font-weight:800; line-height:1.08; font-variant-numeric:tabular-nums; }
+.rep-stat span{ font-size:12.5px; font-weight:700; color:var(--quiet); }
+.rep-stat.ok b{ color:var(--chip-ok); } .rep-stat.rev b{ color:var(--chip-rev); } .rep-stat.rem b{ color:var(--chip-rem); }
+.rep-review{ background:var(--card); border-radius:13px; padding:8px 12px; display:flex; align-items:baseline; gap:8px; font-size:14px; }
+.rr-label{ flex:0 0 auto; font-weight:800; color:var(--quiet); }
+.rr-words{ font-weight:800; color:var(--ink); overflow-wrap:anywhere; }
+.rp-label{ font-size:12.5px; font-weight:700; color:var(--quiet); margin-top:1px; }
+.rp-text{ margin:0; background:var(--card); border-radius:13px; padding:10px 12px; font-family:Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  font-size:14px; line-height:1.5; font-weight:600; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink);
+  user-select:text; -webkit-user-select:text; -webkit-touch-callout:default; }
+.copy-btn{ width:100%; min-height:56px; border:0; border-radius:16px; background:var(--accent); color:var(--on-accent); font-size:18px; font-weight:800; box-shadow:0 8px 20px rgba(224,102,78,.26); }
+.copy-btn.copied{ background:var(--ok); color:var(--ok-ink); box-shadow:0 8px 20px rgba(47,138,99,.26); }
+.sheet-note{ margin:0 0 8px; font-size:13.5px; font-weight:700; color:var(--accent); }
 
 /* ---------- sheets ---------- */
 .scrim{ position:absolute; inset:0; z-index:40; background:rgba(18,14,8,.46); }
@@ -322,6 +365,10 @@ button:active{ transform:scale(.975); }
   .done-sub{ font-size:15px; }
   .done-btns button{ min-height:50px; font-size:16px; padding:8px 12px; }
   .done-btns button.done-go{ min-height:58px; font-size:17.5px; }
+  .seg-btn{ height:34px; font-size:13px; }
+  .hz-board{ padding:48px 8px 6px; }
+  .art.tracing .hz-board{ padding:48px 6px 6px; }
+  .trace-hint{ top:54px; }
 }
 @media (max-width:359px){
   .card-top{ padding-right:220px; }
@@ -332,14 +379,21 @@ button:active{ transform:scale(.975); }
   .tb-title b{ font-size:17px; }
   .chip{ padding:0 10px; font-size:14px; }
 }
-/* 1권·2권 표기로 길어진 상단 제목이 잘리지 않도록 좁은 화면에서 여백·제목 크기만 소폭 조정 */
+/* 1권·2권 표기로 길어진 상단 제목 + 결과 버튼이 좁은 화면에서도 겹치지 않도록 여백·글자 크기 조정 */
 @media (max-width:420px){
-  .topbar{ gap:6px; padding-left:8px; padding-right:8px; }
-  .tb-btn{ padding:0 10px; }
-  .tb-title b{ font-size:17px; }
+  .topbar{ gap:5px; padding-left:8px; padding-right:8px; }
+  .tb-btn{ padding:0 8px; font-size:15px; gap:4px; }
+  .tb-btn svg{ width:18px; height:18px; }
+  .tb-title b{ font-size:16px; }
+}
+@media (max-width:380px){
+  .tb-btn{ padding:0 7px; font-size:14.5px; }
+  .tb-title b{ font-size:15.5px; }
+  .seg-btn{ font-size:12.5px; padding:0 4px; gap:3px; }
+  .seg-btn .ico{ font-size:14px; }
 }
 @media (max-width:360px){
-  .tb-title b{ font-size:15.5px; }
+  .tb-title b{ font-size:14.5px; }
 }
 </style>
 </head>
@@ -353,6 +407,7 @@ button:active{ transform:scale(.975); }
     <button class="tb-btn" id="btnMenu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>과 선택</span></button>
     <div class="tb-title"><b id="tbTitle">5급 2권 1과(1~90)</b><small id="tbSub"></small></div>
     <button class="tb-btn" id="btnStatus" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>현황</span></button>
+    <button class="tb-btn" id="btnReport" type="button" aria-label="카톡 숙제 보고">결과</button>
     <div class="tb-bar" id="tbBar" aria-hidden="true"><i class="p-ok" id="tbBarOk"></i><i class="p-rev" id="tbBarRev"></i></div>
   </header>
 
@@ -388,6 +443,11 @@ button:active{ transform:scale(.975); }
     <div class="sheet-body" id="statusBody"></div>
   </section>
 
+  <section class="sheet" id="sheetReport" hidden aria-label="카톡 숙제 보고">
+    <div class="sheet-head"><h2>카톡 숙제 보고</h2><button class="xbtn" type="button" data-close>✕</button></div>
+    <div class="sheet-body" id="reportBody"></div>
+  </section>
+
   <section class="sheet" id="sheetDetail" hidden aria-label="한자·예문">
     <div class="sheet-head"><h2>한자 · 예문</h2><button class="xbtn" type="button" data-close>✕</button></div>
     <div class="sheet-body" id="detailBody"></div>
@@ -420,6 +480,7 @@ const ILL = DATA.ill;
 const N = WORDS.length;
 const PFX = 'hsk5_vocab_v2_';
 const VOL = '2권';
+const COPY_LABEL = '📋 카톡 보고 복사';
 const GROUP = 90;                         // 90단어 과
 const NGROUP = Math.ceil(N / GROUP);      // 90단어씩 과 (마지막 과는 나머지)
 
@@ -509,6 +570,119 @@ function orderReviewFirst(ids){
 }
 function nextSet(d){ return (d >= 1 && d < NGROUP) ? d + 1 : null; }
 
+/* ================= 날짜(KST) · 카톡 숙제 보고 ================= */
+function todayKST(){
+  try{
+    const s = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  }catch(e){}
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  const p = function(n){ return String(n).padStart(2, '0'); };
+  return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+}
+/* 지금 보는 과(state.sel.d)의 숙제 보고: 오늘 날짜 · HSK 5급 1권/2권 N과 · 외움/도전/남음 · 다시 볼 단어 */
+function buildReport(){
+  const d = state.sel.d;
+  const ids = setIds(d);
+  const date = todayKST();
+  let knownN = 0, reviewWords = [], unseenN = 0;
+  for(let k = 0; k < ids.length; k++){
+    const i = ids[k];
+    if(known.has(i)) knownN++;
+    else if(review.has(i)) reviewWords.push(WORDS[i].w);
+    else unseenN++;
+  }
+  const title = 'HSK 5급 ' + VOL + ' ' + d + '과';
+  const lines = [];
+  lines.push('📅 ' + date);
+  lines.push('📖 ' + title);
+  lines.push('✅ 외움 ' + knownN + ' / 🔁 도전 ' + reviewWords.length);
+  if(reviewWords.length) lines.push('🔁 다시 볼 단어: ' + reviewWords.join(', '));
+  else if(unseenN > 0) lines.push('🔁 다시 볼 단어: 아직 없음 (안 본 단어 ' + unseenN + '개)');
+  else lines.push('🔁 다시 볼 단어: 없음 🎉');
+  if(unseenN > 0 && reviewWords.length) lines.push('👀 아직 안 본 단어: ' + unseenN + '개');
+  return { date:date, title:title, knownN:knownN, reviewN:reviewWords.length, reviewWords:reviewWords, unseenN:unseenN, text:lines.join('\n') };
+}
+function reportInnerHTML(r){
+  let rw;
+  if(r.reviewWords.length) rw = r.reviewWords.map(esc).join(', ');
+  else if(r.unseenN > 0) rw = '아직 없음 (안 본 단어 ' + r.unseenN + '개)';
+  else rw = '없음 🎉';
+  return '<div class="rep-card">'
+    + '<div class="rep-date">📅 ' + esc(r.date) + '</div>'
+    + '<div class="rep-title">' + esc(r.title) + '</div>'
+    + '<div class="rep-stats">'
+    +   '<div class="rep-stat ok"><b>' + r.knownN + '</b><span>외움</span></div>'
+    +   '<div class="rep-stat rev"><b>' + r.reviewN + '</b><span>도전</span></div>'
+    +   '<div class="rep-stat rem"><b>' + r.unseenN + '</b><span>남음</span></div>'
+    + '</div>'
+    + '<div class="rep-review"><span class="rr-label">다시 볼 단어</span><span class="rr-words">' + rw + '</span></div>'
+    + '<div class="rp-label">카톡에 붙여넣을 문구</div>'
+    + '<pre class="rp-text" data-report-text>' + esc(r.text) + '</pre>'
+    + '</div>';
+}
+function reportSheetHTML(){
+  const r = buildReport();
+  const note = r.unseenN > 0 ? '<p class="sheet-note">아직 ' + r.unseenN + '개 남았어요 · 지금까지 기록 미리보기</p>' : '';
+  return note
+    + '<div class="rep-wrap">' + reportInnerHTML(r)
+    + '<button class="copy-btn" type="button" data-act="copyreport">' + COPY_LABEL + '</button>'
+    + '</div>';
+}
+function legacyCopy(text){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ ta.setSelectionRange(0, text.length); }catch(e){}
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function flashCopied(){
+  document.querySelectorAll('.copy-btn').forEach(function(b){
+    b.textContent = '✅ 복사됨!';
+    b.classList.add('copied');
+    clearTimeout(b._t);
+    b._t = setTimeout(function(){ b.textContent = COPY_LABEL; b.classList.remove('copied'); }, 2600);
+  });
+}
+function copyReport(){
+  const text = buildReport().text;
+  const done = function(ok){
+    if(ok){ flashCopied(); toast('카톡 보고 문구를 복사했어요!'); }
+    else fallbackSelect();
+  };
+  /* 1) iOS WKWebView: 탭(사용자 제스처) 안에서 동기로 textarea + execCommand('copy')를 먼저 시도.
+        (navigator.clipboard.writeText는 아이폰 화면에서 거부되므로 비동기 거절을 기다리지 않는다) */
+  let ok = false;
+  try{ ok = legacyCopy(text); }catch(e){ ok = false; }
+  if(ok){ done(true); return; }
+  /* 2) Clipboard API */
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+      return;
+    }
+  }catch(e){}
+  done(false);
+}
+function fallbackSelect(){
+  let pre = null;
+  try{ pre = document.querySelector('#sheetReport:not([hidden]) [data-report-text]') || document.querySelector('.slide.done [data-report-text]'); }catch(e){}
+  if(pre){
+    try{
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }catch(e){}
+  }
+  toast('복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요');
+}
+
 /* ================= 슬라이드 HTML ================= */
 function etymChips(w){
   const parts = w.parts || [];
@@ -536,7 +710,19 @@ function wordSlideHTML(si){
   return '<section class="slide" data-si="' + si + '" data-wi="' + wi + '">'
     + '<article class="card' + (hide ? ' veiled' : '') + '">'
     + '<div class="card-top"><span class="pill src">5급 ' + VOL + ' ' + state.sel.d + '과</span>' + suppPill + revPill + '</div>'
-    + '<div class="art-wrap"><button class="art" type="button" data-act="stroke" aria-label="한자 획순 쓰기 보기"><span class="art-ill">' + ILL[w.ill].svg + '</span><span class="art-badge" aria-hidden="true">✍ 획순</span><span class="hz-board" hidden></span></button><button class="art-back" type="button" data-act="illust" aria-label="원래 그림 보기" hidden>그림</button></div>'
+    + '<div class="art-wrap"><div class="art" data-mode="illust">'
+    +   '<span class="art-ill" aria-hidden="true">' + ILL[w.ill].svg + '</span>'
+    +   '<button class="art-badge" type="button" data-act="stroke" aria-label="한자 획순 보기">✍ 획순</button>'
+    +   '<div class="art-bar" role="group" aria-label="보기 방식">'
+    +     '<button class="seg-btn" type="button" data-act="mode" data-mode-btn="trace" aria-pressed="false"><span class="ico" aria-hidden="true">✍</span>따라 쓰기</button>'
+    +     '<button class="seg-btn" type="button" data-act="mode" data-mode-btn="view" aria-pressed="false"><span class="ico" aria-hidden="true">👀</span>획순 보기</button>'
+    +     '<button class="seg-btn" type="button" data-act="mode" data-mode-btn="illust" aria-pressed="false"><span class="ico" aria-hidden="true">🖼</span>그림</button>'
+    +   '</div>'
+    +   '<div class="hz-board" aria-hidden="true"></div>'
+    +   '<div class="trace-hint" aria-hidden="true">✍ 회색 글자 위에 손가락으로 따라 써 보세요</div>'
+    +   '<canvas class="trace-canvas" aria-label="손가락으로 따라 쓰기"></canvas>'
+    +   '<button class="trace-clear" type="button" data-act="clear"><span class="ico" aria-hidden="true">🧽</span>지우기</button>'
+    + '</div></div>'
     + '<div class="word-row"><button class="word-btn" type="button" data-act="speak"><span class="word" style="--wsize:' + wordFontSize(w.w) + '">' + esc(w.w) + '</span></button>'
     + '<button class="speak-btn" type="button" data-act="speak" aria-label="발음 듣기">' + speakerSvg() + '</button></div>'
     + '<div class="meta"><span class="py" aria-label="병음">' + pyHTML(w.py) + '</span><span class="pos">' + esc(w.pos) + '</span>' + hjPill + '</div>'
@@ -576,12 +762,9 @@ function doneHTML(){
     + '<div class="done-badge">' + badge + '</div>'
     + '<h2>' + esc(title) + '</h2>'
     + '<p class="done-sub">' + esc(sub) + '</p>'
-    + '<div class="done-stats">'
-    + '<div><b>' + knownN + '</b><span>외움</span></div>'
-    + '<div><b>' + remainN + '</b><span>남음</span></div>'
-    + '<div><b>' + reviewN + '</b><span>도전</span></div>'
+    + '<div class="rep-wrap">' + reportInnerHTML(buildReport())
+    + '<button class="copy-btn" type="button" data-act="copyreport">' + COPY_LABEL + '</button>'
     + '</div>'
-    + '<p class="done-note">✅ 외웠어요로 표시한 단어는 다음 회독부터 자동으로 건너뛰어요.</p>'
     + '<div class="done-btns">' + nextBtn + repeatBtn + resetBtn + restBtn + '</div></div></section>';
 }
 function slideHTML(si){
@@ -725,6 +908,10 @@ function snapBack(){
 }
 
 /* ================= 제스처 · 휠 · 키보드 ================= */
+/* 따라 쓰기 영역(.art.tracing) 안에서 시작한 터치·마우스·휠은 카드 스와이프로 가로채지 않는다 */
+function traceTarget(t){
+  try{ return !!(t && t.closest && t.closest('.art.tracing')); }catch(e){ return false; }
+}
 function dragStart(y, id){
   if(animating || anySheetOpen()) return;
   if(pendingAdvance) cancelPendingAdvance();
@@ -762,6 +949,7 @@ function dragEnd(){
 }
 vp.addEventListener('touchstart', function(e){
   if(e.touches.length !== 1) return;
+  if(traceTarget(e.target)) return;
   dragStart(e.touches[0].clientY, e.touches[0].identifier);
 }, { passive:true });
 vp.addEventListener('touchmove', function(e){
@@ -783,6 +971,7 @@ vp.addEventListener('touchcancel', function(){ if(drag){ drag = null; snapBack()
 let mouseDrag = null;
 vp.addEventListener('mousedown', function(e){
   if(e.button !== 0) return;
+  if(traceTarget(e.target)) return;
   mouseDrag = { y0:e.clientY, t0:performance.now(), dy:0, active:false };
   drag = { y0:e.clientY, t0:performance.now(), dy:0, active:false, id:'mouse' };
 });
@@ -796,7 +985,7 @@ window.addEventListener('mouseup', function(){
 
 let wheelAcc = 0, wheelTimer = 0, wheelLock = 0;
 vp.addEventListener('wheel', function(e){
-  if(anySheetOpen()) return;
+  if(anySheetOpen() || traceTarget(e.target)) return;
   e.preventDefault();
   wheelAcc += e.deltaY;
   clearTimeout(wheelTimer);
@@ -920,9 +1109,15 @@ track.addEventListener('click', function(e){
     if(sl) TTS.toggle(+sl.dataset.wi, el);
   } else if(act === 'stroke'){
     const sl = el.closest('.slide');
-    if(sl) HZ.tapArt(el, sl);
-  } else if(act === 'illust'){
-    HZ.reset();
+    if(sl) setMode(sl, 'view');
+  } else if(act === 'mode'){
+    const sl = el.closest('.slide');
+    if(sl) setMode(sl, el.dataset.modeBtn);
+  } else if(act === 'clear'){
+    const sl = el.closest('.slide');
+    if(sl) clearTrace(sl);
+  } else if(act === 'copyreport'){
+    copyReport();
   } else if(act === 'reveal'){
     const sl = el.closest('.slide');
     if(sl){
@@ -1267,9 +1462,13 @@ $('btnStatus').addEventListener('click', function(){
   renderStatus();
   openSheet('sheetStatus');
 });
+$('btnReport').addEventListener('click', function(){
+  $('reportBody').innerHTML = reportSheetHTML();
+  openSheet('sheetReport');
+});
 
 /* ================= 시트 공통 ================= */
-const SHEETS = ['sheetSets', 'sheetStatus', 'sheetDetail'];
+const SHEETS = ['sheetSets', 'sheetStatus', 'sheetReport', 'sheetDetail'];
 function anySheetOpen(){ return SHEETS.some(function(id){ return !$(id).hidden; }) || !$('confirm').hidden; }
 /* ================= 상세 시트: 오른쪽으로 밀면 메인 화면으로(스와이프-백) =================
    왼쪽 엄지로 화면을 오른쪽으로 밀면 닫힌다. 세로 스크롤(dy)은 건드리지 않는다. */
@@ -1392,6 +1591,11 @@ function closeSheets(){
 $('scrim').addEventListener('click', closeSheets);
 document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', closeSheets); });
 $('btnDetailBack').addEventListener('click', function(){ closeSheets(); });
+$('sheetReport').addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  if(el.dataset.act === 'copyreport') copyReport();
+});
 let confirmKind = 'all';
 function openConfirm(msg, kind){
   if(msg) $('confirmMsg').textContent = msg;
@@ -1652,14 +1856,13 @@ $('detailBody').addEventListener('click', function(e){
   }
 });
 
-/* ================= 그림 탭 → 한자 획순 애니메이션 =================
+/* ================= 한자 획순 데이터 · 보드 (그림 → 👀 획순 보기 / ✍ 따라 쓰기) =================
    - 데이터: hanzi-writer-data 2.0.1(Make Me a Hanzi 계열 · Arphic Public License 글리프)에서
      이 권에 나오는 한자만 strokes·medians로 줄여 HTML 안에 오프라인 내장(HZDATA). 런타임 네트워크 요청 0건.
    - 그리기(hanzi-writer와 같은 SVG 기법): 글자마다 1024×1024 SVG · 가이드는 모든 획을 옅은 회색(--hz-guide)으로 채움 ·
      진행 중인 획은 그 획 모양 clipPath 안에서 median 중심선(stroke-width 200)을 dashoffset으로 드러낸다.
      진행 중은 강조색(--hz-accent), 끝난 획은 본색(--hz-ink)으로 정착.
-   - 왼쪽 글자부터 한 획씩 순서대로. 그림 박스 재탭 = 처음부터(replay),
-     `그림` 버튼 · 카드 전환(renderWindow/onSlideChange) · 드래그 시작 시 삽화 상태로 초기화. */
+   - 왼쪽 글자부터 한 획씩 순서대로. `👀 획순 보기` 재탭 = 처음부터(replay), `🖼 그림` 버튼 · 카드 전환(renderWindow/onSlideChange) · 드래그 시작 시 삽화 상태로 초기화. */
 let hzUid = 0;
 const HZ_STROKE_WIDTH = 200;
 function hzExtendStart(pts){
@@ -1747,9 +1950,170 @@ function hzFitBoard(board){
     for(let k = 0; k < svgs.length; k++) hzFitSvg(svgs[k]);
   }catch(e){}
 }
+/* ================= 따라 쓰기 캔버스 (회색 한자 가이드 위 주황 붓선) ================= */
+const traces = new Map();     // word.i -> [{ w, pts:[{x,y} 정규화 0..1] }]
+function traceInkColor(){
+  try{
+    const c = getComputedStyle(document.documentElement).getPropertyValue('--trace-ink').trim();
+    return c || '#E0664E';
+  }catch(e){ return '#E0664E'; }
+}
+function sizeCanvas(cvs){
+  if(!cvs) return false;
+  const r = cvs.getBoundingClientRect();
+  if(!(r.width > 0) || !(r.height > 0)) return false;
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  let changed = false;
+  if(cvs.width !== w || cvs.height !== h){ cvs.width = w; cvs.height = h; changed = true; }
+  cvs._dpr = dpr; cvs._w = r.width; cvs._h = r.height;
+  return changed;
+}
+function drawStrokeFull(ctx, stroke, W, Hh, color){
+  const pts = stroke.pts;
+  if(!pts.length) return;
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = stroke.w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if(pts.length === 1){
+    ctx.beginPath(); ctx.arc(pts[0].x * W, pts[0].y * Hh, stroke.w / 2, 0, Math.PI * 2); ctx.fill(); return;
+  }
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x * W, pts[0].y * Hh);
+  if(pts.length === 2){ ctx.lineTo(pts[1].x * W, pts[1].y * Hh); ctx.stroke(); return; }
+  for(let k = 1; k < pts.length - 1; k++){
+    const mx = (pts[k].x + pts[k + 1].x) / 2 * W;
+    const my = (pts[k].y + pts[k + 1].y) / 2 * Hh;
+    ctx.quadraticCurveTo(pts[k].x * W, pts[k].y * Hh, mx, my);
+  }
+  const last = pts[pts.length - 1];
+  ctx.lineTo(last.x * W, last.y * Hh);
+  ctx.stroke();
+}
+function drawTraceOnCanvas(cvs, wi){
+  if(!cvs) return;
+  const dpr = cvs._dpr || 1, W = cvs._w || 0, Hh = cvs._h || 0;
+  if(!W || !Hh) return;
+  const ctx = cvs.getContext ? cvs.getContext('2d') : null;
+  if(!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, Hh);
+  const list = traces.get(wi) || [];
+  const color = traceInkColor();
+  for(let s = 0; s < list.length; s++) drawStrokeFull(ctx, list[s], W, Hh, color);
+  const art = cvs.closest ? cvs.closest('.art') : null;
+  if(art && art.classList) art.classList.toggle('has-ink', list.length > 0);
+}
+function redrawTrace(sl){
+  const cvs = sl.querySelector('.trace-canvas');
+  if(!cvs) return;
+  drawTraceOnCanvas(cvs, +sl.dataset.wi);
+}
+function clearTrace(sl){
+  if(!sl) return;
+  traces.set(+sl.dataset.wi, []);
+  redrawTrace(sl);
+}
+/* 그림(illust) · 획순 보기(view) · 따라 쓰기(trace) 모드 전환.
+   ✍ 획순 배지 → view로 바로 진입해 자동 획순 재생. 그림 버튼 또는 단어 이동 시 삽화 + ✍ 획순 배지로 복귀. */
+function setMode(sl, mode){
+  if(!sl) return;
+  const art = sl.querySelector('.art');
+  if(!art) return;
+  const wi = +sl.dataset.wi;
+  if(mode !== 'illust' && mode !== 'view' && mode !== 'trace') mode = 'illust';
+  art.dataset.mode = mode;
+  art.classList.toggle('tracing', mode === 'trace');
+  sl.querySelectorAll('.seg-btn').forEach(function(b){
+    const on = b.dataset.modeBtn === mode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if(mode === 'illust'){
+    HZ.cancel();
+    return;
+  }
+  $('hint').classList.remove('show');
+  if(HZ.wi !== wi || HZ.artEl !== art || !HZ.strokes.length) HZ.build(art, wi);
+  if(mode === 'view'){
+    HZ.replay();
+  } else {
+    HZ.cancel();
+    const cvs = sl.querySelector('.trace-canvas');
+    sizeCanvas(cvs);
+    redrawTrace(sl);
+  }
+}
+let drawing = null;
+function drawLiveSegment(d){
+  const ctx = d.ctx;
+  if(!ctx) return;
+  const W = d.cvs._w, Hh = d.cvs._h, pts = d.stroke.pts, n = pts.length;
+  if(!W || !Hh) return;
+  const color = traceInkColor();
+  ctx.setTransform(d.cvs._dpr, 0, 0, d.cvs._dpr, 0, 0);
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = d.stroke.w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if(n === 1){
+    ctx.beginPath(); ctx.arc(pts[0].x * W, pts[0].y * Hh, d.stroke.w / 2, 0, Math.PI * 2); ctx.fill(); return;
+  }
+  ctx.beginPath();
+  if(n === 2){
+    ctx.moveTo(pts[0].x * W, pts[0].y * Hh);
+    ctx.lineTo(pts[1].x * W, pts[1].y * Hh);
+  } else {
+    const p0 = pts[n - 3], p1 = pts[n - 2], p2 = pts[n - 1];
+    const mx0 = (p0.x + p1.x) / 2 * W, my0 = (p0.y + p1.y) / 2 * Hh;
+    const mx1 = (p1.x + p2.x) / 2 * W, my1 = (p1.y + p2.y) / 2 * Hh;
+    ctx.moveTo(mx0, my0);
+    ctx.quadraticCurveTo(p1.x * W, p1.y * Hh, mx1, my1);
+  }
+  ctx.stroke();
+}
+track.addEventListener('pointerdown', function(e){
+  const cvs = e.target.closest ? e.target.closest('.trace-canvas') : null;
+  if(!cvs) return;
+  const sl = cvs.closest('.slide');
+  const art = sl ? sl.querySelector('.art') : null;
+  if(!art || !art.classList.contains('tracing')) return;
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  if(e.preventDefault) e.preventDefault();
+  const r = cvs.getBoundingClientRect();
+  if(!(r.width > 0) || !(r.height > 0)) return;
+  sizeCanvas(cvs);
+  const wi = +sl.dataset.wi;
+  const stroke = { w:12, pts:[{ x:(e.clientX - r.left) / r.width, y:(e.clientY - r.top) / r.height }] };
+  if(!traces.has(wi)) traces.set(wi, []);
+  traces.get(wi).push(stroke);
+  art.classList.add('has-ink');
+  drawing = { cvs:cvs, wi:wi, stroke:stroke, pointerId:e.pointerId, ctx:cvs.getContext('2d') };
+  try{ if(cvs.setPointerCapture) cvs.setPointerCapture(e.pointerId); }catch(err){}
+  drawLiveSegment(drawing);
+});
+track.addEventListener('pointermove', function(e){
+  if(!drawing || e.pointerId !== drawing.pointerId) return;
+  if(e.preventDefault) e.preventDefault();
+  const r = drawing.cvs.getBoundingClientRect();
+  if(!(r.width > 0) || !(r.height > 0)) return;
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  const pts = drawing.stroke.pts;
+  const last = pts[pts.length - 1];
+  if(Math.sqrt((x - last.x) * (x - last.x) + (y - last.y) * (y - last.y)) < 0.003) return;
+  pts.push({ x:x, y:y });
+  drawLiveSegment(drawing);
+});
+function endTraceStroke(e){
+  if(!drawing) return;
+  if(e && e.pointerId !== drawing.pointerId) return;
+  const d = drawing; drawing = null;
+  try{ if(d.cvs.releasePointerCapture) d.cvs.releasePointerCapture(d.pointerId); }catch(err){}
+  drawTraceOnCanvas(d.cvs, d.wi);
+}
+track.addEventListener('pointerup', endTraceStroke);
+track.addEventListener('pointercancel', endTraceStroke);
+
 const HZ = {
   token: 0, raf: 0, playing: false, t0: 0, cur: 0,
-  strokes: [], art: null, board: null, back: null, wrap: null, slide: null, wi: null,
+  strokes: [], artEl: null, board: null, wi: null,
   now(){ try{ return (typeof performance !== 'undefined' && performance && performance.now) ? performance.now() : Date.now(); }catch(e){ return Date.now(); } },
   rafFn(fn){
     try{ if(typeof requestAnimationFrame === 'function') return requestAnimationFrame(fn); }catch(e){}
@@ -1774,32 +2138,21 @@ const HZ = {
     }
     return { strokes: list, total: t };
   },
-  tapArt(artEl, sl){
-    if(this.art === artEl && this.board && !this.board.hidden){ this.replay(); return; }
-    this.enter(artEl, sl);
-  },
-  enter(artEl, sl){
-    this.reset();
-    const wi = sl ? +sl.dataset.wi : NaN;
-    if(isNaN(wi) || !WORDS[wi]) return;
+  /* 획순 보드(.hz-board)에 이 단어의 글자를 만들고 타임라인만 준비(재생은 replay/play) */
+  build(artEl, wi){
+    this.cancel();
     const w = WORDS[wi];
+    if(!w || !artEl) return;
     const board = artEl.querySelector ? artEl.querySelector('.hz-board') : null;
     if(!board) return;
-    this.art = artEl; this.board = board; this.slide = sl; this.wi = wi;
-    this.wrap = sl.querySelector ? sl.querySelector('.art-wrap') : null;
-    this.back = sl.querySelector ? sl.querySelector('.art-back') : null;
+    this.artEl = artEl; this.board = board; this.wi = wi;
     board.innerHTML = hzBoardHTML(w.w, ++hzUid);
-    board.hidden = false;
-    try{ artEl.classList.add('stroke-on'); }catch(e){}
-    try{ if(this.wrap) this.wrap.classList.add('stroke-on'); }catch(e){}
-    if(this.back) this.back.hidden = false;
     hzFitBoard(board);
     const els = board.querySelectorAll ? board.querySelectorAll('.hz-live path') : [];
     this.strokes = this.timeline(els).strokes;
-    this.play();
   },
   replay(){
-    if(!this.strokes.length) return;
+    if(!this.strokes.length || !this.artEl) return;
     this.play();
   },
   play(){
@@ -1839,12 +2192,8 @@ const HZ = {
   },
   reset(){
     this.cancel();
-    try{ if(this.art) this.art.classList.remove('stroke-on'); }catch(e){}
-    try{ if(this.wrap) this.wrap.classList.remove('stroke-on'); }catch(e){}
-    try{ if(this.board){ this.board.hidden = true; this.board.innerHTML = ''; } }catch(e){}
-    try{ if(this.back) this.back.hidden = true; }catch(e){}
     this.strokes = []; this.cur = 0;
-    this.art = null; this.board = null; this.back = null; this.wrap = null; this.slide = null; this.wi = null;
+    this.artEl = null; this.board = null; this.wi = null;
   }
 };
 
