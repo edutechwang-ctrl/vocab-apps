@@ -75,21 +75,29 @@ button:active{ transform:scale(.975); }
 .card > *{ flex-shrink:0; }
 .art{ position:relative; flex:1; min-width:0; border-radius:24px; overflow:hidden; background:var(--card2); box-shadow:0 12px 26px rgba(90,60,30,.14); display:flex; align-items:center; justify-content:center; padding:0; border:0; font:inherit; color:var(--ink); }
 .art svg{ width:100%; height:100%; object-fit:contain; object-position:center; display:block; overflow:visible; }
-/* 그림 · 획순 보기 · 따라 쓰기: 기본 삽화 + 좌하단 ✍ 획순 버튼 → 상단 한 줄 3버튼 바 */
+/* 그림 · 획순 보기 · 따라 쓰기: 기본 삽화 + 좌하단 ✍ 획순 버튼 → 큰 네모 판으로 확장(board-open) */
 .art-ill{ display:flex; width:100%; height:100%; align-items:center; justify-content:center; }
 .art[data-mode="view"] .art-ill, .art[data-mode="trace"] .art-ill{ display:none; }
-.art[data-mode="illust"] .hz-board{ display:none; }
-.art[data-mode="illust"] .trace-hint{ display:none; }
 .art-badge{ position:absolute; left:8px; bottom:8px; z-index:6; border:0; min-height:44px; padding:0 15px; border-radius:999px; background:var(--art-badge-bg); color:var(--art-badge-ink); font-size:15.5px; font-weight:800; line-height:1; letter-spacing:.01em; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; box-shadow:0 4px 14px rgba(20,16,8,.28); }
 .art[data-mode="view"] .art-badge, .art[data-mode="trace"] .art-badge{ display:none; }
-/* 상단 3분할 캡슐 버튼바 — 순서 고정: ✍ 따라 쓰기(왼쪽) · 👀 획순 보기(가운데) · 🖼 그림(오른쪽) */
-.art-bar{ position:absolute; top:8px; left:8px; right:8px; z-index:7; display:none; align-items:center; gap:4px; padding:4px; border-radius:999px; background:var(--card); box-shadow:0 4px 14px rgba(20,16,8,.2); }
+/* 네모 판 모드: .art-wrap을 기본 삽화의 flex 크기(30vh)에서 내용 높이만큼 아래로 펼친다 */
+.art-wrap.board-open{ flex:0 0 auto; min-height:0; max-height:none; }
+.art-wrap.board-open .art{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:6px; padding:8px; box-sizing:border-box; }
+/* 상단 3분할 캡슐 버튼바 — 캔버스 바깥 위쪽 normal flow · 순서 고정: ✍ 따라 쓰기(왼쪽) · 👀 획순 보기(가운데) · 🖼 그림(오른쪽) */
+.art-bar{ display:none; flex:0 0 auto; align-items:center; gap:4px; padding:4px; width:100%; box-sizing:border-box; border-radius:999px; background:var(--card); box-shadow:0 2px 8px rgba(20,16,8,.12); }
 .art[data-mode="view"] .art-bar, .art[data-mode="trace"] .art-bar{ display:flex; }
 .seg-btn{ flex:1 1 0; min-width:0; height:36px; border:0; border-radius:999px; padding:0 6px; font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:transparent; color:var(--quiet); }
 .seg-btn .ico{ font-size:15px; line-height:1; flex:0 0 auto; }
 .seg-btn.on{ background:var(--ink); color:var(--ground); }
-.hz-board{ display:flex; align-items:stretch; justify-content:center; gap:2px; width:100%; height:100%; padding:52px 8px 6px; box-sizing:border-box; }
-.hz-char{ flex:1 1 0; min-width:0; height:100%; display:flex; align-items:center; justify-content:center; }
+/* 글자 칸 판(.hz-stage): 정사각형 칸들 + 칸 위만 정확히 덮는 따라 쓰기 캔버스(버튼·안내·지우기는 캔버스 바깥) */
+.hz-stage{ position:relative; width:100%; flex:0 0 auto; display:none; }
+.art[data-mode="view"] .hz-stage, .art[data-mode="trace"] .hz-stage{ display:block; }
+.hz-board{ display:none; align-items:flex-start; justify-content:center; gap:8px; width:100%; padding:0; box-sizing:border-box; }
+.art[data-mode="view"] .hz-board, .art[data-mode="trace"] .hz-board{ display:flex; }
+.hz-char{ flex:1 1 0; min-width:0; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+  background:var(--card); border-radius:14px; box-shadow:inset 0 0 0 1.5px var(--line); }
+.hz-board[data-n="1"] .hz-char{ flex:0 0 auto; width:170px; max-width:100%; }
+.hz-board[data-n="2"] .hz-char{ flex:1 1 0; max-width:170px; }
 .hz-char svg{ width:100%; height:100%; display:block; }
 .hz-char .hz-txt{ font-family:'Noto Sans SC', 'PingFang SC', sans-serif; font-weight:800; font-size:clamp(34px, 11vw, 76px); line-height:1; color:var(--hz-ink); }
 .hz-guide path{ fill:var(--hz-guide); }
@@ -97,18 +105,20 @@ button:active{ transform:scale(.975); }
 .hz-live path.cur{ stroke:var(--hz-accent); transition:none; }
 .hz-live path.done{ stroke:var(--hz-ink); }
 @media (prefers-reduced-motion: reduce){ .hz-live path{ transition:none; } }
-.art.tracing .hz-board{ gap:8px; padding:52px 6px 6px; }
-.art.tracing .hz-char{ background:var(--card); border-radius:14px; box-shadow:inset 0 0 0 1.5px var(--line); }
 .art.tracing .hz-guide path{ fill:var(--hz-guide-trace); }
 .art.tracing .hz-live{ display:none; }
-.trace-hint{ position:absolute; left:50%; top:58px; transform:translateX(-50%); z-index:4; pointer-events:none; background:var(--ink); color:var(--ground); opacity:.82; font-size:12px; font-weight:700; line-height:1.2; padding:5px 10px; border-radius:999px; white-space:nowrap; display:none; max-width:calc(100% - 20px); overflow:hidden; text-overflow:ellipsis; }
+/* 안내 문구 · 🧽 지우기: 캔버스 바깥 아래쪽 normal flow 별도 줄(글자 1픽셀도 가리지 않음) */
+.trace-hint{ align-self:center; flex:0 0 auto; z-index:4; pointer-events:none; background:var(--ink); color:var(--ground); opacity:.82; font-size:12px; font-weight:700; line-height:1.2; padding:5px 10px; border-radius:999px; white-space:nowrap; display:none; max-width:100%; box-sizing:border-box; overflow:hidden; text-overflow:ellipsis; }
 .art.tracing .trace-hint{ display:block; }
 .art.tracing.has-ink .trace-hint{ display:none; }
 .trace-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; z-index:3; touch-action:none; pointer-events:none; }
 .art.tracing .trace-canvas{ pointer-events:auto; cursor:crosshair; }
-.trace-clear{ position:absolute; right:8px; bottom:8px; z-index:6; height:38px; padding:0 13px; border:0; border-radius:999px; background:var(--rev-bg); color:var(--rev); font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; box-shadow:0 3px 10px rgba(20,16,8,.2); }
+.trace-clear{ align-self:flex-end; flex:0 0 auto; z-index:6; height:38px; padding:0 13px; border:0; border-radius:999px; background:var(--rev-bg); color:var(--rev); font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; box-shadow:0 3px 10px rgba(20,16,8,.2); }
 .art:not(.tracing) .trace-clear{ display:none; }
 .trace-clear .ico{ font-size:15px; line-height:1; }
+/* 네모 판이 카드 높이를 넘을 때만: 카드 안에서 자연스럽게 세로 스크롤(그 밖의 카드 스와이프는 그대로) */
+.card.board-scroll{ overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; }
+#vp.board-scroll{ touch-action:pan-y; }
 
 .word-row{ display:flex; align-items:center; gap:10px; }
 .word-btn{ flex:1; min-width:0; border:0; background:none; padding:0; text-align:left; display:flex; align-items:baseline; }
@@ -366,9 +376,6 @@ button:active{ transform:scale(.975); }
   .done-btns button{ min-height:50px; font-size:16px; padding:8px 12px; }
   .done-btns button.done-go{ min-height:58px; font-size:17.5px; }
   .seg-btn{ height:34px; font-size:13px; }
-  .hz-board{ padding:48px 8px 6px; }
-  .art.tracing .hz-board{ padding:48px 6px 6px; }
-  .trace-hint{ top:54px; }
 }
 @media (max-width:359px){
   .card-top{ padding-right:220px; }
@@ -718,9 +725,11 @@ function wordSlideHTML(si){
     +     '<button class="seg-btn" type="button" data-act="mode" data-mode-btn="view" aria-pressed="false"><span class="ico" aria-hidden="true">👀</span>획순 보기</button>'
     +     '<button class="seg-btn" type="button" data-act="mode" data-mode-btn="illust" aria-pressed="false"><span class="ico" aria-hidden="true">🖼</span>그림</button>'
     +   '</div>'
-    +   '<div class="hz-board" aria-hidden="true"></div>'
+    +   '<div class="hz-stage">'
+    +     '<div class="hz-board" aria-hidden="true"></div>'
+    +     '<canvas class="trace-canvas" aria-label="손가락으로 따라 쓰기"></canvas>'
+    +   '</div>'
     +   '<div class="trace-hint" aria-hidden="true">✍ 회색 글자 위에 손가락으로 따라 써 보세요</div>'
-    +   '<canvas class="trace-canvas" aria-label="손가락으로 따라 쓰기"></canvas>'
     +   '<button class="trace-clear" type="button" data-act="clear"><span class="ico" aria-hidden="true">🧽</span>지우기</button>'
     + '</div></div>'
     + '<div class="word-row"><button class="word-btn" type="button" data-act="speak"><span class="word" style="--wsize:' + wordFontSize(w.w) + '">' + esc(w.w) + '</span></button>'
@@ -774,6 +783,7 @@ function slideHTML(si){
 /* ================= 창 렌더링 · 이동 ================= */
 function renderWindow(){
   HZ.reset();
+  try{ if(vp && vp.classList) vp.classList.remove('board-scroll'); }catch(e){}
   H = vp.clientHeight || window.innerHeight;
   const total = state.deck.length + 1;
   if(pos < 0) pos = 0;
@@ -912,6 +922,10 @@ function snapBack(){
 function traceTarget(t){
   try{ return !!(t && t.closest && t.closest('.art.tracing')); }catch(e){ return false; }
 }
+/* 네모 판이 카드보다 길어 안에서 스크롤되는 카드(.card.board-scroll)의 터치·마우스·휠은 스크롤에 맡긴다 */
+function boardScrollTarget(t){
+  try{ return !!(t && t.closest && t.closest('.card.board-scroll')); }catch(e){ return false; }
+}
 function dragStart(y, id){
   if(animating || anySheetOpen()) return;
   if(pendingAdvance) cancelPendingAdvance();
@@ -949,7 +963,7 @@ function dragEnd(){
 }
 vp.addEventListener('touchstart', function(e){
   if(e.touches.length !== 1) return;
-  if(traceTarget(e.target)) return;
+  if(traceTarget(e.target) || boardScrollTarget(e.target)) return;
   dragStart(e.touches[0].clientY, e.touches[0].identifier);
 }, { passive:true });
 vp.addEventListener('touchmove', function(e){
@@ -971,7 +985,7 @@ vp.addEventListener('touchcancel', function(){ if(drag){ drag = null; snapBack()
 let mouseDrag = null;
 vp.addEventListener('mousedown', function(e){
   if(e.button !== 0) return;
-  if(traceTarget(e.target)) return;
+  if(traceTarget(e.target) || boardScrollTarget(e.target)) return;
   mouseDrag = { y0:e.clientY, t0:performance.now(), dy:0, active:false };
   drag = { y0:e.clientY, t0:performance.now(), dy:0, active:false, id:'mouse' };
 });
@@ -985,7 +999,7 @@ window.addEventListener('mouseup', function(){
 
 let wheelAcc = 0, wheelTimer = 0, wheelLock = 0;
 vp.addEventListener('wheel', function(e){
-  if(anySheetOpen() || traceTarget(e.target)) return;
+  if(anySheetOpen() || traceTarget(e.target) || boardScrollTarget(e.target)) return;
   e.preventDefault();
   wheelAcc += e.deltaY;
   clearTimeout(wheelTimer);
@@ -2013,6 +2027,24 @@ function clearTrace(sl){
   traces.set(+sl.dataset.wi, []);
   redrawTrace(sl);
 }
+/* 네모 판 모드(board-open)와 넘칠 때만 카드 내부 스크롤(board-scroll) 클래스를 맞춘다.
+   모드·보드 내용이 바뀐 뒤 레이아웃을 재야 하므로 setMode 마지막에서 호출한다. */
+function syncBoardLayout(sl){
+  try{
+    const art = sl.querySelector('.art');
+    const wrap = sl.querySelector('.art-wrap');
+    const card = sl.querySelector('.card');
+    const open = !!(art && art.dataset && art.dataset.mode && art.dataset.mode !== 'illust');
+    if(wrap && wrap.classList) wrap.classList.toggle('board-open', open);
+    let hasScroll = false;
+    if(card && card.classList){
+      card.classList.remove('board-scroll');
+      if(open && card.scrollHeight > card.clientHeight + 1){ card.classList.add('board-scroll'); hasScroll = true; }
+      if(!open) card.scrollTop = 0;
+    }
+    if(vp && vp.classList) vp.classList.toggle('board-scroll', hasScroll);
+  }catch(e){}
+}
 /* 그림(illust) · 획순 보기(view) · 따라 쓰기(trace) 모드 전환.
    ✍ 획순 배지 → view로 바로 진입해 자동 획순 재생. 그림 버튼 또는 단어 이동 시 삽화 + ✍ 획순 배지로 복귀. */
 function setMode(sl, mode){
@@ -2029,6 +2061,7 @@ function setMode(sl, mode){
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   if(mode === 'illust'){
+    syncBoardLayout(sl);
     HZ.cancel();
     return;
   }
@@ -2042,6 +2075,7 @@ function setMode(sl, mode){
     sizeCanvas(cvs);
     redrawTrace(sl);
   }
+  syncBoardLayout(sl);
 }
 let drawing = null;
 function drawLiveSegment(d){
@@ -2147,6 +2181,7 @@ const HZ = {
     if(!board) return;
     this.artEl = artEl; this.board = board; this.wi = wi;
     board.innerHTML = hzBoardHTML(w.w, ++hzUid);
+    board.dataset.n = String(w.w.length);
     hzFitBoard(board);
     const els = board.querySelectorAll ? board.querySelectorAll('.hz-live path') : [];
     this.strokes = this.timeline(els).strokes;
