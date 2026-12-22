@@ -1702,7 +1702,7 @@ function hzBoardHTML(word, uid){
       const lenS = len.toFixed(1);
       defs += '<clipPath id="' + cid + '"><path d="' + strokes[k] + '"/></clipPath>';
       guide += '<path d="' + strokes[k] + '"/>';
-      live += '<path class="hz-s" data-ci="' + ci + '" data-k="' + k + '" data-len="' + lenS + '" d="' + hzPolyline(ext) + '" fill="none" stroke-width="' + HZ_STROKE_WIDTH + '" stroke-linecap="round" stroke-linejoin="miter" stroke-dasharray="' + lenS + ',' + lenS + '" stroke-dashoffset="' + lenS + '" clip-path="url(#' + cid + ')"/>';
+      live += '<path class="hz-s" data-ci="' + ci + '" data-k="' + k + '" data-len="' + lenS + '" d="' + hzPolyline(ext) + '" fill="none" stroke-width="' + HZ_STROKE_WIDTH + '" stroke-linecap="round" stroke-linejoin="miter" stroke-dasharray="' + lenS + ',' + lenS + '" stroke-dashoffset="' + lenS + '" opacity="0" clip-path="url(#' + cid + ')"/>';
     }
     out += '<span class="hz-char" data-ch="' + esc(ch) + '"><svg class="hz-svg" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>' + defs + '</defs><g transform="translate(0,900) scale(1,-1)"><g class="hz-guide">' + guide + '</g><g class="hz-live">' + live + '</g></g></svg></span>';
   }
@@ -1769,7 +1769,7 @@ const HZ = {
     this.playing = true; this.cur = 0; this.t0 = this.now();
     for(let k = 0; k < this.strokes.length; k++){
       const s = this.strokes[k];
-      try{ s.el.classList.remove('cur'); s.el.classList.remove('done'); }catch(e){}
+      try{ s.el.classList.remove('cur'); s.el.classList.remove('done'); s.el.style.opacity = '0'; }catch(e){}
       this.setOffset(s, s.len);
     }
     this.raf = this.rafFn(function(){ HZ.tick(token); });
@@ -1787,7 +1787,7 @@ const HZ = {
     const s = this.strokes[this.cur];
     if(t >= s.t0){
       const p = Math.max(0, Math.min(1, (t - s.t0) / Math.max(1, s.t1 - s.t0)));
-      try{ if(!s.el.classList.contains('cur')) s.el.classList.add('cur'); }catch(e){}
+      try{ if(!s.el.classList.contains('cur')){ s.el.classList.add('cur'); s.el.style.opacity = '1'; } }catch(e){}
       this.setOffset(s, s.len * 0.999 * (1 - p));
     }
     this.raf = this.rafFn(function(){ HZ.tick(token); });
