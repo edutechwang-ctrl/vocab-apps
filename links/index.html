@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>중국어 18권 링크 표</title>
+<style>
+  :root{
+    --bg:#F6F7F9; --card:#FFFFFF; --text:#181B20; --sub:#5B6472;
+    --line:#E5E8EE; --accent:#2563EB; --accent-soft:#EFF6FF;
+    --ok:#059669; --ok-soft:#ECFDF5; --chip:#F1F3F7;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#0F1115; --card:#181C23; --text:#F2F4F8; --sub:#9AA4B2;
+      --line:#272D38; --accent:#60A5FA; --accent-soft:#172554;
+      --ok:#34D399; --ok-soft:#064E3B; --chip:#222732;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0; font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    background:var(--bg); color:var(--text);
+    padding:16px 14px calc(92px + env(safe-area-inset-bottom));
+    line-height:1.4;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  header h1{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-0.3px;}
+  header p{margin:0 0 14px;font-size:13.5px;color:var(--sub);}
+  .summary{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;
+  }
+  .stat{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:10px 8px; text-align:center;
+  }
+  .stat b{display:block;font-size:17px;font-weight:800;color:var(--accent);}
+  .stat span{font-size:12px;color:var(--sub);}
+  .actions{
+    display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;
+  }
+  .btn-main{
+    min-height:46px; border:0; border-radius:12px; font-size:14.5px; font-weight:700;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;
+    transition:transform .08s;
+  }
+  .btn-main:active{transform:scale(.97);}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--line);}
+  .tabs{
+    display:flex; gap:6px; overflow-x:auto; margin-bottom:10px; padding-bottom:2px;
+  }
+  .tab{
+    flex:0 0 auto; min-height:38px; padding:0 14px; border-radius:999px;
+    border:1px solid var(--line); background:var(--card); color:var(--sub);
+    font-size:13.5px; font-weight:600; cursor:pointer;
+  }
+  .tab.active{background:var(--text);color:var(--card);border-color:var(--text);}
+  .table-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    overflow:hidden;
+  }
+  table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  thead th{
+    font-size:12px; font-weight:700; color:var(--sub); text-align:left;
+    padding:10px 8px; border-bottom:1px solid var(--line); background:var(--chip);
+  }
+  thead th.c-chk{width:38px;text-align:center;}
+  thead th.c-cnt{width:84px;text-align:right;}
+  thead th.c-act{width:76px;text-align:center;}
+  tbody tr{border-bottom:1px solid var(--line);}
+  tbody tr:last-child{border-bottom:0;}
+  tbody tr.sec td{
+    background:var(--accent-soft); color:var(--accent);
+    font-size:12.5px; font-weight:800; padding:7px 12px;
+  }
+  td{padding:11px 8px;vertical-align:middle;}
+  td.c-chk{text-align:center;}
+  input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer;}
+  .name{font-size:14.5px;font-weight:700;color:var(--text);display:block;}
+  .url-link{
+    display:block; margin-top:2px; font-size:12px; color:var(--accent);
+    text-decoration:none; word-break:break-all;
+  }
+  td.c-cnt{text-align:right;font-variant-numeric:tabular-nums;}
+  .cnt-main{display:block;font-size:14px;font-weight:800;color:var(--text);}
+  .cnt-sub{display:block;font-size:11.5px;color:var(--sub);}
+  td.c-act{text-align:center;}
+  .btn-copy{
+    min-width:60px; min-height:40px; padding:0 10px; border-radius:10px;
+    border:1px solid var(--line); background:var(--chip); color:var(--text);
+    font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .btn-copy:active{transform:scale(.95);}
+  .btn-copy.done{
+    background:var(--ok-soft); color:var(--ok); border-color:var(--ok);
+  }
+  .sel-bar{
+    position:fixed; left:0; right:0; bottom:0;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card); border-top:1px solid var(--line);
+    display:none; gap:8px; align-items:center; justify-content:center;
+    box-shadow:0 -4px 20px rgba(0,0,0,.08);
+  }
+  .sel-bar.show{display:flex;}
+  .sel-bar .inner{
+    width:100%; max-width:720px; display:flex; gap:8px; align-items:center;
+  }
+  .sel-count{font-size:13.5px;font-weight:700;color:var(--sub);flex:1;}
+  .toast{
+    position:fixed; left:50%; bottom:calc(82px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(16px);
+    background:#181B20; color:#fff; padding:10px 18px; border-radius:999px;
+    font-size:13.5px; font-weight:700; opacity:0; pointer-events:none;
+    transition:all .2s; z-index:99; white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .copy-modal{
+    position:fixed; inset:0; background:rgba(0,0,0,.45);
+    display:none; align-items:center; justify-content:center; padding:18px; z-index:120;
+  }
+  .copy-modal.show{display:flex;}
+  .copy-box{
+    width:100%; max-width:480px; background:var(--card); border-radius:16px;
+    padding:16px; border:1px solid var(--line);
+  }
+  .copy-box h3{margin:0 0 6px;font-size:16px;}
+  .copy-box p{margin:0 0 10px;font-size:13px;color:var(--sub);}
+  .copy-box textarea{
+    width:100%; min-height:140px; border:1px solid var(--line); border-radius:10px;
+    padding:10px; font-size:13.5px; color:var(--text); background:var(--bg);
+    font-family:inherit; resize:vertical; -webkit-user-select:text; user-select:text;
+  }
+  .copy-box .row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;}
+  tfoot td{
+    background:var(--chip); font-size:13px; font-weight:800; padding:10px 12px;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🇨🇳 중국어 18권 링크 표</h1>
+    <p>원하는 줄의 <b>복사</b>를 누르면 링크만 복사돼요. 여러 개 체크해서 한 번에 보낼 수도 있어요.</p>
+  </header>
+
+  <div class="summary">
+    <div class="stat"><b>14권</b><span>단어장 (10,970장)</span></div>
+    <div class="stat"><b>3권</b><span>실전 회화 900</span></div>
+    <div class="stat"><b>1권</b><span>여행 중국어 300</span></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-main btn-primary" id="btnCopyAll">📋 전체 표·링크 복사</button>
+    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 18개 복사</button>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="all">전체 (18)</button>
+    <button class="tab" data-cat="vocab">단어장 (14)</button>
+    <button class="tab" data-cat="conv">회화 900 (3)</button>
+    <button class="tab" data-cat="travel">여행 (1)</button>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th class="c-chk"><input type="checkbox" id="chkAll" title="보이는 항목 전체 선택"></th>
+          <th>급수 · 링크 (누르면 열림)</th>
+          <th class="c-cnt">단어 수</th>
+          <th class="c-act">복사</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">HSK 1~9급 단어장 합계 (14권)</td>
+          <td style="text-align:right">10,970장</td>
+          <td style="text-align:center;color:var(--sub);font-weight:600">공식 11,000</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<div class="sel-bar" id="selBar">
+  <div class="inner">
+    <span class="sel-count" id="selCount">0개 선택됨</span>
+    <button class="btn-main btn-secondary" style="padding:0 14px;min-height:42px;font-size:13.5px" id="btnClearSel">해제</button>
+    <button class="btn-main btn-primary" style="padding:0 16px;min-height:42px;font-size:13.5px" id="btnCopySel">선택 복사</button>
+  </div>
+</div>
+
+<div class="copy-modal" id="copyModal">
+  <div class="copy-box">
+    <h3 id="copyTitle">복사할 내용</h3>
+    <p>자동 복사가 안 되면 아래 글자를 <b>길게 눌러 복사</b>하세요.</p>
+    <textarea id="copyArea" readonly></textarea>
+    <div class="row">
+      <button class="btn-main btn-primary" style="padding:0 18px;min-height:42px" id="btnCloseModal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ITEMS = [
+  {sec:"HSK 3.0 단어장 (14권 · 공식 11,000 / 카드 10,970)",secCat:"vocab"},
+  {id:"hsk12",cat:"vocab",name:"HSK 1·2급",official:"공식 500",count:"497장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk12-497/"},
+  {id:"hsk3",cat:"vocab",name:"HSK 3급",official:"공식 500",count:"499장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk3-499/"},
+  {id:"hsk4",cat:"vocab",name:"HSK 4급",official:"공식 1,000",count:"1,000장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk4-1000/"},
+  {id:"hsk5_1",cat:"vocab",name:"HSK 5급 1권",official:"공식 1,600중",count:"810장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk5-810/"},
+  {id:"hsk5_2",cat:"vocab",name:"HSK 5급 2권",official:"공식 1,600중",count:"785장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk5-785/"},
+  {id:"hsk6_1",cat:"vocab",name:"HSK 6급 1권",official:"공식 1,800중",count:"900장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk6-900/"},
+  {id:"hsk6_2",cat:"vocab",name:"HSK 6급 2권",official:"공식 1,800중",count:"894장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk6-894/"},
+  {id:"hsk79_1",cat:"vocab",name:"HSK 7~9급 1권",official:"1~800",count:"800장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-1/"},
+  {id:"hsk79_2",cat:"vocab",name:"HSK 7~9급 2권",official:"801~1600",count:"800장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-2/"},
+  {id:"hsk79_3",cat:"vocab",name:"HSK 7~9급 3권",official:"1601~2400",count:"800장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-3/"},
+  {id:"hsk79_4",cat:"vocab",name:"HSK 7~9급 4권",official:"2401~3200",count:"800장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-4/"},
+  {id:"hsk79_5",cat:"vocab",name:"HSK 7~9급 5권",official:"3201~4000",count:"800장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-5/"},
+  {id:"hsk79_6",cat:"vocab",name:"HSK 7~9급 6권",official:"4001~4800",count:"800장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-6/"},
+  {id:"hsk79_7",cat:"vocab",name:"HSK 7~9급 7권",official:"4801~5585",count:"785장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-7/"},
+  {sec:"실전 중국어 회화 900 (3권 · 오리지널)",secCat:"conv"},
+  {id:"conv1",cat:"conv",name:"1권 (HSK 5급)",official:"1~300",count:"300문장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk5-conv300/"},
+  {id:"conv2",cat:"conv",name:"2권 (HSK 6급)",official:"301~600",count:"300문장",url:"https://edutechwang-ctrl.github.io/vocab-apps/conv900-2/"},
+  {id:"conv3",cat:"conv",name:"3권 (HSK 7~9급)",official:"601~900",count:"300문장",url:"https://edutechwang-ctrl.github.io/vocab-apps/conv900-3/"},
+  {sec:"여행 중국어 (1권 · 오리지널)",secCat:"travel"},
+  {id:"travel",cat:"travel",name:"여행 중국어 300",official:"1~300",count:"300문장",url:"https://edutechwang-ctrl.github.io/vocab-apps/travel-zh300/"}
+];
+
+let curCat = "all";
+const selected = new Set();
+const tbody = document.getElementById("tbody");
+const toastEl = document.getElementById("toast");
+let toastTimer;
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 1800);
+}
+
+function copyText(text, msg, title){
+  let ok = false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch(e){ ok = false; }
+  if(ok){
+    showToast(msg || "복사됐어요!");
+  } else {
+    document.getElementById("copyTitle").textContent = title || "복사할 내용";
+    const area = document.getElementById("copyArea");
+    area.value = text;
+    document.getElementById("copyModal").classList.add("show");
+    setTimeout(()=>{ area.focus(); area.select(); area.setSelectionRange(0, text.length); }, 50);
+  }
+}
+document.getElementById("btnCloseModal").onclick = ()=>document.getElementById("copyModal").classList.remove("show");
+document.getElementById("copyModal").onclick = (e)=>{ if(e.target.id==="copyModal") e.target.classList.remove("show"); };
+
+function visibleData(){
+  return ITEMS.filter(x => x.sec || curCat === "all" || x.cat === curCat);
+}
+
+function render(){
+  tbody.innerHTML = "";
+  const list = visibleData();
+  for(let i=0;i<list.length;i++){
+    const it = list[i];
+    if(it.sec){
+      if(curCat !== "all" && it.secCat !== curCat) continue;
+      const tr = document.createElement("tr");
+      tr.className = "sec";
+      const td = document.createElement("td");
+      td.colSpan = 4;
+      td.textContent = it.sec;
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      continue;
+    }
+    const tr = document.createElement("tr");
+    const tdChk = document.createElement("td");
+    tdChk.className = "c-chk";
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = selected.has(it.id);
+    chk.onchange = ()=>{
+      if(chk.checked) selected.add(it.id); else selected.delete(it.id);
+      updateSelBar();
+    };
+    tdChk.appendChild(chk);
+
+    const tdInfo = document.createElement("td");
+    const nm = document.createElement("span");
+    nm.className = "name";
+    nm.textContent = it.name;
+    const a = document.createElement("a");
+    a.className = "url-link";
+    a.href = it.url;
+    a.textContent = it.url.replace("https://edutechwang-ctrl.github.io/vocab-apps/", "…/");
+    tdInfo.appendChild(nm);
+    tdInfo.appendChild(a);
+
+    const tdCnt = document.createElement("td");
+    tdCnt.className = "c-cnt";
+    tdCnt.innerHTML = `<span class="cnt-main">${it.count}</span><span class="cnt-sub">${it.official}</span>`;
+
+    const tdAct = document.createElement("td");
+    tdAct.className = "c-act";
+    const btn = document.createElement("button");
+    btn.className = "btn-copy";
+    btn.textContent = "복사";
+    btn.onclick = async ()=>{
+      await copyText(it.url, `${it.name} 링크 복사됨!`);
+      btn.classList.add("done");
+      btn.textContent = "완료!";
+      setTimeout(()=>{ btn.classList.remove("done"); btn.textContent = "복사"; }, 1400);
+    };
+    tdAct.appendChild(btn);
+
+    tr.appendChild(tdChk); tr.appendChild(tdInfo); tr.appendChild(tdCnt); tr.appendChild(tdAct);
+    tbody.appendChild(tr);
+  }
+  updateSelBar();
+}
+
+function updateSelBar(){
+  const bar = document.getElementById("selBar");
+  document.getElementById("selCount").textContent = `${selected.size}개 선택됨`;
+  bar.classList.toggle("show", selected.size > 0);
+  const vis = ITEMS.filter(x => !x.sec && (curCat==="all" || x.cat===curCat));
+  document.getElementById("chkAll").checked = vis.length > 0 && vis.every(x => selected.has(x.id));
+}
+
+function formatList(rows){
+  return rows.map(r => `• ${r.name} (${r.count}): ${r.url}`).join("\n");
+}
+
+document.getElementById("chkAll").onchange = (e)=>{
+  const vis = ITEMS.filter(x => !x.sec && (curCat==="all" || x.cat===curCat));
+  vis.forEach(x => e.target.checked ? selected.add(x.id) : selected.delete(x.id));
+  render();
+};
+
+document.getElementById("btnClearSel").onclick = ()=>{ selected.clear(); render(); };
+
+document.getElementById("btnCopySel").onclick = ()=>{
+  const rows = ITEMS.filter(x => !x.sec && selected.has(x.id));
+  copyText(formatList(rows), `선택한 ${rows.length}개 복사됨!`);
+};
+
+document.getElementById("btnCopyAll").onclick = ()=>{
+  const all = ITEMS.filter(x => !x.sec);
+  const txt = "🇨🇳 중국어 단어장 & 회화 무료 학습 앱 모음 (총 18권)\n\n"
+    + "[HSK 3.0 단어장 · 공식 11,000 / 카드 10,970 · 14권]\n"
+    + formatList(all.filter(x=>x.cat==="vocab")) + "\n\n"
+    + "[실전 회화 900 · 3권]\n"
+    + formatList(all.filter(x=>x.cat==="conv")) + "\n\n"
+    + "[여행 중국어 · 1권]\n"
+    + formatList(all.filter(x=>x.cat==="travel"));
+  copyText(txt, "18권 전체 표·링크 복사됨!");
+};
+
+document.getElementById("btnCopyUrls").onclick = ()=>{
+  const urls = ITEMS.filter(x => !x.sec).map(x => x.url).join("\n");
+  copyText(urls, "링크 18개 복사됨!");
+};
+
+document.getElementById("tabs").onclick = (e)=>{
+  const b = e.target.closest(".tab");
+  if(!b) return;
+  curCat = b.dataset.cat;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t===b));
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
