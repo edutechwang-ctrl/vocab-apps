@@ -896,7 +896,8 @@ if(animating)return;
 const total=state.deck.length+1;
 if(target<0||target>total-1)return;
 if(target===pos)return;
-TTS.stop();
+const keepRead=autoReadPos===target&&target<state.deck.length&&TTS.word===state.deck[target]&&(TTS.stage===_u(184)||TTS.stage===_u(185));
+if(!keepRead)TTS.stop();
 HZ.reset();
 const dir=target>pos?1:-1;
 animating=true;
@@ -1046,6 +1047,14 @@ const card=sl?sl.querySelector(_u(215)):null;
 if(card)card.classList.add(_u(216)+kind);
 pendingAdvance=true;
 clearTimeout(feedbackTimer);
+const nextSi=pos+1;
+if(nextSi<state.deck.length){
+TTS.unlock();
+if(autoReadPos!==nextSi){
+TTS.stop();
+autoReadSlide(nextSi);
+}
+}
 feedbackTimer=setTimeout(function(){
 feedbackTimer=0;pendingAdvance=false;
 if(animating)return;
