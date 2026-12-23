@@ -83,9 +83,17 @@ button:active{ transform:scale(.975); }
 .pad-overlay{ position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; gap:8px; background:var(--ground); color:var(--ink);
   padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 10px); box-sizing:border-box;
   overscroll-behavior:none; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
-/* 상단 한 줄 바 — 순서 고정: ✍ 따라 쓰기(왼쪽) · 👀 획순 보기(가운데) · 🖼 그림(오른쪽 · 누르면 닫힘) */
+/* 상단 한 줄 바 (🖼 그림 버튼 제거 · 닫기는 하단 ← 메인으로와 오른쪽 스와이프)
+   1글자: [부수·총획 앰버 배지] · 👀 획순 보기 · ✍ 따라 쓰기 (3칸)
+   2~4글자: 👀 획순 보기(왼쪽) · ✍ 따라 쓰기(오른쪽) — 넓은 2버튼 바 */
 .pad-bar{ flex:0 0 auto; display:flex; align-items:center; gap:4px; padding:4px; width:100%; max-width:420px; margin:0 auto; box-sizing:border-box; border-radius:999px; background:var(--card); box-shadow:0 2px 8px rgba(20,16,8,.12); }
 .seg-btn{ flex:1 1 0; min-width:0; height:42px; border:0; border-radius:999px; padding:0 6px; font-size:14.5px; font-weight:800; line-height:1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:transparent; color:var(--quiet); }
+.pad-bar.has-rad .seg-btn{ font-size:13.5px; padding:0 4px; gap:3px; }
+.pad-bar.has-rad .seg-btn .ico{ font-size:15px; }
+/* 1글자 부수 + 총 획수 앰버 배지 (예: 示 보일시변 / 총 13획) — 글씨 크고 또렷하게 */
+.pad-rad{ flex:1.15 1 0; min-width:0; height:42px; padding:2px 4px; border-radius:14px; background:#FEF3C7; border:1.5px solid #F59E0B; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.12; white-space:nowrap; overflow:hidden; }
+.pad-rad b{ font-size:13.5px; font-weight:800; color:#92400E; letter-spacing:-.01em; }
+.pad-rad span{ font-size:13px; font-weight:800; color:#B45309; font-variant-numeric:tabular-nums; }
 .seg-btn .ico{ font-size:16px; line-height:1; flex:0 0 auto; }
 .seg-btn.on{ background:var(--ink); color:var(--ground); }
 /* 단어 표시 한 줄(便利 biàn lì) — 작게, 칸 크기를 방해하지 않음 */
@@ -94,7 +102,13 @@ button:active{ transform:scale(.975); }
 .pad-word .py{ font-size:16px; font-weight:700; color:var(--py); }
 /* 가운데 큰 글자 칸 판: 남은 높이를 다 쓰는 정사각형 칸들 + 칸 위만 정확히 덮는 따라 쓰기 캔버스 */
 .pad-stage{ position:relative; flex:1 1 auto; min-height:0; width:100%; max-width:420px; margin:0 auto; display:flex; align-items:center; justify-content:center; }
-.pad-board{ display:grid; grid-template-columns:repeat(1, var(--pad-cell, 200px)); grid-auto-rows:var(--pad-cell, 200px); gap:var(--pad-gap, 10px); justify-content:center; align-content:center; width:100%; height:100%; box-sizing:border-box; }
+.pad-board{ display:grid; grid-template-columns:repeat(1, var(--pad-cell, 200px)); grid-auto-rows:auto; gap:var(--pad-gap, 10px); justify-content:center; justify-items:center; align-content:center; width:100%; height:100%; box-sizing:border-box; }
+/* 2~4글자: 글자 칸(.hz-char) 위 별도 줄에 부수·획수 배지를 둔다 — 칸 테두리·한자 획과 겹침 0 */
+.pad-board .pad-cell{ display:flex; flex-direction:column; align-items:center; gap:4px; width:var(--pad-cell, 200px); box-sizing:border-box; }
+.pad-rad-badge{ display:inline-flex; align-items:baseline; justify-content:center; gap:4px; height:20px; max-width:100%; padding:0 9px; border-radius:999px; background:#FEF3C7; border:1.5px solid #F59E0B; box-sizing:border-box; color:#92400E; font-size:12px; font-weight:700; line-height:17px; white-space:nowrap; overflow:hidden; }
+.pad-rad-badge b{ font-size:13px; font-weight:900; color:#92400E; }
+.pad-rad-badge .rad-kr{ font-size:12px; font-weight:700; color:#92400E; }
+.pad-rad-badge .rad-cnt{ font-size:12.5px; font-weight:900; color:#B45309; font-variant-numeric:tabular-nums; }
 .pad-board .hz-char{ width:var(--pad-cell, 200px); height:var(--pad-cell, 200px); display:flex; align-items:center; justify-content:center; box-sizing:border-box; background:var(--card); border-radius:22px; box-shadow:inset 0 0 0 2px var(--line); overflow:hidden; }
 /* 3글자: 위·아래 세로 1열 × 3행(2+1 이 아님) — layoutPad()가 남은 높이로 한 칸 크기를 계산한다 */
 .pad-board[data-n="3"]{ grid-template-columns:repeat(1, var(--pad-cell, 200px)); }
@@ -446,9 +460,9 @@ button:active{ transform:scale(.975); }
 
   <footer class="actionbar" id="actionbar">
     <div class="ab-tools">
-      <button class="chip" id="btnRate" type="button">🔊 1.0x</button>
-      <button class="chip" id="btnHide" type="button">🙈 뜻 가리기</button>
       <button class="chip" id="btnDetail" type="button">＋ 한자·예문</button>
+      <button class="chip" id="btnHide" type="button">🙈 뜻 가리기</button>
+      <button class="chip" id="btnRate" type="button">🔊 1.0x</button>
     </div>
     <div class="ab-main">
       <button class="big review" id="btnReview" type="button" data-act="review">🔁 다시 볼래요</button>
@@ -458,9 +472,9 @@ button:active{ transform:scale(.975); }
 
   <div class="pad-overlay" id="padOverlay" hidden role="dialog" aria-modal="true" aria-label="큰 쓰기 판">
     <div class="pad-bar" id="padBar" role="group" aria-label="보기 방식">
-      <button class="seg-btn" type="button" data-act="mode" data-mode-btn="trace" aria-pressed="false"><span class="ico" aria-hidden="true">✍</span>따라 쓰기</button>
+      <div class="pad-rad" id="padRad" hidden aria-label="부수와 총 획수"><b id="padRadName"></b><span id="padRadCount"></span></div>
       <button class="seg-btn" type="button" data-act="mode" data-mode-btn="view" aria-pressed="false"><span class="ico" aria-hidden="true">👀</span>획순 보기</button>
-      <button class="seg-btn" type="button" data-act="mode" data-mode-btn="illust" aria-pressed="false"><span class="ico" aria-hidden="true">🖼</span>그림</button>
+      <button class="seg-btn" type="button" data-act="mode" data-mode-btn="trace" aria-pressed="false"><span class="ico" aria-hidden="true">✍</span>따라 쓰기</button>
     </div>
     <div class="pad-word" id="padWord" aria-live="polite"></div>
     <div class="pad-stage" id="padStage">
@@ -527,8 +541,9 @@ const N = WORDS.length;
 const PFX = 'hsk4_vocab_';
 const GROUP = 90;                         // 90단어 과
 const NGROUP = 11;                        // 1~10과 90단어씩 + 11과 100단어(901~1,000) = 1,000
+const RADICAL_MAP = {"啊":["口","입구"],"爱":["爫","손톱조"],"情":["忄","마음심방"],"心":["心","마음심"],"安":["宀","갓머리"],"检":["木","나무목변"],"排":["扌","재방변"],"按":["扌","재방변"],"时":["日","날일변"],"照":["灬","불화변"],"白":["白","흰백"],"酒":["酉","닭유"],"办":["力","힘력"],"公":["八","여덟팔"],"理":["王","구슬옥변"],"事":["亅","갈고리궐"],"棒":["木","나무목변"],"保":["亻","사람인변"],"护":["扌","재방변"],"证":["讠","말씀언변"],"报":["扌","재방변"],"考":["耂","늙을로"],"名":["口","입구"],"抱":["扌","재방변"],"歉":["欠","하품흠"],"背":["⺼","육달월"],"包":["勹","쌀포몸"],"北":["匕","비수비"],"部":["阝","고을읍"],"倍":["亻","사람인변"],"本":["木","나무목변"],"科":["禾","벼화변"],"来":["木","나무목변"],"笨":["⺮","대죽머리"],"鼻":["鼻","코비"],"子":["子","아들자"],"笔":["⺮","대죽머리"],"试":["讠","말씀언변"],"毕":["比","견줄비"],"业":["一","한일"],"生":["生","날생"],"便":["亻","사람인변"],"于":["二","두이"],"标":["木","나무목변"],"准":["冫","이수변"],"表":["衣","옷의"],"格":["木","나무목변"],"示":["示","보일시"],"现":["王","구슬옥변"],"扬":["扌","재방변"],"饼":["饣","밥식변"],"干":["十","열십"],"并":["干","방패간"],"且":["一","한일"],"播":["扌","재방변"],"放":["攵","등글월문"],"博":["十","열십"],"士":["士","선비사"],"不":["一","한일"],"必":["心","마음심"],"得":["彳","두인변"],"断":["斤","날근"],"够":["夕","저녁석"],"管":["⺮","대죽머리"],"光":["儿","어진사람인"],"过":["辶","책받침"],"仅":["亻","사람인변"],"论":["讠","말씀언변"],"满":["氵","삼수변"],"如":["女","계집녀변"],"步":["止","그칠지"],"分":["刀","칼도"],"门":["门","문문"],"擦":["扌","재방변"],"猜":["犭","개견변"],"材":["木","나무목변"],"料":["斗","말두"],"参":["厶","마늘모"],"观":["见","볼견"],"赛":["贝","조개패변"],"餐":["食","밥식"],"厅":["厂","민엄호"],"操":["扌","재방변"],"场":["土","흙토변"],"厕":["厂","민엄호"],"所":["户","집호"],"茶":["艹","초두머리"],"叶":["口","입구"],"查":["木","나무목변"],"看":["目","눈목변"],"找":["扌","재방변"],"差":["工","장인공"],"点":["灬","불화변"],"儿":["儿","어진사람인"],"产":["亠","돼지해머리"],"厂":["厂","민엄호"],"超":["走","달릴주"],"车":["车","수레거변"],"速":["辶","책받침"],"位":["亻","사람인변"],"成":["戈","창과"],"功":["力","힘력"],"为":["丶","점주"],"诚":["讠","말씀언변"],"实":["宀","갓머리"],"城":["土","흙토변"],"乘":["丿","삐침별"],"客":["宀","갓머리"],"坐":["土","흙토변"],"吃":["口","입구"],"惊":["忄","마음심방"],"迟":["辶","책받침"],"重":["里","마을리"],"新":["斤","날근"],"出":["凵","위터진입구"],"口":["口","입구"],"行":["行","다닐행"],"租":["禾","벼화변"],"厨":["厂","민엄호"],"房":["户","집호"],"师":["巾","수건건"],"窗":["穴","구멍혈"],"户":["户","집호"],"吹":["口","입구"],"词":["讠","말씀언변"],"语":["讠","말씀언변"],"此":["止","그칠지"],"次":["欠","하품흠"],"外":["夕","저녁석"],"从":["人","사람인"],"中":["丨","뚫을곤"],"粗":["米","쌀미변"],"村":["木","나무목변"],"存":["子","아들자"],"错":["钅","쇠금변"],"误":["讠","말씀언변"],"答":["⺮","대죽머리"],"应":["广","엄호"],"达":["辶","책받침"],"到":["刂","선칼도방"],"案":["木","나무목변"],"打":["扌","재방변"],"败":["贝","조개패변"],"工":["工","장인공"],"扰":["扌","재방변"],"印":["卩","병부절"],"机":["木","나무목변"],"招":["扌","재방변"],"呼":["口","입구"],"折":["扌","재방변"],"针":["钅","쇠금변"],"大":["大","큰대"],"巴":["巳","뱀사"],"量":["里","마을리"],"约":["纟","실사변"],"自":["自","스스로자"],"然":["灬","불화변"],"待":["彳","두인변"],"夫":["大","큰대"],"袋":["衣","옷의"],"戴":["戈","창과"],"单":["丷","여덟팔"],"当":["⺌","소두머리"],"刀":["刀","칼도"],"导":["寸","마디촌"],"游":["氵","삼수변"],"底":["广","엄호"],"倒":["亻","사람인변"],"道":["辶","책받침"],"路":["足","발족변"],"意":["心","마음심"],"登":["癶","필발머리"],"等":["⺮","대죽머리"],"低":["亻","사람인변"],"价":["亻","사람인변"],"温":["氵","삼수변"],"下":["一","한일"],"地":["土","흙토변"],"球":["王","구슬옥변"],"址":["土","흙토변"],"头":["大","큰대"],"电":["曰","가로말할왈"],"动":["力","힘력"],"视":["见","볼견"],"剧":["刂","선칼도방"],"调":["讠","말씀언변"],"掉":["扌","재방변"],"订":["讠","말씀언변"],"定":["宀","갓머리"],"东":["一","한일"],"作":["亻","사람인변"],"读":["讠","말씀언변"],"者":["耂","늙을로"],"堵":["土","흙토변"],"肚":["⺼","육달월"],"度":["广","엄호"],"假":["亻","사람인변"],"短":["矢","화살시"],"信":["亻","사람인변"],"队":["阝","언덕부"],"员":["口","입구"],"长":["长","길장"],"对":["寸","마디촌"],"方":["方","모방"],"面":["面","낯면"],"顿":["页","머리혈"],"多":["夕","저녁석"],"么":["丿","삐침별"],"数":["攵","등글월문"],"样":["木","나무목변"],"童":["立","설립변"],"而":["而","말이을이"],"发":["又","또우"],"送":["辶","책받침"],"法":["氵","삼수변"],"律":["彳","두인변"],"翻":["羽","깃우"],"译":["讠","말씀언변"],"烦":["火","불화변"],"恼":["忄","마음심방"],"反":["又","또우"],"式":["弋","주살익"],"弃":["廾","두손들공"],"松":["木","나무목변"],"费":["贝","조개패변"],"用":["用","쓸용"],"份":["亻","사람인변"],"丰":["丨","뚫을곤"],"富":["宀","갓머리"],"风":["风","바람풍"],"景":["日","날일변"],"否":["口","입구"],"则":["刂","선칼도방"],"符":["⺮","대죽머리"],"合":["口","입구"],"幅":["巾","수건건"],"父":["父","아비부"],"母":["母","어미모"],"女":["女","계집녀변"],"亲":["立","설립변"],"付":["亻","사람인변"],"负":["贝","조개패변"],"责":["贝","조개패변"],"人":["人","사람인"],"复":["夊","천천히걸을쇠"],"杂":["木","나무목변"],"改":["攵","등글월문"],"变":["又","또우"],"杯":["木","나무목변"],"赶":["走","달릴주"],"紧":["糸","실사"],"快":["忄","마음심방"],"上":["一","한일"],"敢":["攵","등글월문"],"感":["心","마음심"],"觉":["见","볼견"],"受":["又","또우"],"谢":["讠","말씀언변"],"活":["氵","삼수변"],"钢":["钅","쇠금변"],"琴":["王","구슬옥변"],"高":["高","높을고"],"胳":["⺼","육달월"],"膊":["⺼","육달월"],"歌":["欠","하품흠"],"声":["士","선비사"],"手":["手","손수"],"各":["口","입구"],"个":["丨","뚫을곤"],"种":["禾","벼화변"],"更":["曰","가로말할왈"],"加":["力","힘력"],"资":["贝","조개패변"],"共":["八","여덟팔"],"里":["里","마을리"],"课":["讠","말씀언변"],"同":["口","입구"],"购":["贝","조개패변"],"买":["大","큰대"],"物":["牜","소우변"],"估":["亻","사람인변"],"计":["讠","말씀언변"],"姑":["女","계집녀변"],"娘":["女","계집녀변"],"鼓":["鼓","북고"],"励":["力","힘력"],"故":["攵","등글월문"],"顾":["页","머리혈"],"挂":["扌","재방변"],"关":["丷","여덟팔"],"键":["钅","쇠금변"],"众":["人","사람인"],"广":["广","엄호"],"告":["口","입구"],"逛":["辶","책받침"],"规":["见","볼견"],"国":["囗","큰입구몸"],"籍":["⺮","대죽머리"],"际":["阝","언덕부"],"果":["木","나무목변"],"汁":["氵","삼수변"],"程":["禾","벼화변"],"海":["氵","삼수변"],"洋":["氵","삼수변"],"害":["宀","갓머리"],"羞":["羊","양양"],"寒":["宀","갓머리"],"冷":["冫","이수변"],"喊":["口","입구"],"汗":["氵","삼수변"],"航":["舟","배주"],"班":["王","구슬옥변"],"好":["女","계집녀변"],"处":["夂","뒤져올치"],"笑":["⺮","대죽머리"],"盒":["皿","그릇명"],"红":["纟","실사변"],"后":["口","입구"],"悔":["忄","마음심방"],"厚":["厂","민엄호"],"忽":["心","마음심"],"互":["二","두이"],"联":["耳","귀이변"],"网":["网","그물망"],"相":["目","눈목변"],"话":["讠","말씀언변"],"怀":["忄","마음심방"],"疑":["疋","발소"],"坏":["土","흙토변"],"环":["王","구슬옥변"],"换":["扌","재방변"],"回":["囗","큰입구몸"],"忆":["忄","마음심방"],"会":["人","사람인"],"泼":["氵","삼수변"],"火":["火","불화변"],"货":["贝","조개패변"],"获":["艹","초두머리"],"奖":["大","큰대"],"取":["又","또우"],"积":["禾","벼화변"],"极":["木","나무목변"],"累":["糸","실사"],"基":["土","흙토변"],"础":["石","돌석변"],"激":["氵","삼수변"],"及":["又","또우"],"即":["卩","병부절"],"使":["亻","사람인변"],"划":["刂","선칼도방"],"记":["讠","말씀언변"],"技":["扌","재방변"],"术":["木","나무목변"],"既":["旡","이미기"],"继":["纟","실사변"],"续":["纟","실사변"],"寄":["宀","갓머리"],"强":["弓","활궁"],"入":["入","들입"],"油":["氵","삼수변"],"站":["立","설립변"],"家":["宀","갓머리"],"具":["八","여덟팔"],"庭":["广","엄호"],"乡":["幺","작을요"],"钱":["钅","쇠금변"],"日":["日","날일변"],"减":["冫","이수변"],"轻":["车","수레거변"],"少":["小","작을소"],"建":["廴","민책받침"],"议":["讠","말씀언변"],"健":["亻","사람인변"],"身":["身","몸신"],"江":["氵","삼수변"],"将":["丬","장수장변"],"要":["覀","덮을아"],"金":["金","쇠금"],"学":["子","아들자"],"降":["阝","언덕부"],"落":["艹","초두머리"],"交":["亠","돼지해머리"],"警":["言","말씀언"],"流":["氵","삼수변"],"通":["辶","책받침"],"郊":["阝","고을읍"],"区":["匸","감출혜"],"骄":["马","말마변"],"傲":["亻","사람인변"],"叫":["口","입구"],"教":["攵","등글월문"],"练":["纟","실사변"],"授":["扌","재방변"],"育":["⺼","육달월"],"接":["扌","재방변"],"着":["目","눈목변"],"街":["行","다닐행"],"节":["艹","초두머리"],"结":["纟","실사변"],"账":["贝","조개패변"],"解":["角","뿔각"],"释":["釆","분별할변"],"今":["人","사람인"],"尽":["尸","주검시"],"张":["弓","활궁"],"进":["辶","책받침"],"禁":["示","보일시"],"止":["止","그칠지"],"京":["亠","돼지해머리"],"经":["纟","실사변"],"济":["氵","삼수변"],"历":["厂","민엄호"],"验":["马","말마변"],"精":["米","쌀미변"],"彩":["彡","터럭삼"],"色":["色","빛색"],"察":["宀","갓머리"],"竞":["立","설립변"],"争":["亅","갈고리궐"],"竟":["立","설립변"],"镜":["钅","쇠금변"],"究":["穴","구멍혈"],"就":["尢","절름발이왕"],"是":["日","날일변"],"举":["丶","점주"],"例":["亻","사람인변"],"拒":["扌","재방변"],"绝":["纟","실사변"],"院":["阝","언덕부"],"距":["足","발족변"],"离":["禸","짐승발자국유"],"聚":["耳","귀이변"],"开":["廾","두손들공"],"玩":["王","구슬옥변"],"虑":["心","마음심"],"烤":["火","불화변"],"棵":["木","나무목변"],"咳":["口","입구"],"嗽":["口","입구"],"可":["口","입구"],"惜":["忄","마음심방"],"克":["儿","어진사람인"],"气":["气","기운기"],"堂":["土","흙토변"],"肯":["⺼","육달월"],"空":["穴","구멍혈"],"恐":["心","마음심"],"怕":["忄","마음심방"],"苦":["艹","초두머리"],"递":["辶","책받침"],"困":["囗","큰입구몸"],"难":["又","또우"],"垃":["土","흙토변"],"圾":["土","흙토변"],"拉":["扌","재방변"],"辣":["辛","매울신"],"懒":["忄","마음심방"],"浪":["氵","삼수변"],"漫":["氵","삼수변"],"老":["老","늙을로"],"虎":["虎","범호"],"年":["干","방패간"],"静":["青","푸를청"],"礼":["礻","보일시변"],"貌":["豸","갖은돼지시"],"想":["心","마음심"],"力":["力","힘력"],"厉":["厂","민엄호"],"俩":["亻","사람인변"],"连":["辶","책받침"],"系":["糸","실사"],"凉":["冫","이수변"],"两":["一","한일"],"亮":["亠","돼지해머리"],"列":["刂","선칼도방"],"零":["雨","비우머리"],"花":["艹","초두머리"],"食":["食","밥식"],"另":["口","입구"],"留":["田","밭전"],"利":["刂","선칼도방"],"旅":["方","모방"],"馆":["饣","밥식변"],"乱":["乚","새을"],"麻":["麻","삼마"],"馒":["饣","밥식변"],"毛":["毛","털모"],"巾":["巾","수건건"],"衣":["衣","옷의"],"帽":["巾","수건건"],"美":["羊","양양"],"丽":["丶","점주"],"梦":["木","나무목변"],"密":["宀","갓머리"],"码":["石","돌석변"],"免":["儿","어진사람인"],"秒":["禾","벼화변"],"民":["民","백성민"],"族":["方","모방"],"末":["木","나무목변"],"目":["目","눈목변"],"的":["白","흰백"],"前":["刂","선칼도방"],"耐":["而","말이을이"],"男":["田","밭전"],"性":["忄","마음심방"],"南":["十","열십"],"忘":["心","마음심"],"内":["入","들입"],"容":["宀","갓머리"],"能":["⺼","육달월"],"嗯":["口","입구"],"龄":["齿","이치"],"农":["冖","민갓머리"],"弄":["廾","두손들공"],"暖":["日","날일변"],"和":["口","입구"],"偶":["亻","사람인변"],"尔":["小","작을소"],"拍":["扌","재방변"],"牌":["片","조각편"],"判":["刂","선칼도방"],"陪":["阝","언덕부"],"批":["扌","재방변"],"评":["讠","말씀언변"],"皮":["皮","가죽피"],"肤":["⺼","육달월"],"鞋":["革","가죽혁"],"脾":["⺼","육달월"],"篇":["⺮","대죽머리"],"片":["片","조각편"],"乒":["丿","삐침별"],"乓":["丿","삐침별"],"平":["广","엄호"],"常":["巾","수건건"],"破":["石","돌석변"],"葡":["艹","초두머리"],"萄":["艹","초두머리"],"普":["日","날일변"],"遍":["辶","책받침"],"期":["月","달월"],"其":["八","여덟팔"],"起":["走","달릴주"],"候":["亻","사람인변"],"汽":["氵","삼수변"],"水":["水","물수"],"千":["十","열십"],"万":["一","한일"],"签":["⺮","대죽머리"],"敲":["攴","칠복"],"桥":["木","나무목변"],"巧":["工","장인공"],"戚":["戈","창과"],"青":["青","푸를청"],"况":["冫","이수변"],"庆":["广","엄호"],"祝":["礻","보일시변"],"迷":["辶","책받침"],"别":["刂","선칼도방"],"消":["氵","삼수변"],"全":["入","들입"],"都":["阝","고을읍"],"缺":["缶","장군부"],"却":["卩","병부절"],"确":["石","돌석변"],"热":["灬","불화변"],"闹":["门","문문"],"任":["亻","사람인변"],"何":["亻","사람인변"],"务":["夂","뒤져올치"],"扔":["扌","재방변"],"仍":["亻","사람인변"],"住":["亻","사람인변"],"散":["攵","등글월문"],"扫":["扌","재방변"],"森":["木","나무목변"],"林":["木","나무목변"],"伤":["亻","사람인변"],"商":["口","입구"],"品":["口","입구"],"稍":["禾","벼화변"],"微":["彳","두인변"],"见":["见","볼견"],"社":["礻","보일시변"],"摄":["扌","재방변"],"氏":["氏","각시씨"],"申":["田","밭전"],"请":["讠","말씀언변"],"深":["氵","삼수변"],"甚":["甘","달감"],"至":["至","이를지"],"命":["口","입구"],"省":["目","눈목변"],"剩":["刂","선칼도방"],"失":["大","큰대"],"去":["厶","마늘모"],"望":["月","달월"],"傅":["亻","사람인변"],"十":["十","열십"],"字":["子","아들자"],"间":["门","문문"],"在":["土","흙토변"],"世":["一","한일"],"纪":["纟","실사변"],"市":["巾","수건건"],"题":["页","머리혈"],"频":["页","머리혈"],"适":["辶","책받침"],"收":["攵","등글월문"],"拾":["扌","재방변"],"听":["口","입구"],"首":["首","머리수"],"先":["儿","어진사람인"],"了":["亅","갈고리궐"],"售":["口","입구"],"票":["示","보일시"],"输":["车","수레거변"],"熟":["灬","불화변"],"悉":["心","마음심"],"暑":["日","날일변"],"树":["木","나무목변"],"帅":["巾","수건건"],"顺":["页","머리혈"],"序":["广","엄호"],"说":["讠","말씀언변"],"明":["日","날일변"],"书":["丨","뚫을곤"],"硕":["石","돌석변"],"死":["歹","죽을사변"],"塑":["土","흙토변"],"酸":["酉","닭유"],"奶":["女","계집녀변"],"算":["⺮","대죽머리"],"随":["阝","언덕부"],"孙":["子","아들자"],"有":["月","달월"],"台":["口","입구"],"抬":["扌","재방변"],"态":["心","마음심"],"谈":["讠","말씀언변"],"弹":["弓","활궁"],"汤":["氵","삼수변"],"躺":["身","몸신"],"趟":["走","달릴주"],"讨":["讠","말씀언변"],"厌":["厂","민엄호"],"特":["牜","소우변"],"提":["扌","재방변"],"供":["亻","사람인변"],"醒":["酉","닭유"],"体":["亻","사람인변"],"填":["土","흙토변"],"写":["冖","민갓머리"],"条":["木","나무목변"],"件":["亻","사람인변"],"停":["亻","사람인변"],"知":["矢","화살시"],"桶":["木","나무목변"],"痛":["疒","병질엄"],"图":["囗","큰입구몸"],"土":["土","흙토변"],"推":["扌","재방변"],"脱":["⺼","육달월"],"袜":["衤","옷의변"],"套":["大","큰대"],"完":["宀","갓머리"],"晚":["日","날일변"],"页":["页","머리혈"],"友":["又","또우"],"往":["彳","두인변"],"危":["㔾","병부절"],"险":["阝","언덕부"],"卫":["乛","새을"],"味":["口","입구"],"文":["文","글월문"],"章":["立","설립변"],"闻":["门","문문"],"污":["氵","삼수변"],"染":["木","나무목변"],"无":["无","없을무"],"聊":["耳","귀이변"],"午":["十","열십"],"西":["西","서녘서"],"柿":["木","나무목변"],"吸":["口","입구"],"引":["弓","활궁"],"细":["纟","실사변"],"鲜":["鱼","물고기어"],"咸":["口","입구"],"线":["纟","실사변"],"羡":["羊","양양"],"慕":["⺗","마음심밑"],"比":["比","견줄비"],"香":["香","향기향"],"详":["讠","말씀언변"],"响":["口","입구"],"项":["页","머리혈"],"息":["心","마음심"],"小":["小","작을소"],"伙":["亻","사람인변"],"组":["纟","실사변"],"效":["攵","등글월문"],"血":["血","피혈"],"辛":["辛","매울신"],"号":["口","입구"],"兴":["八","여덟팔"],"奋":["大","큰대"],"星":["日","날일변"],"幸":["干","방패간"],"福":["示","보일시변"],"兄":["儿","어진사람인"],"弟":["弓","활궁"],"熊":["灬","불화변"],"修":["亻","사람인변"],"许":["讠","말씀언변"],"压":["厂","민엄호"],"牙":["牙","어금니아"],"膏":["⺼","육달월"],"亚":["一","한일"],"洲":["氵","삼수변"],"烟":["火","불화변"],"严":["一","한일"],"研":["石","돌석변"],"盐":["皿","그릇명"],"眼":["目","눈목변"],"演":["氵","삼수변"],"唱":["口","입구"],"阳":["阝","언덕부"],"养":["丷","여덟팔"],"邀":["辶","책받침"],"钥":["钅","쇠금변"],"匙":["匕","비수비"],"也":["乚","새을"],"夜":["夕","저녁석"],"一":["一","한일"],"切":["刀","칼도"],"已":["己","몸기"],"以":["人","사람인"],"艺":["艹","초두머리"],"因":["囗","큰입구몸"],"象":["豕","돼지시"],"赢":["贝","조개패변"],"聘":["耳","귀이변"],"永":["水","물수"],"远":["辶","책받침"],"勇":["力","힘력"],"优":["亻","사람인변"],"秀":["禾","벼화변"],"幽":["幺","작을요"],"默":["黑","검을흑"],"尤":["尢","절름발이왕"],"由":["田","밭전"],"谊":["讠","말씀언변"],"趣":["走","달릴주"],"愉":["忄","마음심방"],"与":["一","한일"],"预":["页","머리혈"],"习":["冫","이수변"],"原":["厂","민엄호"],"谅":["讠","말씀언변"],"月":["月","달월"],"阅":["门","문문"],"云":["二","두이"],"允":["儿","어진사람인"],"志":["心","마음심"],"再":["冂","멀경몸"],"暂":["日","날일변"],"早":["日","날일변"],"晨":["日","날일변"],"增":["土","흙토변"],"真":["目","눈목변"],"正":["止","그칠지"],"整":["攵","등글월문"],"之":["丿","삐침별"],"支":["支","지탱할지"],"持":["扌","재방변"],"识":["讠","말씀언변"],"直":["目","눈목변"],"值":["亻","사람인변"],"职":["耳","귀이변"],"植":["木","나무목변"],"只":["口","입구"],"纸":["纟","실사변"],"指":["扌","재방변"],"质":["厂","민엄호"],"周":["口","입구"],"围":["囗","큰입구몸"],"主":["丶","점주"],"贺":["贝","조개패변"],"著":["艹","초두머리"],"专":["一","한일"],"转":["车","수레거변"],"赚":["贝","조개패변"],"装":["衣","옷의"],"仔":["亻","사람인변"],"总":["心","마음심"],"最":["曰","가로말할왈"],"终":["纟","실사변"],"尊":["寸","마디촌"],"左":["工","장인공"],"右":["口","입구"],"座":["广","엄호"],"做":["亻","사람인변"],"政":["攵","등글월문"],"府":["广","엄호"],"未":["木","나무목변"],"括":["扌","재방변"]};           // 한자별 [부수 글자, 부수 한국 이름] — build_app.py 가 이 앱 글자만 주입
 
-var _T=["c2V0","","JmFtcDs=","Jmx0Ow==","Jmd0Ow==","JnF1b3Q7","dnA=","dHJhY2s=","YWN0aW9uYmFy","a25vd24=","xIHEk8SrxY3Fq8eW","w6HDqcOtw7PDuseY","x47Em8eQx5LHlMea","w6DDqMOsw7LDucec","dA==","Lw==","PHNwYW4gY2xhc3M9InNlcCI-Lzwvc3Bhbj4=","PHNwYW4gY2xhc3M9InMg","Ij4=","PC9zcGFuPg==","IA==","8J-TiyDsubTthqEg67O06rOgIOuzteyCrA==","ZW4tQ0E=","QXNpYS9TZW91bA==","bnVtZXJpYw==","Mi1kaWdpdA==","MA==","LQ==","SFNLIDTquIkg","6rO8ICg=","fg==","KQ==","8J-ThSA=","8J-TliA=","4pyFIOyZuOybgCA=","IC8g8J-UgSDrj4TsoIQg","IC8g8J-RgCDrgqjsnYwg","8J-UgSDri6Tsi5wg67O8IOuLqOyWtDog","LCA=","8J-UgSDri6Tsi5wg67O8IOuLqOyWtDog7JWE7KeBIOyXhuydjCAo7JWIIOuzuCDri6jslrQg","6rCcKQ==","8J-UgSDri6Tsi5wg67O8IOuLqOyWtDog7JeG7J2MIPCfjok=","Cg==","7JWE7KeBIOyXhuydjCAo7JWIIOuzuCDri6jslrQg","7JeG7J2MIPCfjok=","PGRpdiBjbGFzcz0icmVwLWNhcmQiPg==","PGRpdiBjbGFzcz0icmVwLWRhdGUiPvCfk4Ug","PC9kaXY-","PGRpdiBjbGFzcz0icmVwLXRpdGxlIj4=","PGRpdiBjbGFzcz0icmVwLXN0YXRzIj4=","PGRpdiBjbGFzcz0icmVwLXN0YXQgb2siPjxiPg==","PC9iPjxzcGFuPuyZuOybgDwvc3Bhbj48L2Rpdj4=","PGRpdiBjbGFzcz0icmVwLXN0YXQgcmV2Ij48Yj4=","PC9iPjxzcGFuPuuPhOyghDwvc3Bhbj48L2Rpdj4=","PGRpdiBjbGFzcz0icmVwLXN0YXQgcmVtIj48Yj4=","PC9iPjxzcGFuPuuCqOydjDwvc3Bhbj48L2Rpdj4=","PGRpdiBjbGFzcz0icmVwLXJldmlldyI-PHNwYW4gY2xhc3M9InJyLWxhYmVsIj7ri6Tsi5wg67O8IOuLqOyWtDwvc3Bhbj48c3BhbiBjbGFzcz0icnItd29yZHMiPg==","PC9zcGFuPjwvZGl2Pg==","PGRpdiBjbGFzcz0icnAtbGFiZWwiPuy5tO2GoeyXkCDrtpnsl6zrhKPsnYQg66y46rWsPC9kaXY-","PHByZSBjbGFzcz0icnAtdGV4dCIgZGF0YS1yZXBvcnQtdGV4dD4=","PC9wcmU-","PHAgY2xhc3M9InNoZWV0LW5vdGUiPuyVhOyngSA=","6rCcIOuCqOyVmOyWtOyalCDCtyDsp4DquIjquYzsp4Ag6riw66GdIOuvuOumrOuztOq4sDwvcD4=","PGRpdiBjbGFzcz0icmVwLXdyYXAiPg==","PGJ1dHRvbiBjbGFzcz0iY29weS1idG4iIHR5cGU9ImJ1dHRvbiIgZGF0YS1hY3Q9ImNvcHlyZXBvcnQiPg==","PC9idXR0b24-","PGRpdiBjbGFzcz0icmVwLWZvb3QiPjxidXR0b24gY2xhc3M9ImRhbmdlciIgdHlwZT0iYnV0dG9uIiBkYXRhLWFjdD0iY2xlYXJhbGwiPuKGuiDsmbjsm4DCt-uPhOyghCDtkZzsi5wg66qo65GQIOyngOyasOq4sDwvYnV0dG9uPjwvZGl2Pg==","dGV4dGFyZWE=","cmVhZG9ubHk=","cG9zaXRpb246Zml4ZWQ7dG9wOjA7bGVmdDowO3dpZHRoOjFweDtoZWlnaHQ6MXB4O29wYWNpdHk6MDs=","Y29weQ==","LmNvcHktYnRu","4pyFIOuzteyCrOuQqCE=","Y29waWVk","7Lm07YahIOuztOqzoCDrrLjqtazrpbwg67O17IKs7ZaI7Ja07JqUIQ==","I3NoZWV0UmVwb3J0Om5vdChbaGlkZGVuXSkgW2RhdGEtcmVwb3J0LXRleHRd","LnNsaWRlLmRvbmUgW2RhdGEtcmVwb3J0LXRleHRd","67O17IKs6rCAIOyViCDrkJDslrTsmpQuIOusuOq1rOulvCDquLjqsowg64iM65-sIOuzteyCrO2VtCDso7zshLjsmpQ=","c2hlZXRSZXBvcnQ=","cmVwb3J0Qm9keQ==","NOq4iSA=","6rO8KA==","cmVwZWF0","PHNwYW4gY2xhc3M9ImV0eW0tY2hpcCI-PGI-","PC9iPg==","PHNwYW4gY2xhc3M9InBsdXMiPis8L3NwYW4-","Y2xhbXAoNTBweCwgMTR2dywgNjRweCk=","Y2xhbXAoNDJweCwgMTIuNXZ3LCA2MHB4KQ==","Y2xhbXAoMzZweCwgMTF2dywgNTJweCk=","Y2xhbXAoMzBweCwgOS41dncsIDQ2cHgp","Y2xhbXAoMjZweCwgOHZ3LCA0MHB4KQ==","PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCA5djZoNGw1IDRWNUw4IDlINHoiLz48cGF0aCBkPSJNMTYuNSA4LjVhNSA1IDAgMCAxIDAgNyIvPjxwYXRoIGQ9Ik0xOSA2YTguNSA4LjUgMCAwIDEgMCAxMiIvPjwvc3ZnPg==","PGRpdiBjbGFzcz0iYXJ0LXdyYXAiPjxkaXYgY2xhc3M9ImFydCIgZGF0YS1tb2RlPSJpbGx1c3QiPg==","PHNwYW4gY2xhc3M9ImFydC1pbGwiIGFyaWEtaGlkZGVuPSJ0cnVlIj4=","PGJ1dHRvbiBjbGFzcz0iYXJ0LWJhZGdlIiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJzdHJva2UiIGFyaWEtbGFiZWw9Iu2VnOyekCDtmo3siJwg67O06riwIj7inI0g7ZqN7IicPC9idXR0b24-","PC9kaXY-PC9kaXY-","PHNwYW4gY2xhc3M9InBpbGwgbW9yZSI-67O07LapPC9zcGFuPg==","PHNwYW4gY2xhc3M9InBpbGwgcmV2Ij7wn5SBIOuLpOyLnCDrs7zrnpjsmpQ8L3NwYW4-","PHNwYW4gY2xhc3M9ImhqIj7tlZzsnpDslrQgwrcg","IHhsb25n","IGxvbmc=","PHNlY3Rpb24gY2xhc3M9InNsaWRlIiBkYXRhLXNpPSI=","IiBkYXRhLXdpPSI=","PGFydGljbGUgY2xhc3M9ImNhcmQ=","IHZlaWxlZA==","PGRpdiBjbGFzcz0iY2FyZC10b3AiPjxzcGFuIGNsYXNzPSJwaWxsIHNyYyI-NOq4iSA=","6rO8PC9zcGFuPg==","PGRpdiBjbGFzcz0id29yZC1yb3ciPjxidXR0b24gY2xhc3M9IndvcmQtYnRuIiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJzcGVhayI-PHNwYW4gY2xhc3M9IndvcmQiIHN0eWxlPSItLXdzaXplOg==","PC9zcGFuPjwvYnV0dG9uPg==","PGJ1dHRvbiBjbGFzcz0ic3BlYWstYnRuIiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJzcGVhayIgYXJpYS1sYWJlbD0i67Cc7J2MIOuTo-q4sCI-","PC9idXR0b24-PC9kaXY-","PGRpdiBjbGFzcz0ibWV0YSI-PHNwYW4gY2xhc3M9InB5IiBhcmlhLWxhYmVsPSLrs5HsnYwiPg==","PC9zcGFuPjxzcGFuIGNsYXNzPSJwb3MiPg==","PGRpdiBjbGFzcz0ibWVhbmluZyI-PHAgY2xhc3M9Imtv","PC9wPjxidXR0b24gY2xhc3M9InJldmVhbC1idG4iIHR5cGU9ImJ1dHRvbiIgZGF0YS1hY3Q9InJldmVhbCI-65y7IOuztOq4sDwvYnV0dG9uPjwvZGl2Pg==","PGRpdiBjbGFzcz0ibWVtbyI-PGRpdiBjbGFzcz0iZXR5bSI-","PC9kaXY-PHAgY2xhc3M9Im1uIj4=","PC9wPjwvZGl2Pg==","PGRpdiBjbGFzcz0iZXgtbWFpbi1yb3ciPg==","PGJ1dHRvbiBjbGFzcz0iZXgtbWFpbi1zcGVhayIgdHlwZT0iYnV0dG9uIiBkYXRhLWFjdD0iZXhtYWluIiBhcmlhLWxhYmVsPSLrjIDtkZwg7JiI66y4IOuTo-q4sCI-","PGJ1dHRvbiBjbGFzcz0iZXgtbWFpbi10ZXh0IiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJleG1haW4iIGFyaWEtbGFiZWw9IuuMgO2RnCDsmIjrrLgg65Oj6riwIj48c3BhbiBjbGFzcz0iZXgtbWFpbi1zZW50ZW5jZSI-","PC9hcnRpY2xlPjwvc2VjdGlvbj4=","IOyZhOujjCE=","8J-OiQ==","66qo65GQIOyZuOyboOyWtOyalCDCtyA=","64uo7Ja0","7ZWcIOuwlO2AtCDri6Qg64-M7JWY7Ja07JqUIMK3IOyZuOybgCA=","IMK3IOuPhOyghCA=","IMK3IOuCqOydjCA=","bmV4dHNldA==","8J-TmiDri6TsnYwg64uo7Ja07J6lKDTquIkg","6rO8IMK3IA==","KeycvOuhnCDqsIjquYzsmpQ_","8J-TmiA06riJIDHqs7wo","Keu2gO2EsCDri6Tsi5wg67O06riw","Zmlyc3RzZXQ=","PGJ1dHRvbiBjbGFzcz0iZG9uZS1zZWMiIHR5cGU9ImJ1dHRvbiIgZGF0YS1hY3Q9InJlcGVhdCI=","IGRpc2FibGVk","PuKGuyDrj4TsoIQg","6rCcIOuLpOyLnCDrsJjrs7U8L2J1dHRvbj4=","PGJ1dHRvbiBjbGFzcz0iZG9uZS1tYWluIGRvbmUtZ28iIHR5cGU9ImJ1dHRvbiIgZGF0YS1hY3Q9Ig==","PGJ1dHRvbiBjbGFzcz0iZG9uZS1naG9zdCBkb25lLXJlc2V0IiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJyZXNldGN1ciI-4oa6IOydtCDqs7zrp4wg66as7IWLPC9idXR0b24-","PGJ1dHRvbiBjbGFzcz0iZG9uZS1naG9zdCIgdHlwZT0iYnV0dG9uIiBkYXRhLWFjdD0icmVzdGFydCI-4oa6IOyZuOyatCDri6jslrQg7Y-s7ZWoIOyymOydjOu2gO2EsDwvYnV0dG9uPg==","PHNlY3Rpb24gY2xhc3M9InNsaWRlIGRvbmUiIGRhdGEtc2k9Ig==","PGRpdiBjbGFzcz0iZG9uZS1jYXJkIj4=","PGRpdiBjbGFzcz0iZG9uZS1iYWRnZSI-","PGgyPg==","PC9oMj4=","PHAgY2xhc3M9ImRvbmUtc3ViIj4=","PC9wPg==","PGRpdiBjbGFzcz0iZG9uZS1zdGF0cyI-","PGRpdj48Yj4=","PHAgY2xhc3M9ImRvbmUtbm90ZSI-4pyFIOyZuOyboOyWtOyalOuhnCDtkZzsi5ztlZwg64uo7Ja064qUIOuLpOydjCDtmozrj4XrtoDthLAg7J6Q64-Z7Jy866GcIOqxtOuEiOubsOyWtOyalC48L3A-","PGRpdiBjbGFzcz0iZG9uZS1idG5zIj4=","PC9kaXY-PC9kaXY-PC9zZWN0aW9uPg==","bm9uZQ==","dHJhbnNsYXRlM2QoMCw=","cHgsMCk=","JQ==","MCU=","PGRpdiBjbGFzcz0iY3MtbnVtIj48Yj4=","PC9iPi8=","PGRpdiBjbGFzcz0iY3MtY2hpcHMiPg==","PHNwYW4gY2xhc3M9ImNzIG9rIj7inJMg7Jm47JuAIDxiPg==","PC9iPjwvc3Bhbj4=","PHNwYW4gY2xhc3M9ImNzIHJldiI-4oa7IOuPhOyghCA8Yj4=","PHNwYW4gY2xhc3M9ImNzIHJlbSI-64Ko7J2MIDxiPg==","dGJUaXRsZQ==","dGJTdWI=","7JmE66OMIMK3IA==","7KCE7LK0IA==","IC8g","dGJCYXJPaw==","dGJCYXJSZXY=","dGJCYXI=","Y2FyZFN0YXQ=","b2Zm","aGludA==","c2hvdw==","MQ==","YnRuUmF0ZQ==","8J-UiiA=","MC44eA==","MS4weA==","YnRuSGlkZQ==","8J-RgSDrnLsg67O07J206riw","8J-ZiCDrnLsg6rCA66as6riw","b24=","cG9z","emg=","a28=","LnNsaWRlW2RhdGEtc2k9Ig==","Il0=","LndvcmQtYnRu","LnNwZWFrLWJ0bg==","dHJhbnNmb3JtIC4zcyBjdWJpYy1iZXppZXIoLjIyLC43OCwuMiwxKQ==","aw==","cg==","dHJhbnNmb3JtIC4yMnMgY3ViaWMtYmV6aWVyKC4yMiwuNzgsLjIsMSk=","dG91Y2hzdGFydA==","dG91Y2htb3Zl","dG91Y2hlbmQ=","dG91Y2hjYW5jZWw=","bW91c2Vkb3du","bW91c2U=","bW91c2Vtb3Zl","bW91c2V1cA==","d2hlZWw=","a2V5ZG93bg==","Y29uZmlybQ==","RXNjYXBl","QXJyb3dEb3du","QXJyb3dSaWdodA==","UGFnZURvd24=","QXJyb3dVcA==","QXJyb3dMZWZ0","UGFnZVVw","cmVzaXpl","b3JpZW50YXRpb25jaGFuZ2U=","LnNsaWRlLmRvbmU=","LmNhcmQ=","c3RhbXAt","7Jm47Jug7Ja07JqUISDri6TsnYwg7ZqM64-F67aA7YSw64qUIOqxtOuEiOubsOyWtOyalA==","64uk7IucIOuzvOuemOyalOyXkCDri7TslZjslrTsmpQ=","cmV2aWV3","66q7IOyZuOyatCDri6jslrTqsIAg7JeG7Ja07JqU","66q7IOyZuOyatCA=","6rCcLCDrsJTroZwg67CY67O1IQ==","64uo7Ja0LCDsspjsnYzrtoDthLAh","64uk7J2MIOqzvOqwgCDsl4bslrTsmpQ=","IOyLnOyekSE=","Y2xpY2s=","W2RhdGEtYWN0XQ==","c3BlYWs=","LnNsaWRl","c3Ryb2tl","dmlldw==","Y29weXJlcG9ydA==","cmV2ZWFs","dmVpbGVk","ZXhtYWlu","LmV4LW1haW4tcm93","ZGV0YWls","cmVzdGFydA==","cmVzZXRjdXI=","YXVkaW8vbXBlZw==","ZGF0YTphdWRpby9tcGVnO2Jhc2U2NCw=","dW5kZWZpbmVk","ZnVuY3Rpb24=","ZGF0YTphdWRpby93YXY7YmFzZTY0LFVrbEdSc1FBQUFCWFFWWkZabTEwSUJBQUFBQUJBQUVBUUI4QUFJQStBQUFDQUJBQVpHRjBZYUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB","c3BlYWtpbmc=","LnNwZWFraW5n","YXV0bw==","cHJlbG9hZA==","cGxheXNpbmxpbmU=","d2Via2l0LXBsYXlzaW5saW5l","7IaM66as66W8IOyerOyDne2VmOyngCDrqrvtlojslrTsmpQuIOuLpOyLnCDriIzrn6wg7KO87IS47JqU","ZXgy","Tm90U3VwcG9ydGVkRXJyb3I=","RW5jb2RpbmdFcnJvcg==","7IaM66as6rCAIOyViCDrk6TrpqzrqbQg7JWE7J207Y-wIOydjOuficK366y07J2MIOuqqOuTnOulvCDtmZXsnbjtlbQg7KO87IS47JqU","ZXg=","a28tS1I=","emgtQ04=","LnNsaWRlW2RhdGEtd2ld","67Cc7J2MIOyGjeuPhCAwLjjrsLA=","67Cc7J2MIOyGjeuPhCAxLjDrsLA=","65y77J2EIOqwgOuguOyWtOyalC4g7YOt7ZW07IScIO2ZleyduA==","65y77J2EIOuztOyXrOykmOyalA==","YnRuRGV0YWls","YnRuS25vd24=","YnRuUmV2aWV3","YnRuUHJldg==","YnRuTmV4dA==","YnRuTWVudQ==","c2hlZXRTZXRz","YnRuU3RhdHVz","c2hlZXRTdGF0dXM=","YnRuUmVwb3J0","Y2xlYXJhbGw=","7Jm47Jq0IOuLqOyWtOyZgCDri6Tsi5wg67O8IO2RnOyLnOulvCDrqqjrkZAg7KeA7Jqw6rOgIOyymOydjOu2gO2EsCDsi5zsnpHtlaDquYzsmpQ_","c2hlZXREZXRhaWw=","cG9wc3RhdGU=","dHJhbnNmb3JtIC4xOHMgY3ViaWMtYmV6aWVyKC4yMiwuNzgsLjIsMSk=","dg==","aA==","dHJhbnNsYXRlWCg=","cHgp","dHJhbnNmb3JtIC4xNXMgY3ViaWMtYmV6aWVyKC4yMiwuNzgsLjIsMSk=","dHJhbnNsYXRlWCgxMDAlKQ==","c2NyaW0=","W2RhdGEtY2xvc2Vd","YnRuRGV0YWlsQmFjaw==","YWxs","Y29uZmlybU1zZw==","Y29uZmlybVllcw==","7J20IOqzvOunjCDsp4DsmrDquLA=","7KCE67aAIOyngOyasOq4sA==","Y29uZmlybU5v","dG9hc3Q=","PGJ1dHRvbiBjbGFzcz0iZ3JvdXA=","IGRvbmU=","IGN1cg==","IiB0eXBlPSJidXR0b24iIGRhdGEtcGljaz0i","PGRpdiBjbGFzcz0iZy10b3AiPjxiPg==","PHNwYW4gY2xhc3M9ImctY2hlY2siPuKckyDsmYTro4w8L3NwYW4-","PHNwYW4gY2xhc3M9ImctcmFuZ2UiPg==","IMK3IA==","64uo7Ja0PC9zcGFuPg==","PHNwYW4gY2xhc3M9ImctY291bnQiPuyZuOybgCA=","PHNwYW4gY2xhc3M9ImJhciI-PGkgc3R5bGU9IndpZHRoOg==","JSI-PC9pPjwvc3Bhbj4=","PGRpdiBjbGFzcz0ic3RhdC10b3AiPjxkaXYgY2xhc3M9Im51bSI-","IDxzbWFsbD4vIA==","IOuLqOyWtCDsmbjsm4AgKA==","JSk8L3NtYWxsPjwvZGl2Pg==","PGRpdiBjbGFzcz0iYmFyIj48aSBzdHlsZT0id2lkdGg6","JSI-PC9pPjwvZGl2Pg==","PHA-OTDri6jslrTslKkg","6rCcIOqzvCDCtyDsmYTro4wg","6rCcIMK3IOuCqOydgCA=","64uo7Ja0PC9wPjwvZGl2Pg==","PGRpdiBjbGFzcz0ic2VjLXRpdGxlIj7ri6Tsi5wg67O8IOuLqOyWtCDCtyA=","6rCcPC9kaXY-","PGJ1dHRvbiBjbGFzcz0iZ29idG4gcmV2IiB0eXBlPSJidXR0b24iIGRhdGEtZ29yZXZpZXc9IjEiPvCflIEg64uk7IucIOuzvCDri6jslrQg66qo7JWEIOuztOq4sCAo","6rCcKTwvYnV0dG9uPg==","PGRpdiBjbGFzcz0ic2VjLXRpdGxlIj45MOuLqOyWtCDqs7wgwrcgMeqzvOu2gO2EsCDssKjroYDroZwg7Jm47Jqw6riwPC9kaXY-PGRpdiBjbGFzcz0iZ3JvdXBzIj4=","6rO8","c2V0c0JvZHk=","W2RhdGEtcGlja10=","IMK3IOyZuOyatCDri6jslrQg7Y-s7ZWoIOyymOydjOu2gO2EsCE=","7J20IOqzvOydmCDri6jslrTrpbwg66qo65GQIOyZuOyboOyWtOyalCEg4oa6IOyZuOyatCDri6jslrQg7Y-s7ZWoIOyymOydjOu2gO2EsCDrs7TquLA=","W2RhdGEtZ29yZXZpZXdd","64uk7IucIOuzvCDri6jslrTqsIAg7JeG7Ja07JqU","64uk7IucIOuzvCDri6jslrQg","6rCcLCDsi5zsnpEh","PGRpdiBjbGFzcz0ic3RhdC1ib29rcyI-","PGRpdiBjbGFzcz0ic3RhdC1ib29rIj48Yj406riJIA==","6rO8PC9iPjxzcGFuIGNsYXNzPSJiYXIiPjxpIHN0eWxlPSJ3aWR0aDo=","JSI-PC9pPjwvc3Bhbj48c21hbGw-","PC9zbWFsbD48L2Rpdj4=","PHA-64Ko7J2AIOuLqOyWtCA=","6rCcIMK3IOuLpOyLnCDrs7zrnpjsmpQg","6rCcPC9wPjwvZGl2Pg==","64uk7IucIOuzvCDri6jslrQ=","PGRpdiBjbGFzcz0ic3RhdC1jdXIiPg==","PGRpdiBjbGFzcz0ic2MtaGVhZCI-PGI-7KeA6riIIOuztOuKlCDqs7wgwrcg","PGJ1dHRvbiBjbGFzcz0ic2MtcmVzZXQiIHR5cGU9ImJ1dHRvbiIgZGF0YS1yZXNldGN1cj0iMSI-4oa6IOydtCDqs7zrp4wg66as7IWLPC9idXR0b24-","PGRpdiBjbGFzcz0iY3MtY2hpcHMiPjxzcGFuIGNsYXNzPSJjcyBvayI-4pyTIOyZuOybgCA8Yj4=","PC9iPjwvc3Bhbj48c3BhbiBjbGFzcz0iY3MgcmV2Ij7ihrsg64-E7KCEIDxiPg==","PC9iPjwvc3Bhbj48c3BhbiBjbGFzcz0iY3MgcmVtIj7rgqjsnYwgPGI-","PC9iPjwvc3Bhbj48L2Rpdj4=","PGRpdiBjbGFzcz0iYmFyIj48aSBjbGFzcz0ic2Mtb2siIHN0eWxlPSJ3aWR0aDo=","Ij48L2k-PGkgY2xhc3M9InNjLXJldiIgc3R5bGU9IndpZHRoOg==","Ij48L2k-PC9kaXY-","PGRpdiBjbGFzcz0idG9uZS1sZWdlbmQiPjxzcGFuIGNsYXNzPSJ0MSI-MeyEsSDEgTwvc3Bhbj48c3BhbiBjbGFzcz0idDIiPjLshLEgw6E8L3NwYW4-PHNwYW4gY2xhc3M9InQzIj4z7ISxIMeOPC9zcGFuPjxzcGFuIGNsYXNzPSJ0NCI-NOyEsSDDoDwvc3Bhbj48c3BhbiBjbGFzcz0idDUiPuqyveyEsSBhPC9zcGFuPjwvZGl2Pg==","PGRpdiBjbGFzcz0idGFicyIgc3R5bGU9Im1hcmdpbi10b3A6NnB4OyBkaXNwbGF5OmZsZXg7IGdhcDo2cHg7IG92ZXJmbG93LXg6YXV0bzsgcGFkZGluZy1ib3R0b206OHB4OyI-","PGJ1dHRvbiBjbGFzcz0idGFi","IG9u","IiBzdHlsZT0iZmxleDowIDAgYXV0bzsgaGVpZ2h0OjQycHg7IHBhZGRpbmc6MCAxNXB4OyBib3JkZXI6MDsgYm9yZGVyLXJhZGl1czo5OTlweDsgYmFja2dyb3VuZDo=","dmFyKC0taW5rKTsgY29sb3I6dmFyKC0tZ3JvdW5kKQ==","dmFyKC0tY2FyZDIpOyBjb2xvcjp2YXIoLS1xdWlldCk=","OyBmb250LXNpemU6MTVweDsgZm9udC13ZWlnaHQ6NzAwOyIgdHlwZT0iYnV0dG9uIiBkYXRhLXN0YWI9Imtub3duIj7inIUg7Jm47Jq0IOuLqOyWtCA=","OyBmb250LXNpemU6MTVweDsgZm9udC13ZWlnaHQ6NzAwOyIgdHlwZT0iYnV0dG9uIiBkYXRhLXN0YWI9InJldmlldyI-8J-UgSDri6Tsi5wg67O8IOuLqOyWtCA=","PHAgY2xhc3M9ImVtcHR5Ij7slYTsp4Eg7Jm47Jq0IOuLqOyWtOqwgCDsl4bslrTsmpQuPGJyPuy5tOuTnOyXkOyEnCDinIUg7Jm47Jug7Ja07JqU66W8IOuIhOultOuptCDsl6zquLDsl5Ag66qo7Jes7JqULjwvcD4=","PGRpdiBjbGFzcz0id3JvdyI-PHNwYW4gY2xhc3M9InciPg==","PC9zcGFuPjxzcGFuIGNsYXNzPSJrIj4=","PGJ1dHRvbiB0eXBlPSJidXR0b24iIGRhdGEtdW5rbm93PSI=","Ij7sg53rnrUg7ZW07KCcPC9idXR0b24-PC9kaXY-","PHAgY2xhc3M9ImVtcHR5Ij7ri6Tsi5wg67O8IOuLqOyWtOqwgCDsl4bslrTsmpQuPGJyPuy5tOuTnOyXkOyEnCDwn5SBIOuLpOyLnCDrs7zrnpjsmpTrpbwg64iE66W066m0IOyXrOq4sOyXkCDrqqjsl6zsmpQuPC9wPg==","PGJ1dHRvbiBjbGFzcz0iZ29idG4gcmV2IiB0eXBlPSJidXR0b24iIGRhdGEtcmV2aWV3Z289IjEiPvCflIEg64uk7IucIOuzvCDri6jslrQg66qo7JWEIOqzteu2gO2VmOq4sCAo","PGJ1dHRvbiB0eXBlPSJidXR0b24iIGRhdGEtdW5yZXZpZXc9Ig==","Ij7rubzquLA8L2J1dHRvbj48L2Rpdj4=","PGJ1dHRvbiBjbGFzcz0iZGFuZ2VyIiB0eXBlPSJidXR0b24iIGRhdGEtcmVzZXQ9IjEiPuKGuiDsmbjsmrQg6riw66GdIOyghOyytCDstIjquLDtmZQ8L2J1dHRvbj4=","c3RhdHVzQm9keQ==","W2RhdGEtc3RhYl0=","W2RhdGEtdW5rbm93XQ==","W2RhdGEtdW5yZXZpZXdd","W2RhdGEtcmV2aWV3Z29d","W2RhdGEtcmVzZXRjdXJd","W2RhdGEtcmVzZXRd","7J2YIOyZuOyatMK364-E7KCEIOq4sOuhneunjCDsp4DsmrjquYzsmpQ_IOuLpOuluCDqs7wg6riw66Gd7J2AIOq3uOuMgOuhnCDrgqjslYTsmpQu","IOq4sOuhneydhCDsp4Dsm6DslrTsmpQ=","7Jm47Jq0IOq4sOuhneydhCDrqqjrkZAg7KeA7Jug7Ja07JqU","W1s=","PG1hcms-JDE8L21hcms-","PG1hcms-","KA==","XCQm","PHNwYW4gY2xhc3M9ImRwYXJ0Ij48Yj4=","PC9iPjxzcGFuPg==","PC9zcGFuPjwvc3Bhbj4=","PGRpdiBjbGFzcz0iZC13b3JkIj48c3BhbiBjbGFzcz0idyI-","PGJ1dHRvbiBjbGFzcz0ic3BlYWstYnRuIiB0eXBlPSJidXR0b24iIGRhdGEtZHNwZWFrPSI=","IiBhcmlhLWxhYmVsPSLrsJzsnYwg65Oj6riwIj4=","PGRpdiBjbGFzcz0iZC1tZXRhIj48c3BhbiBjbGFzcz0icHkiPg==","PGRpdiBjbGFzcz0iZC1tZXRhIj48Yj4=","PC9iPjwvZGl2Pg==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz7tlZzsnpAg6riA7J6Q67OEIOu2hO2VtA==","IMK3IOuyiOyytCA=","PC9oMz48ZGl2IGNsYXNzPSJkcGFydHMiPg==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz7tlZwg7KSEIOq4sOyWteuylTwvaDM-PGRpdiBjbGFzcz0iZGV4Ij48cD4=","PC9wPjwvZGl2PjwvZGl2Pg==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz7rjIDtkZwg7JiI66y4PC9oMz48ZGl2IGNsYXNzPSJkZXgiPjxwPg==","PC9wPjxwIGNsYXNzPSJleHB5Ij4=","PC9wPjxwIGNsYXNzPSJleGtvIj4=","PGJ1dHRvbiBjbGFzcz0iZXgtYnRuIiB0eXBlPSJidXR0b24iIGRhdGEtZXhzcGVhaz0i","IiBhcmlhLWxhYmVsPSLsmIjrrLgg65Oj6riwIj7wn5SKIOyYiOusuCDrk6PquLA8L2J1dHRvbj48L2Rpdj48L2Rpdj4=","64uk66W4IOuPheydjCDsmIjrrLggwrcg","7LaU6rCAIOyYiOusuA==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz4=","PC9oMz48ZGl2IGNsYXNzPSJkZXgiPjxwPg==","IiBkYXRhLWV4d2hpY2g9IjIiIGFyaWEtbGFiZWw9IuyYiOusuCDrk6PquLAiPvCflIog7JiI66y4IOuTo-q4sDwvYnV0dG9uPjwvZGl2PjwvZGl2Pg==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz7rs5HsnYwg7ISx7KGwIOyDiSDrspTroYA8L2gzPg==","ZGV0YWlsQm9keQ==","W2RhdGEtZXhzcGVha10=","Mg==","W2RhdGEtZHNwZWFrXQ==","TQ==","TA==","eE1pZFlNYXggbWVldA==","eE1pZFlNaWQgbWVldA==","PHNwYW4gY2xhc3M9Imh6LWNoYXIiPjxzcGFuIGNsYXNzPSJoei10eHQiPg==","aHpD","Xw==","PGNsaXBQYXRoIGlkPSI=","Ij48cGF0aCBkPSI=","Ii8-PC9jbGlwUGF0aD4=","PHBhdGggZD0i","Ii8-","PHBhdGggY2xhc3M9Imh6LXMiIGRhdGEtY2k9Ig==","IiBkYXRhLWs9Ig==","IiBkYXRhLWxlbj0i","IiBkPSI=","IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9Ig==","IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZS1kYXNoYXJyYXk9Ig==","LA==","IiBzdHJva2UtZGFzaG9mZnNldD0i","IiBvcGFjaXR5PSIwIiBjbGlwLXBhdGg9InVybCgj","KSIvPg==","PHNwYW4gY2xhc3M9Imh6LWNoYXIiIGRhdGEtY2g9Ig==","Ij48c3ZnIGNsYXNzPSJoei1zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHByZXNlcnZlQXNwZWN0UmF0aW89Ig==","IiBhcmlhLWhpZGRlbj0idHJ1ZSI-PGRlZnM-","PC9kZWZzPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsOTAwKSBzY2FsZSgxLC0xKSI-PGcgY2xhc3M9Imh6LWd1aWRlIj4=","PC9nPjxnIGNsYXNzPSJoei1saXZlIj4=","PC9nPjwvZz48L3N2Zz48L3NwYW4-","Lmh6LWd1aWRl","dmlld0JveA==","Lmh6LXN2Zw==","LS10cmFjZS1pbms=","I0UwNjY0RQ==","cGFkQ2FudmFz","MmQ=","cm91bmQ=","LmFydA==","I3BhZE92ZXJsYXk=","aGFzLWluaw==","cG9pbnRlcmRvd24=","dHJhY2U=","cGFkT3ZlcmxheQ==","cG9pbnRlcm1vdmU=","cG9pbnRlcnVw","cG9pbnRlcmNhbmNlbA==","ZGF0YS1jaQ==","ZGF0YS1sZW4=","Lmh6LWJvYXJk","Lmh6LWxpdmUgcGF0aA==","Y3Vy","ZG9uZQ==","cGFk","cGFkU3RhZ2U=","cGFkQm9hcmQ=","LS1wYWQtZ2Fw","cHg=","LS1wYWQtY2VsbA==","cmVwZWF0KA==","cGFkQmFy","LnNlZy1idG4=","YXJpYS1wcmVzc2Vk","dHJ1ZQ==","ZmFsc2U=","cGFkV29yZA==","PGI-","PC9iPjxzcGFuIGNsYXNzPSJweSIgYXJpYS1sYWJlbD0i67OR7J2MIj4=","dHJhY2luZw==","aWxsdXN0","Lmh6LWNoYXI=","c3dpcGluZw==","bW9kZQ==","Y2xlYXI=","aG9tZQ==","Y29udGV4dG1lbnU=","c2VsZWN0c3RhcnQ=","ZHJhZ3N0YXJ0","LnJwLXRleHQsIC5yZXAtd3JhcCwgI3NoZWV0UmVwb3J0","e30=","bnVsbA==","bnVtYmVy"];function _u(i){var s=_T[i],A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',b=[],buf=0,bits=0,k,c;for(k=0;k<s.length;k++){c=A.indexOf(s.charAt(k));if(c<0)continue;buf=(buf<<6)|c;bits+=6;if(bits>=8){bits-=8;b.push((buf>>bits)&255);buf=buf&((1<<bits)-1);}}var o='',u=0;for(k=0;k<b.length;){var x=b[k++];if(x<128){o+=String.fromCharCode(x);}else if(x<224){o+=String.fromCharCode(((x&31)<<6)|(b[k++]&63));}else if(x<240){o+=String.fromCharCode(((x&15)<<12)|((b[k++]&63)<<6)|(b[k++]&63));}else{u=(((x&7)<<18)|((b[k++]&63)<<12)|((b[k++]&63)<<6)|(b[k++]&63))-65536;o+=String.fromCharCode(55296+(u>>10),56320+(u&1023));}}return o;}
+var _T=["c2V0","","JmFtcDs=","Jmx0Ow==","Jmd0Ow==","JnF1b3Q7","dnA=","dHJhY2s=","YWN0aW9uYmFy","a25vd24=","xIHEk8SrxY3Fq8eW","w6HDqcOtw7PDuseY","x47Em8eQx5LHlMea","w6DDqMOsw7LDucec","dA==","Lw==","PHNwYW4gY2xhc3M9InNlcCI-Lzwvc3Bhbj4=","PHNwYW4gY2xhc3M9InMg","Ij4=","PC9zcGFuPg==","IA==","8J-TiyDsubTthqEg67O06rOgIOuzteyCrA==","ZW4tQ0E=","QXNpYS9TZW91bA==","bnVtZXJpYw==","Mi1kaWdpdA==","MA==","LQ==","SFNLIDTquIkg","6rO8ICg=","fg==","KQ==","8J-ThSA=","8J-TliA=","4pyFIOyZuOybgCA=","IC8g8J-UgSDrj4TsoIQg","IC8g8J-RgCDrgqjsnYwg","8J-UgSDri6Tsi5wg67O8IOuLqOyWtDog","LCA=","8J-UgSDri6Tsi5wg67O8IOuLqOyWtDog7JWE7KeBIOyXhuydjCAo7JWIIOuzuCDri6jslrQg","6rCcKQ==","8J-UgSDri6Tsi5wg67O8IOuLqOyWtDog7JeG7J2MIPCfjok=","Cg==","7JWE7KeBIOyXhuydjCAo7JWIIOuzuCDri6jslrQg","7JeG7J2MIPCfjok=","PGRpdiBjbGFzcz0icmVwLWNhcmQiPg==","PGRpdiBjbGFzcz0icmVwLWRhdGUiPvCfk4Ug","PC9kaXY-","PGRpdiBjbGFzcz0icmVwLXRpdGxlIj4=","PGRpdiBjbGFzcz0icmVwLXN0YXRzIj4=","PGRpdiBjbGFzcz0icmVwLXN0YXQgb2siPjxiPg==","PC9iPjxzcGFuPuyZuOybgDwvc3Bhbj48L2Rpdj4=","PGRpdiBjbGFzcz0icmVwLXN0YXQgcmV2Ij48Yj4=","PC9iPjxzcGFuPuuPhOyghDwvc3Bhbj48L2Rpdj4=","PGRpdiBjbGFzcz0icmVwLXN0YXQgcmVtIj48Yj4=","PC9iPjxzcGFuPuuCqOydjDwvc3Bhbj48L2Rpdj4=","PGRpdiBjbGFzcz0icmVwLXJldmlldyI-PHNwYW4gY2xhc3M9InJyLWxhYmVsIj7ri6Tsi5wg67O8IOuLqOyWtDwvc3Bhbj48c3BhbiBjbGFzcz0icnItd29yZHMiPg==","PC9zcGFuPjwvZGl2Pg==","PGRpdiBjbGFzcz0icnAtbGFiZWwiPuy5tO2GoeyXkCDrtpnsl6zrhKPsnYQg66y46rWsPC9kaXY-","PHByZSBjbGFzcz0icnAtdGV4dCIgZGF0YS1yZXBvcnQtdGV4dD4=","PC9wcmU-","PHAgY2xhc3M9InNoZWV0LW5vdGUiPuyVhOyngSA=","6rCcIOuCqOyVmOyWtOyalCDCtyDsp4DquIjquYzsp4Ag6riw66GdIOuvuOumrOuztOq4sDwvcD4=","PGRpdiBjbGFzcz0icmVwLXdyYXAiPg==","PGJ1dHRvbiBjbGFzcz0iY29weS1idG4iIHR5cGU9ImJ1dHRvbiIgZGF0YS1hY3Q9ImNvcHlyZXBvcnQiPg==","PC9idXR0b24-","PGRpdiBjbGFzcz0icmVwLWZvb3QiPjxidXR0b24gY2xhc3M9ImRhbmdlciIgdHlwZT0iYnV0dG9uIiBkYXRhLWFjdD0iY2xlYXJhbGwiPuKGuiDsmbjsm4DCt-uPhOyghCDtkZzsi5wg66qo65GQIOyngOyasOq4sDwvYnV0dG9uPjwvZGl2Pg==","dGV4dGFyZWE=","cmVhZG9ubHk=","cG9zaXRpb246Zml4ZWQ7dG9wOjA7bGVmdDowO3dpZHRoOjFweDtoZWlnaHQ6MXB4O29wYWNpdHk6MDs=","Y29weQ==","LmNvcHktYnRu","4pyFIOuzteyCrOuQqCE=","Y29waWVk","7Lm07YahIOuztOqzoCDrrLjqtazrpbwg67O17IKs7ZaI7Ja07JqUIQ==","I3NoZWV0UmVwb3J0Om5vdChbaGlkZGVuXSkgW2RhdGEtcmVwb3J0LXRleHRd","LnNsaWRlLmRvbmUgW2RhdGEtcmVwb3J0LXRleHRd","67O17IKs6rCAIOyViCDrkJDslrTsmpQuIOusuOq1rOulvCDquLjqsowg64iM65-sIOuzteyCrO2VtCDso7zshLjsmpQ=","c2hlZXRSZXBvcnQ=","cmVwb3J0Qm9keQ==","NOq4iSA=","6rO8KA==","cmVwZWF0","PHNwYW4gY2xhc3M9ImV0eW0tY2hpcCI-PGI-","PC9iPg==","PHNwYW4gY2xhc3M9InBsdXMiPis8L3NwYW4-","Y2xhbXAoNTBweCwgMTR2dywgNjRweCk=","Y2xhbXAoNDJweCwgMTIuNXZ3LCA2MHB4KQ==","Y2xhbXAoMzZweCwgMTF2dywgNTJweCk=","Y2xhbXAoMzBweCwgOS41dncsIDQ2cHgp","Y2xhbXAoMjZweCwgOHZ3LCA0MHB4KQ==","PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCA5djZoNGw1IDRWNUw4IDlINHoiLz48cGF0aCBkPSJNMTYuNSA4LjVhNSA1IDAgMCAxIDAgNyIvPjxwYXRoIGQ9Ik0xOSA2YTguNSA4LjUgMCAwIDEgMCAxMiIvPjwvc3ZnPg==","PGRpdiBjbGFzcz0iYXJ0LXdyYXAiPjxkaXYgY2xhc3M9ImFydCIgZGF0YS1tb2RlPSJpbGx1c3QiPg==","PHNwYW4gY2xhc3M9ImFydC1pbGwiIGFyaWEtaGlkZGVuPSJ0cnVlIj4=","PGJ1dHRvbiBjbGFzcz0iYXJ0LWJhZGdlIiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJzdHJva2UiIGFyaWEtbGFiZWw9Iu2VnOyekCDtmo3siJwg67O06riwIj7inI0g7ZqN7IicPC9idXR0b24-","PC9kaXY-PC9kaXY-","PHNwYW4gY2xhc3M9InBpbGwgbW9yZSI-67O07LapPC9zcGFuPg==","PHNwYW4gY2xhc3M9InBpbGwgcmV2Ij7wn5SBIOuLpOyLnCDrs7zrnpjsmpQ8L3NwYW4-","PHNwYW4gY2xhc3M9ImhqIj7tlZzsnpDslrQgwrcg","IHhsb25n","IGxvbmc=","PHNlY3Rpb24gY2xhc3M9InNsaWRlIiBkYXRhLXNpPSI=","IiBkYXRhLXdpPSI=","PGFydGljbGUgY2xhc3M9ImNhcmQ=","IHZlaWxlZA==","PGRpdiBjbGFzcz0iY2FyZC10b3AiPjxzcGFuIGNsYXNzPSJwaWxsIHNyYyI-NOq4iSA=","6rO8PC9zcGFuPg==","PGRpdiBjbGFzcz0id29yZC1yb3ciPjxidXR0b24gY2xhc3M9IndvcmQtYnRuIiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJzcGVhayI-PHNwYW4gY2xhc3M9IndvcmQiIHN0eWxlPSItLXdzaXplOg==","PC9zcGFuPjwvYnV0dG9uPg==","PGJ1dHRvbiBjbGFzcz0ic3BlYWstYnRuIiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJzcGVhayIgYXJpYS1sYWJlbD0i67Cc7J2MIOuTo-q4sCI-","PC9idXR0b24-PC9kaXY-","PGRpdiBjbGFzcz0ibWV0YSI-PHNwYW4gY2xhc3M9InB5IiBhcmlhLWxhYmVsPSLrs5HsnYwiPg==","PC9zcGFuPjxzcGFuIGNsYXNzPSJwb3MiPg==","PGRpdiBjbGFzcz0ibWVhbmluZyI-PHAgY2xhc3M9Imtv","PC9wPjxidXR0b24gY2xhc3M9InJldmVhbC1idG4iIHR5cGU9ImJ1dHRvbiIgZGF0YS1hY3Q9InJldmVhbCI-65y7IOuztOq4sDwvYnV0dG9uPjwvZGl2Pg==","PGRpdiBjbGFzcz0ibWVtbyI-PGRpdiBjbGFzcz0iZXR5bSI-","PC9kaXY-PHAgY2xhc3M9Im1uIj4=","PC9wPjwvZGl2Pg==","PGRpdiBjbGFzcz0iZXgtbWFpbi1yb3ciPg==","PGJ1dHRvbiBjbGFzcz0iZXgtbWFpbi1zcGVhayIgdHlwZT0iYnV0dG9uIiBkYXRhLWFjdD0iZXhtYWluIiBhcmlhLWxhYmVsPSLrjIDtkZwg7JiI66y4IOuTo-q4sCI-","PGJ1dHRvbiBjbGFzcz0iZXgtbWFpbi10ZXh0IiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJleG1haW4iIGFyaWEtbGFiZWw9IuuMgO2RnCDsmIjrrLgg65Oj6riwIj48c3BhbiBjbGFzcz0iZXgtbWFpbi1zZW50ZW5jZSI-","PC9hcnRpY2xlPjwvc2VjdGlvbj4=","IOyZhOujjCE=","8J-OiQ==","66qo65GQIOyZuOyboOyWtOyalCDCtyA=","64uo7Ja0","7ZWcIOuwlO2AtCDri6Qg64-M7JWY7Ja07JqUIMK3IOyZuOybgCA=","IMK3IOuPhOyghCA=","IMK3IOuCqOydjCA=","bmV4dHNldA==","8J-TmiDri6TsnYwg64uo7Ja07J6lKDTquIkg","6rO8IMK3IA==","KeycvOuhnCDqsIjquYzsmpQ_","8J-TmiA06riJIDHqs7wo","Keu2gO2EsCDri6Tsi5wg67O06riw","Zmlyc3RzZXQ=","PGJ1dHRvbiBjbGFzcz0iZG9uZS1zZWMiIHR5cGU9ImJ1dHRvbiIgZGF0YS1hY3Q9InJlcGVhdCI=","IGRpc2FibGVk","PuKGuyDrj4TsoIQg","6rCcIOuLpOyLnCDrsJjrs7U8L2J1dHRvbj4=","PGJ1dHRvbiBjbGFzcz0iZG9uZS1tYWluIGRvbmUtZ28iIHR5cGU9ImJ1dHRvbiIgZGF0YS1hY3Q9Ig==","PGJ1dHRvbiBjbGFzcz0iZG9uZS1naG9zdCBkb25lLXJlc2V0IiB0eXBlPSJidXR0b24iIGRhdGEtYWN0PSJyZXNldGN1ciI-4oa6IOydtCDqs7zrp4wg66as7IWLPC9idXR0b24-","PGJ1dHRvbiBjbGFzcz0iZG9uZS1naG9zdCIgdHlwZT0iYnV0dG9uIiBkYXRhLWFjdD0icmVzdGFydCI-4oa6IOyZuOyatCDri6jslrQg7Y-s7ZWoIOyymOydjOu2gO2EsDwvYnV0dG9uPg==","PHNlY3Rpb24gY2xhc3M9InNsaWRlIGRvbmUiIGRhdGEtc2k9Ig==","PGRpdiBjbGFzcz0iZG9uZS1jYXJkIj4=","PGRpdiBjbGFzcz0iZG9uZS1iYWRnZSI-","PGgyPg==","PC9oMj4=","PHAgY2xhc3M9ImRvbmUtc3ViIj4=","PC9wPg==","PGRpdiBjbGFzcz0iZG9uZS1zdGF0cyI-","PGRpdj48Yj4=","PHAgY2xhc3M9ImRvbmUtbm90ZSI-4pyFIOyZuOyboOyWtOyalOuhnCDtkZzsi5ztlZwg64uo7Ja064qUIOuLpOydjCDtmozrj4XrtoDthLAg7J6Q64-Z7Jy866GcIOqxtOuEiOubsOyWtOyalC48L3A-","PGRpdiBjbGFzcz0iZG9uZS1idG5zIj4=","PC9kaXY-PC9kaXY-PC9zZWN0aW9uPg==","bm9uZQ==","dHJhbnNsYXRlM2QoMCw=","cHgsMCk=","JQ==","MCU=","PGRpdiBjbGFzcz0iY3MtbnVtIj48Yj4=","PC9iPi8=","PGRpdiBjbGFzcz0iY3MtY2hpcHMiPg==","PHNwYW4gY2xhc3M9ImNzIG9rIj7inJMg7Jm47JuAIDxiPg==","PC9iPjwvc3Bhbj4=","PHNwYW4gY2xhc3M9ImNzIHJldiI-4oa7IOuPhOyghCA8Yj4=","PHNwYW4gY2xhc3M9ImNzIHJlbSI-64Ko7J2MIDxiPg==","dGJUaXRsZQ==","dGJTdWI=","7JmE66OMIMK3IA==","7KCE7LK0IA==","IC8g","dGJCYXJPaw==","dGJCYXJSZXY=","dGJCYXI=","Y2FyZFN0YXQ=","b2Zm","aGludA==","c2hvdw==","MQ==","YnRuUmF0ZQ==","8J-UiiA=","MC44eA==","MS4weA==","YnRuSGlkZQ==","8J-RgSDrnLsg67O07J206riw","8J-ZiCDrnLsg6rCA66as6riw","b24=","cG9z","emg=","a28=","LnNsaWRlW2RhdGEtc2k9Ig==","Il0=","LndvcmQtYnRu","LnNwZWFrLWJ0bg==","dHJhbnNmb3JtIC4zcyBjdWJpYy1iZXppZXIoLjIyLC43OCwuMiwxKQ==","aw==","cg==","dHJhbnNmb3JtIC4yMnMgY3ViaWMtYmV6aWVyKC4yMiwuNzgsLjIsMSk=","dG91Y2hzdGFydA==","dG91Y2htb3Zl","dG91Y2hlbmQ=","dG91Y2hjYW5jZWw=","bW91c2Vkb3du","bW91c2U=","bW91c2Vtb3Zl","bW91c2V1cA==","d2hlZWw=","a2V5ZG93bg==","Y29uZmlybQ==","RXNjYXBl","QXJyb3dEb3du","QXJyb3dSaWdodA==","UGFnZURvd24=","QXJyb3dVcA==","QXJyb3dMZWZ0","UGFnZVVw","cmVzaXpl","b3JpZW50YXRpb25jaGFuZ2U=","LnNsaWRlLmRvbmU=","LmNhcmQ=","c3RhbXAt","7Jm47Jug7Ja07JqUISDri6TsnYwg7ZqM64-F67aA7YSw64qUIOqxtOuEiOubsOyWtOyalA==","64uk7IucIOuzvOuemOyalOyXkCDri7TslZjslrTsmpQ=","cmV2aWV3","66q7IOyZuOyatCDri6jslrTqsIAg7JeG7Ja07JqU","66q7IOyZuOyatCA=","6rCcLCDrsJTroZwg67CY67O1IQ==","64uo7Ja0LCDsspjsnYzrtoDthLAh","64uk7J2MIOqzvOqwgCDsl4bslrTsmpQ=","IOyLnOyekSE=","Y2xpY2s=","W2RhdGEtYWN0XQ==","c3BlYWs=","LnNsaWRl","c3Ryb2tl","dmlldw==","Y29weXJlcG9ydA==","cmV2ZWFs","dmVpbGVk","ZXhtYWlu","LmV4LW1haW4tcm93","ZGV0YWls","cmVzdGFydA==","cmVzZXRjdXI=","YXVkaW8vbXBlZw==","ZGF0YTphdWRpby9tcGVnO2Jhc2U2NCw=","dW5kZWZpbmVk","ZnVuY3Rpb24=","ZGF0YTphdWRpby93YXY7YmFzZTY0LFVrbEdSc1FBQUFCWFFWWkZabTEwSUJBQUFBQUJBQUVBUUI4QUFJQStBQUFDQUJBQVpHRjBZYUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB","c3BlYWtpbmc=","LnNwZWFraW5n","YXV0bw==","cHJlbG9hZA==","cGxheXNpbmxpbmU=","d2Via2l0LXBsYXlzaW5saW5l","7IaM66as66W8IOyerOyDne2VmOyngCDrqrvtlojslrTsmpQuIOuLpOyLnCDriIzrn6wg7KO87IS47JqU","ZXgy","Tm90U3VwcG9ydGVkRXJyb3I=","RW5jb2RpbmdFcnJvcg==","7IaM66as6rCAIOyViCDrk6TrpqzrqbQg7JWE7J207Y-wIOydjOuficK366y07J2MIOuqqOuTnOulvCDtmZXsnbjtlbQg7KO87IS47JqU","ZXg=","a28tS1I=","emgtQ04=","LnNsaWRlW2RhdGEtd2ld","67Cc7J2MIOyGjeuPhCAwLjjrsLA=","67Cc7J2MIOyGjeuPhCAxLjDrsLA=","65y77J2EIOqwgOuguOyWtOyalC4g7YOt7ZW07IScIO2ZleyduA==","65y77J2EIOuztOyXrOykmOyalA==","YnRuRGV0YWls","YnRuS25vd24=","YnRuUmV2aWV3","YnRuUHJldg==","YnRuTmV4dA==","YnRuTWVudQ==","c2hlZXRTZXRz","YnRuU3RhdHVz","c2hlZXRTdGF0dXM=","YnRuUmVwb3J0","Y2xlYXJhbGw=","7Jm47Jq0IOuLqOyWtOyZgCDri6Tsi5wg67O8IO2RnOyLnOulvCDrqqjrkZAg7KeA7Jqw6rOgIOyymOydjOu2gO2EsCDsi5zsnpHtlaDquYzsmpQ_","c2hlZXREZXRhaWw=","cG9wc3RhdGU=","dHJhbnNmb3JtIC4xOHMgY3ViaWMtYmV6aWVyKC4yMiwuNzgsLjIsMSk=","dg==","aA==","dHJhbnNsYXRlWCg=","cHgp","dHJhbnNmb3JtIC4xNXMgY3ViaWMtYmV6aWVyKC4yMiwuNzgsLjIsMSk=","dHJhbnNsYXRlWCgxMDAlKQ==","c2NyaW0=","W2RhdGEtY2xvc2Vd","YnRuRGV0YWlsQmFjaw==","YWxs","Y29uZmlybU1zZw==","Y29uZmlybVllcw==","7J20IOqzvOunjCDsp4DsmrDquLA=","7KCE67aAIOyngOyasOq4sA==","Y29uZmlybU5v","dG9hc3Q=","PGJ1dHRvbiBjbGFzcz0iZ3JvdXA=","IGRvbmU=","IGN1cg==","IiB0eXBlPSJidXR0b24iIGRhdGEtcGljaz0i","PGRpdiBjbGFzcz0iZy10b3AiPjxiPg==","PHNwYW4gY2xhc3M9ImctY2hlY2siPuKckyDsmYTro4w8L3NwYW4-","PHNwYW4gY2xhc3M9ImctcmFuZ2UiPg==","IMK3IA==","64uo7Ja0PC9zcGFuPg==","PHNwYW4gY2xhc3M9ImctY291bnQiPuyZuOybgCA=","PHNwYW4gY2xhc3M9ImJhciI-PGkgc3R5bGU9IndpZHRoOg==","JSI-PC9pPjwvc3Bhbj4=","PGRpdiBjbGFzcz0ic3RhdC10b3AiPjxkaXYgY2xhc3M9Im51bSI-","IDxzbWFsbD4vIA==","IOuLqOyWtCDsmbjsm4AgKA==","JSk8L3NtYWxsPjwvZGl2Pg==","PGRpdiBjbGFzcz0iYmFyIj48aSBzdHlsZT0id2lkdGg6","JSI-PC9pPjwvZGl2Pg==","PHA-OTDri6jslrTslKkg","6rCcIOqzvCDCtyDsmYTro4wg","6rCcIMK3IOuCqOydgCA=","64uo7Ja0PC9wPjwvZGl2Pg==","PGRpdiBjbGFzcz0ic2VjLXRpdGxlIj7ri6Tsi5wg67O8IOuLqOyWtCDCtyA=","6rCcPC9kaXY-","PGJ1dHRvbiBjbGFzcz0iZ29idG4gcmV2IiB0eXBlPSJidXR0b24iIGRhdGEtZ29yZXZpZXc9IjEiPvCflIEg64uk7IucIOuzvCDri6jslrQg66qo7JWEIOuztOq4sCAo","6rCcKTwvYnV0dG9uPg==","PGRpdiBjbGFzcz0ic2VjLXRpdGxlIj45MOuLqOyWtCDqs7wgwrcgMeqzvOu2gO2EsCDssKjroYDroZwg7Jm47Jqw6riwPC9kaXY-PGRpdiBjbGFzcz0iZ3JvdXBzIj4=","6rO8","c2V0c0JvZHk=","W2RhdGEtcGlja10=","IMK3IOyZuOyatCDri6jslrQg7Y-s7ZWoIOyymOydjOu2gO2EsCE=","7J20IOqzvOydmCDri6jslrTrpbwg66qo65GQIOyZuOyboOyWtOyalCEg4oa6IOyZuOyatCDri6jslrQg7Y-s7ZWoIOyymOydjOu2gO2EsCDrs7TquLA=","W2RhdGEtZ29yZXZpZXdd","64uk7IucIOuzvCDri6jslrTqsIAg7JeG7Ja07JqU","64uk7IucIOuzvCDri6jslrQg","6rCcLCDsi5zsnpEh","PGRpdiBjbGFzcz0ic3RhdC1ib29rcyI-","PGRpdiBjbGFzcz0ic3RhdC1ib29rIj48Yj406riJIA==","6rO8PC9iPjxzcGFuIGNsYXNzPSJiYXIiPjxpIHN0eWxlPSJ3aWR0aDo=","JSI-PC9pPjwvc3Bhbj48c21hbGw-","PC9zbWFsbD48L2Rpdj4=","PHA-64Ko7J2AIOuLqOyWtCA=","6rCcIMK3IOuLpOyLnCDrs7zrnpjsmpQg","6rCcPC9wPjwvZGl2Pg==","64uk7IucIOuzvCDri6jslrQ=","PGRpdiBjbGFzcz0ic3RhdC1jdXIiPg==","PGRpdiBjbGFzcz0ic2MtaGVhZCI-PGI-7KeA6riIIOuztOuKlCDqs7wgwrcg","PGJ1dHRvbiBjbGFzcz0ic2MtcmVzZXQiIHR5cGU9ImJ1dHRvbiIgZGF0YS1yZXNldGN1cj0iMSI-4oa6IOydtCDqs7zrp4wg66as7IWLPC9idXR0b24-","PGRpdiBjbGFzcz0iY3MtY2hpcHMiPjxzcGFuIGNsYXNzPSJjcyBvayI-4pyTIOyZuOybgCA8Yj4=","PC9iPjwvc3Bhbj48c3BhbiBjbGFzcz0iY3MgcmV2Ij7ihrsg64-E7KCEIDxiPg==","PC9iPjwvc3Bhbj48c3BhbiBjbGFzcz0iY3MgcmVtIj7rgqjsnYwgPGI-","PC9iPjwvc3Bhbj48L2Rpdj4=","PGRpdiBjbGFzcz0iYmFyIj48aSBjbGFzcz0ic2Mtb2siIHN0eWxlPSJ3aWR0aDo=","Ij48L2k-PGkgY2xhc3M9InNjLXJldiIgc3R5bGU9IndpZHRoOg==","Ij48L2k-PC9kaXY-","PGRpdiBjbGFzcz0idG9uZS1sZWdlbmQiPjxzcGFuIGNsYXNzPSJ0MSI-MeyEsSDEgTwvc3Bhbj48c3BhbiBjbGFzcz0idDIiPjLshLEgw6E8L3NwYW4-PHNwYW4gY2xhc3M9InQzIj4z7ISxIMeOPC9zcGFuPjxzcGFuIGNsYXNzPSJ0NCI-NOyEsSDDoDwvc3Bhbj48c3BhbiBjbGFzcz0idDUiPuqyveyEsSBhPC9zcGFuPjwvZGl2Pg==","PGRpdiBjbGFzcz0idGFicyIgc3R5bGU9Im1hcmdpbi10b3A6NnB4OyBkaXNwbGF5OmZsZXg7IGdhcDo2cHg7IG92ZXJmbG93LXg6YXV0bzsgcGFkZGluZy1ib3R0b206OHB4OyI-","PGJ1dHRvbiBjbGFzcz0idGFi","IG9u","IiBzdHlsZT0iZmxleDowIDAgYXV0bzsgaGVpZ2h0OjQycHg7IHBhZGRpbmc6MCAxNXB4OyBib3JkZXI6MDsgYm9yZGVyLXJhZGl1czo5OTlweDsgYmFja2dyb3VuZDo=","dmFyKC0taW5rKTsgY29sb3I6dmFyKC0tZ3JvdW5kKQ==","dmFyKC0tY2FyZDIpOyBjb2xvcjp2YXIoLS1xdWlldCk=","OyBmb250LXNpemU6MTVweDsgZm9udC13ZWlnaHQ6NzAwOyIgdHlwZT0iYnV0dG9uIiBkYXRhLXN0YWI9Imtub3duIj7inIUg7Jm47Jq0IOuLqOyWtCA=","OyBmb250LXNpemU6MTVweDsgZm9udC13ZWlnaHQ6NzAwOyIgdHlwZT0iYnV0dG9uIiBkYXRhLXN0YWI9InJldmlldyI-8J-UgSDri6Tsi5wg67O8IOuLqOyWtCA=","PHAgY2xhc3M9ImVtcHR5Ij7slYTsp4Eg7Jm47Jq0IOuLqOyWtOqwgCDsl4bslrTsmpQuPGJyPuy5tOuTnOyXkOyEnCDinIUg7Jm47Jug7Ja07JqU66W8IOuIhOultOuptCDsl6zquLDsl5Ag66qo7Jes7JqULjwvcD4=","PGRpdiBjbGFzcz0id3JvdyI-PHNwYW4gY2xhc3M9InciPg==","PC9zcGFuPjxzcGFuIGNsYXNzPSJrIj4=","PGJ1dHRvbiB0eXBlPSJidXR0b24iIGRhdGEtdW5rbm93PSI=","Ij7sg53rnrUg7ZW07KCcPC9idXR0b24-PC9kaXY-","PHAgY2xhc3M9ImVtcHR5Ij7ri6Tsi5wg67O8IOuLqOyWtOqwgCDsl4bslrTsmpQuPGJyPuy5tOuTnOyXkOyEnCDwn5SBIOuLpOyLnCDrs7zrnpjsmpTrpbwg64iE66W066m0IOyXrOq4sOyXkCDrqqjsl6zsmpQuPC9wPg==","PGJ1dHRvbiBjbGFzcz0iZ29idG4gcmV2IiB0eXBlPSJidXR0b24iIGRhdGEtcmV2aWV3Z289IjEiPvCflIEg64uk7IucIOuzvCDri6jslrQg66qo7JWEIOqzteu2gO2VmOq4sCAo","PGJ1dHRvbiB0eXBlPSJidXR0b24iIGRhdGEtdW5yZXZpZXc9Ig==","Ij7rubzquLA8L2J1dHRvbj48L2Rpdj4=","PGJ1dHRvbiBjbGFzcz0iZGFuZ2VyIiB0eXBlPSJidXR0b24iIGRhdGEtcmVzZXQ9IjEiPuKGuiDsmbjsmrQg6riw66GdIOyghOyytCDstIjquLDtmZQ8L2J1dHRvbj4=","c3RhdHVzQm9keQ==","W2RhdGEtc3RhYl0=","W2RhdGEtdW5rbm93XQ==","W2RhdGEtdW5yZXZpZXdd","W2RhdGEtcmV2aWV3Z29d","W2RhdGEtcmVzZXRjdXJd","W2RhdGEtcmVzZXRd","7J2YIOyZuOyatMK364-E7KCEIOq4sOuhneunjCDsp4DsmrjquYzsmpQ_IOuLpOuluCDqs7wg6riw66Gd7J2AIOq3uOuMgOuhnCDrgqjslYTsmpQu","IOq4sOuhneydhCDsp4Dsm6DslrTsmpQ=","7Jm47Jq0IOq4sOuhneydhCDrqqjrkZAg7KeA7Jug7Ja07JqU","W1s=","PG1hcms-JDE8L21hcms-","PG1hcms-","KA==","XCQm","PHNwYW4gY2xhc3M9ImRwYXJ0Ij48Yj4=","PC9iPjxzcGFuPg==","PC9zcGFuPjwvc3Bhbj4=","PGRpdiBjbGFzcz0iZC13b3JkIj48c3BhbiBjbGFzcz0idyI-","PGJ1dHRvbiBjbGFzcz0ic3BlYWstYnRuIiB0eXBlPSJidXR0b24iIGRhdGEtZHNwZWFrPSI=","IiBhcmlhLWxhYmVsPSLrsJzsnYwg65Oj6riwIj4=","PGRpdiBjbGFzcz0iZC1tZXRhIj48c3BhbiBjbGFzcz0icHkiPg==","PGRpdiBjbGFzcz0iZC1tZXRhIj48Yj4=","PC9iPjwvZGl2Pg==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz7tlZzsnpAg6riA7J6Q67OEIOu2hO2VtA==","IMK3IOuyiOyytCA=","PC9oMz48ZGl2IGNsYXNzPSJkcGFydHMiPg==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz7tlZwg7KSEIOq4sOyWteuylTwvaDM-PGRpdiBjbGFzcz0iZGV4Ij48cD4=","PC9wPjwvZGl2PjwvZGl2Pg==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz7rjIDtkZwg7JiI66y4PC9oMz48ZGl2IGNsYXNzPSJkZXgiPjxwPg==","PC9wPjxwIGNsYXNzPSJleHB5Ij4=","PC9wPjxwIGNsYXNzPSJleGtvIj4=","PGJ1dHRvbiBjbGFzcz0iZXgtYnRuIiB0eXBlPSJidXR0b24iIGRhdGEtZXhzcGVhaz0i","IiBhcmlhLWxhYmVsPSLsmIjrrLgg65Oj6riwIj7wn5SKIOyYiOusuCDrk6PquLA8L2J1dHRvbj48L2Rpdj48L2Rpdj4=","64uk66W4IOuPheydjCDsmIjrrLggwrcg","7LaU6rCAIOyYiOusuA==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz4=","PC9oMz48ZGl2IGNsYXNzPSJkZXgiPjxwPg==","IiBkYXRhLWV4d2hpY2g9IjIiIGFyaWEtbGFiZWw9IuyYiOusuCDrk6PquLAiPvCflIog7JiI66y4IOuTo-q4sDwvYnV0dG9uPjwvZGl2PjwvZGl2Pg==","PGRpdiBjbGFzcz0iZC1zZWMiPjxoMz7rs5HsnYwg7ISx7KGwIOyDiSDrspTroYA8L2gzPg==","ZGV0YWlsQm9keQ==","W2RhdGEtZXhzcGVha10=","Mg==","W2RhdGEtZHNwZWFrXQ==","TQ==","TA==","PHNwYW4gY2xhc3M9InBhZC1yYWQtYmFkZ2UiIGRhdGEtY2g9Ig==","IiBhcmlhLWxhYmVsPSLrtoDsiJgg","7ZqNIj4=","PGI-","PC9iPjxzcGFuIGNsYXNzPSJyYWQta3IiPg==","PC9zcGFuPjxzcGFuIGNsYXNzPSJyYWQtY250Ij4=","7ZqNPC9zcGFuPjwvc3Bhbj4=","eE1pZFlNYXggbWVldA==","eE1pZFlNaWQgbWVldA==","PHNwYW4gY2xhc3M9Imh6LWNoYXIiPjxzcGFuIGNsYXNzPSJoei10eHQiPg==","PHNwYW4gY2xhc3M9InBhZC1jZWxsIiBkYXRhLWNoPSI=","aHpD","Xw==","PGNsaXBQYXRoIGlkPSI=","Ij48cGF0aCBkPSI=","Ii8-PC9jbGlwUGF0aD4=","PHBhdGggZD0i","Ii8-","PHBhdGggY2xhc3M9Imh6LXMiIGRhdGEtY2k9Ig==","IiBkYXRhLWs9Ig==","IiBkYXRhLWxlbj0i","IiBkPSI=","IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9Ig==","IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZS1kYXNoYXJyYXk9Ig==","LA==","IiBzdHJva2UtZGFzaG9mZnNldD0i","IiBvcGFjaXR5PSIwIiBjbGlwLXBhdGg9InVybCgj","KSIvPg==","PHNwYW4gY2xhc3M9Imh6LWNoYXIiIGRhdGEtY2g9Ig==","Ij48c3ZnIGNsYXNzPSJoei1zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHByZXNlcnZlQXNwZWN0UmF0aW89Ig==","IiBhcmlhLWhpZGRlbj0idHJ1ZSI-PGRlZnM-","PC9kZWZzPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsOTAwKSBzY2FsZSgxLC0xKSI-PGcgY2xhc3M9Imh6LWd1aWRlIj4=","PC9nPjxnIGNsYXNzPSJoei1saXZlIj4=","PC9nPjwvZz48L3N2Zz48L3NwYW4-","Lmh6LWd1aWRl","dmlld0JveA==","Lmh6LXN2Zw==","LS10cmFjZS1pbms=","I0UwNjY0RQ==","cGFkQ2FudmFz","MmQ=","cm91bmQ=","LmFydA==","I3BhZE92ZXJsYXk=","aGFzLWluaw==","cG9pbnRlcmRvd24=","dHJhY2U=","cGFkT3ZlcmxheQ==","cG9pbnRlcm1vdmU=","cG9pbnRlcnVw","cG9pbnRlcmNhbmNlbA==","ZGF0YS1jaQ==","ZGF0YS1sZW4=","Lmh6LWJvYXJk","Lmh6LWxpdmUgcGF0aA==","Y3Vy","ZG9uZQ==","cGFk","cGFkU3RhZ2U=","cGFkQm9hcmQ=","LS1wYWQtZ2Fw","cHg=","LS1wYWQtY2VsbA==","cmVwZWF0KA==","cGFkQmFy","LnNlZy1idG4=","YXJpYS1wcmVzc2Vk","dHJ1ZQ==","ZmFsc2U=","cGFkV29yZA==","PC9iPjxzcGFuIGNsYXNzPSJweSIgYXJpYS1sYWJlbD0i67OR7J2MIj4=","cGFkUmFk","cGFkUmFkTmFtZQ==","cGFkUmFkQ291bnQ=","7LSdIA==","7ZqN","aGFzLXJhZA==","dHJhY2luZw==","aWxsdXN0","Lmh6LWNoYXI=","c3dpcGluZw==","bW9kZQ==","Y2xlYXI=","aG9tZQ==","Y29udGV4dG1lbnU=","c2VsZWN0c3RhcnQ=","ZHJhZ3N0YXJ0","LnJwLXRleHQsIC5yZXAtd3JhcCwgI3NoZWV0UmVwb3J0","e30=","bnVsbA==","bnVtYmVy"];function _u(i){var s=_T[i],A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',b=[],buf=0,bits=0,k,c;for(k=0;k<s.length;k++){c=A.indexOf(s.charAt(k));if(c<0)continue;buf=(buf<<6)|c;bits+=6;if(bits>=8){bits-=8;b.push((buf>>bits)&255);buf=buf&((1<<bits)-1);}}var o='',u=0;for(k=0;k<b.length;){var x=b[k++];if(x<128){o+=String.fromCharCode(x);}else if(x<224){o+=String.fromCharCode(((x&31)<<6)|(b[k++]&63));}else if(x<240){o+=String.fromCharCode(((x&15)<<12)|((b[k++]&63)<<6)|(b[k++]&63));}else{u=(((x&7)<<18)|((b[k++]&63)<<12)|((b[k++]&63)<<6)|(b[k++]&63))-65536;o+=String.fromCharCode(55296+(u>>10),56320+(u&1023));}}return o;}
 const store={
 get(k){try{return localStorage.getItem(PFX+k);}catch(e){return null;}},
 set(k,v){try{localStorage.setItem(PFX+k,String(v));}catch(e){}},
@@ -1877,31 +1892,45 @@ L+=Math.sqrt(dx*dx+dy*dy);
 }
 return L;
 }
+function hzStrokeCount(ch){
+const d=(typeof HZDATA!==_u(247)&&HZDATA)?HZDATA[ch]:null;
+return(d&&d[0])?d[0].length:0;
+}
+function padRadBadgeHTML(ch){
+const rad=RADICAL_MAP[ch]||null;
+const cnt=hzStrokeCount(ch);
+if(!rad||!cnt)return _u(1);
+return _u(420)+esc(ch)+_u(421)+esc(rad[1])+_u(38)+cnt+_u(422)
++_u(423)+esc(rad[0])+_u(424)+esc(rad[1])+_u(425)+cnt+_u(426);
+}
 function hzBoardHTML(word,uid){
 let out=_u(1);
-const par=word.length===2?_u(420):_u(421);
+const multi=word.length>=2;
+const par=word.length===2?_u(427):_u(428);
 for(let ci=0;ci<word.length;ci++){
 const ch=word.charAt(ci);
 const d=(typeof HZDATA!==_u(247)&&HZDATA)?HZDATA[ch]:null;
 if(!d||!d[0]||!d[0].length||!d[1]||d[1].length!==d[0].length){
-out+=_u(422)+esc(ch)+_u(391);
+const plain=_u(429)+esc(ch)+_u(391);
+out+=multi?(_u(430)+esc(ch)+_u(18)+padRadBadgeHTML(ch)+plain+_u(19)):plain;
 continue;
 }
 const strokes=d[0],meds=d[1];
 let defs=_u(1),guide=_u(1),live=_u(1);
 for(let k=0;k<strokes.length;k++){
-const cid=_u(423)+uid+_u(424)+ci+_u(424)+k;
+const cid=_u(431)+uid+_u(432)+ci+_u(432)+k;
 const flat=meds[k]||[];
 const pts=[];
 for(let j=0;j+1<flat.length;j+=2)pts.push([flat[j],flat[j+1]]);
 const ext=hzExtendStart(pts);
 const len=hzStrokeLen(pts)+HZ_STROKE_WIDTH/2;
 const lenS=len.toFixed(1);
-defs+=_u(425)+cid+_u(426)+strokes[k]+_u(427);
-guide+=_u(428)+strokes[k]+_u(429);
-live+=_u(430)+ci+_u(431)+k+_u(432)+lenS+_u(433)+hzPolyline(ext)+_u(434)+HZ_STROKE_WIDTH+_u(435)+lenS+_u(436)+lenS+_u(437)+lenS+_u(438)+cid+_u(439);
+defs+=_u(433)+cid+_u(434)+strokes[k]+_u(435);
+guide+=_u(436)+strokes[k]+_u(437);
+live+=_u(438)+ci+_u(439)+k+_u(440)+lenS+_u(441)+hzPolyline(ext)+_u(442)+HZ_STROKE_WIDTH+_u(443)+lenS+_u(444)+lenS+_u(445)+lenS+_u(446)+cid+_u(447);
 }
-out+=_u(440)+esc(ch)+_u(441)+par+_u(442)+defs+_u(443)+guide+_u(444)+live+_u(445);
+const cell=_u(448)+esc(ch)+_u(449)+par+_u(450)+defs+_u(451)+guide+_u(452)+live+_u(453);
+out+=multi?(_u(430)+esc(ch)+_u(18)+padRadBadgeHTML(ch)+cell+_u(19)):cell;
 }
 return out;
 }
@@ -1909,7 +1938,7 @@ const HZ_FIT_PAD=22,HZ_FIT_MIN=410;
 function hzFitSvg(svg){
 try{
 if(!svg||typeof svg.querySelector!==_u(248))return;
-const g=svg.querySelector(_u(446));
+const g=svg.querySelector(_u(454));
 if(!g||typeof g.getBBox!==_u(248))return;
 const b=g.getBBox();
 if(!b||!(b.width>0)||!(b.height>0))return;
@@ -1918,22 +1947,22 @@ const y0=900-(b.y+b.height),y1=900-b.y;
 const D=Math.max(512-x0,x1-512,512-y0,y1-512,0);
 const half=Math.min(512,Math.max(D+HZ_FIT_PAD,HZ_FIT_MIN));
 if(!(half>0)||half>=512)return;
-svg.setAttribute(_u(447),(512-half).toFixed(1)+_u(20)+(512-half).toFixed(1)+_u(20)+(2*half).toFixed(1)+_u(20)+(2*half).toFixed(1));
+svg.setAttribute(_u(455),(512-half).toFixed(1)+_u(20)+(512-half).toFixed(1)+_u(20)+(2*half).toFixed(1)+_u(20)+(2*half).toFixed(1));
 }catch(e){}
 }
 function hzFitBoard(board){
 try{
 if(!board||typeof board.querySelectorAll!==_u(248))return;
-const svgs=board.querySelectorAll(_u(448));
+const svgs=board.querySelectorAll(_u(456));
 for(let k=0;k<svgs.length;k++)hzFitSvg(svgs[k]);
 }catch(e){}
 }
 const traces=new Map();
 function traceInkColor(){
 try{
-const c=getComputedStyle(document.documentElement).getPropertyValue(_u(449)).trim();
-return c||_u(450);
-}catch(e){return _u(450);}
+const c=getComputedStyle(document.documentElement).getPropertyValue(_u(457)).trim();
+return c||_u(458);
+}catch(e){return _u(458);}
 }
 function sizeCanvas(cvs){
 if(!cvs)return false;
@@ -1952,9 +1981,9 @@ const sx=cvs._sx||cvs._dpr||1,sy=cvs._sy||cvs._dpr||1;
 ctx.setTransform(sx,0,0,sy,0,0);
 }
 function clearPadCanvasEl(){
-const cvs=$(_u(451));
+const cvs=$(_u(459));
 if(!cvs)return;
-const ctx=cvs.getContext?cvs.getContext(_u(452)):null;
+const ctx=cvs.getContext?cvs.getContext(_u(460)):null;
 if(!ctx)return;
 ctx.setTransform(1,0,0,1,0,0);
 ctx.clearRect(0,0,cvs.width,cvs.height);
@@ -1963,7 +1992,7 @@ function drawStrokeFull(ctx,stroke,W,Hh,color){
 const pts=stroke.pts;
 if(!pts.length)return;
 ctx.strokeStyle=color;ctx.fillStyle=color;
-ctx.lineWidth=stroke.w;ctx.lineCap=_u(453);ctx.lineJoin=_u(453);
+ctx.lineWidth=stroke.w;ctx.lineCap=_u(461);ctx.lineJoin=_u(461);
 if(pts.length===1){
 ctx.beginPath();ctx.arc(pts[0].x*W,pts[0].y*Hh,stroke.w/2,0,Math.PI*2);ctx.fill();return;
 }
@@ -1983,15 +2012,15 @@ function drawTraceOnCanvas(cvs,wi){
 if(!cvs)return;
 const dpr=cvs._dpr||1,W=cvs._w||0,Hh=cvs._h||0;
 if(!W||!Hh)return;
-const ctx=cvs.getContext?cvs.getContext(_u(452)):null;
+const ctx=cvs.getContext?cvs.getContext(_u(460)):null;
 if(!ctx)return;
 applyCanvasScale(ctx,cvs);
 ctx.clearRect(0,0,W,Hh);
 const list=traces.get(wi)||[];
 const color=traceInkColor();
 for(let s=0;s<list.length;s++)drawStrokeFull(ctx,list[s],W,Hh,color);
-const host=cvs.closest?(cvs.closest(_u(454))||cvs.closest(_u(455))):null;
-if(host&&host.classList)host.classList.toggle(_u(456),list.length>0);
+const host=cvs.closest?(cvs.closest(_u(462))||cvs.closest(_u(463))):null;
+if(host&&host.classList)host.classList.toggle(_u(464),list.length>0);
 }
 let drawing=null;
 function drawLiveSegment(d){
@@ -2002,7 +2031,7 @@ if(!W||!Hh)return;
 const color=traceInkColor();
 applyCanvasScale(ctx,d.cvs);
 ctx.strokeStyle=color;ctx.fillStyle=color;
-ctx.lineWidth=d.stroke.w;ctx.lineCap=_u(453);ctx.lineJoin=_u(453);
+ctx.lineWidth=d.stroke.w;ctx.lineCap=_u(461);ctx.lineJoin=_u(461);
 if(n===1){
 ctx.beginPath();ctx.arc(pts[0].x*W,pts[0].y*Hh,d.stroke.w/2,0,Math.PI*2);ctx.fill();return;
 }
@@ -2027,10 +2056,10 @@ try{if(d.cvs.releasePointerCapture)d.cvs.releasePointerCapture(d.pointerId);}cat
 drawTraceOnCanvas(d.cvs,d.wi);
 }
 (function bindPadCanvas(){
-const cvs=$(_u(451));
+const cvs=$(_u(459));
 if(!cvs||!cvs.addEventListener)return;
-cvs.addEventListener(_u(457),function(e){
-if(padWi==null||padMode!==_u(458))return;
+cvs.addEventListener(_u(465),function(e){
+if(padWi==null||padMode!==_u(466))return;
 if(e.pointerType===_u(204)&&e.button!==0)return;
 if(!padCellAt(e.clientX,e.clientY))return;
 if(e.preventDefault)e.preventDefault();
@@ -2042,12 +2071,12 @@ const sw=Math.max(12,Math.round(r.width*0.045));
 const stroke={w:sw,pts:[{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}]};
 if(!traces.has(wi))traces.set(wi,[]);
 traces.get(wi).push(stroke);
-const ov=$(_u(459));if(ov)ov.classList.add(_u(456));
-drawing={cvs:cvs,wi:wi,stroke:stroke,pointerId:e.pointerId,ctx:cvs.getContext(_u(452))};
+const ov=$(_u(467));if(ov)ov.classList.add(_u(464));
+drawing={cvs:cvs,wi:wi,stroke:stroke,pointerId:e.pointerId,ctx:cvs.getContext(_u(460))};
 try{if(cvs.setPointerCapture)cvs.setPointerCapture(e.pointerId);}catch(err){}
 drawLiveSegment(drawing);
 });
-cvs.addEventListener(_u(460),function(e){
+cvs.addEventListener(_u(468),function(e){
 if(!drawing||e.pointerId!==drawing.pointerId)return;
 if(e.preventDefault)e.preventDefault();
 const r=drawing.cvs.getBoundingClientRect();
@@ -2059,8 +2088,8 @@ if(Math.sqrt((x-last.x)*(x-last.x)+(y-last.y)*(y-last.y))<0.003)return;
 pts.push({x:x,y:y});
 drawLiveSegment(drawing);
 });
-cvs.addEventListener(_u(461),endTraceStroke);
-cvs.addEventListener(_u(462),endTraceStroke);
+cvs.addEventListener(_u(469),endTraceStroke);
+cvs.addEventListener(_u(470),endTraceStroke);
 })();
 const HZ={
 token:0,raf:0,playing:false,t0:0,cur:0,
@@ -2078,10 +2107,10 @@ let t=0,lastCi=null;
 for(let k=0;k<els.length;k++){
 const el=els[k];
 if(!el||!el.getAttribute)continue;
-const ci=+(el.getAttribute(_u(463))||0);
+const ci=+(el.getAttribute(_u(471))||0);
 if(lastCi!==null)t+=(ci!==lastCi?180:30);
 lastCi=ci;
-const len=parseFloat(el.getAttribute(_u(464)))||600;
+const len=parseFloat(el.getAttribute(_u(472)))||600;
 const dur=Math.max(110,Math.min(280,Math.round((len-HZ_STROKE_WIDTH/2)*0.30)));
 list.push({el:el,len:len,t0:t,t1:t+dur,ci:ci});
 t+=dur;
@@ -2092,13 +2121,13 @@ build(artEl,wi){
 this.cancel();
 const w=WORDS[wi];
 if(!w||!artEl)return;
-const board=artEl.querySelector?artEl.querySelector(_u(465)):null;
+const board=artEl.querySelector?artEl.querySelector(_u(473)):null;
 if(!board)return;
 this.artEl=artEl;this.board=board;this.wi=wi;
 board.innerHTML=hzBoardHTML(w.w,++hzUid);
 board.dataset.n=String(w.w.length);
 hzFitBoard(board);
-const els=board.querySelectorAll?board.querySelectorAll(_u(466)):[];
+const els=board.querySelectorAll?board.querySelectorAll(_u(474)):[];
 this.strokes=this.timeline(els).strokes;
 },
 replay(){
@@ -2112,7 +2141,7 @@ const token=++this.token;
 this.playing=true;this.cur=0;this.t0=this.now();
 for(let k=0;k<this.strokes.length;k++){
 const s=this.strokes[k];
-try{s.el.classList.remove(_u(467));s.el.classList.remove(_u(468));s.el.style.opacity=_u(26);}catch(e){}
+try{s.el.classList.remove(_u(475));s.el.classList.remove(_u(476));s.el.style.opacity=_u(26);}catch(e){}
 this.setOffset(s,s.len);
 }
 this.raf=this.rafFn(function(){HZ.tick(token);});
@@ -2123,14 +2152,14 @@ const t=this.now()-this.t0;
 while(this.cur<this.strokes.length&&t>=this.strokes[this.cur].t1){
 const s=this.strokes[this.cur];
 this.setOffset(s,0);
-try{s.el.classList.remove(_u(467));s.el.classList.add(_u(468));}catch(e){}
+try{s.el.classList.remove(_u(475));s.el.classList.add(_u(476));}catch(e){}
 this.cur++;
 }
 if(this.cur>=this.strokes.length){this.playing=false;this.raf=0;return;}
 const s=this.strokes[this.cur];
 if(t>=s.t0){
 const p=Math.max(0,Math.min(1,(t-s.t0)/Math.max(1,s.t1-s.t0)));
-try{if(!s.el.classList.contains(_u(467))){s.el.classList.add(_u(467));s.el.style.opacity=_u(179);}}catch(e){}
+try{if(!s.el.classList.contains(_u(475))){s.el.classList.add(_u(475));s.el.style.opacity=_u(179);}}catch(e){}
 this.setOffset(s,s.len*0.999*(1-p));
 }
 this.raf=this.rafFn(function(){HZ.tick(token);});
@@ -2152,7 +2181,7 @@ function pushPadHistory(){
 if(padHistoryPushed)return;
 try{
 if(window.history&&typeof window.history.pushState===_u(248)){
-window.history.pushState({hsk5Pad:_u(469)},_u(1));
+window.history.pushState({hsk5Pad:_u(477)},_u(1));
 padHistoryPushed=true;
 }
 }catch(e){padHistoryPushed=false;}
@@ -2169,7 +2198,7 @@ setTimeout(function(){padHistoryOwnBack=false;},500);
 }catch(e){padHistoryOwnBack=false;}
 }
 function layoutPad(){
-const stage=$(_u(470)),board=$(_u(471));
+const stage=$(_u(478)),board=$(_u(479));
 if(!stage||!board)return;
 const n=Math.max(1,+(board.dataset.n||1));
 const gap=10;
@@ -2181,84 +2210,102 @@ else if(n>4){cols=Math.ceil(Math.sqrt(n));rows=Math.ceil(n/cols);}
 const r=stage.getBoundingClientRect();
 const W=r.width||0,Hh=r.height||0;
 if(!(W>0)||!(Hh>0))return;
-let cell=Math.floor(Math.min((W-gap*(cols-1))/cols,(Hh-gap*(rows-1))/rows));
+const badgeH=n>=2?24:0;
+let cell=Math.floor(Math.min((W-gap*(cols-1))/cols,(Hh-gap*(rows-1)-rows*badgeH)/rows));
 if(n===1)cell=Math.min(cell,320);
 if(n===2)cell=Math.min(cell,280);
 if(n>=3)cell=Math.min(cell,300);
 cell=Math.max(60,cell);
 board.dataset.cols=String(cols);
 board.dataset.rows=String(rows);
-board.style.setProperty(_u(472),gap+_u(473));
-board.style.setProperty(_u(474),cell+_u(473));
-board.style.gridTemplateColumns=_u(475)+cols+_u(38)+cell+_u(287);
+board.style.setProperty(_u(480),gap+_u(481));
+board.style.setProperty(_u(482),cell+_u(481));
+board.style.gridTemplateColumns=_u(483)+cols+_u(38)+cell+_u(287);
 }
 function syncPadSeg(){
-const bar=$(_u(476));
-const btns=bar&&bar.querySelectorAll?bar.querySelectorAll(_u(477)):[];
+const bar=$(_u(484));
+const btns=bar&&bar.querySelectorAll?bar.querySelectorAll(_u(485)):[];
 for(let k=0;k<btns.length;k++){
 const b=btns[k];
 if(!b||!b.dataset||!b.classList)continue;
 const on=b.dataset.modeBtn===padMode;
 b.classList.toggle(_u(187),on);
-if(b.setAttribute)b.setAttribute(_u(478),on?_u(479):_u(480));
-else if(b.attrs)b.attrs[_u(478)]=on?_u(479):_u(480);
+if(b.setAttribute)b.setAttribute(_u(486),on?_u(487):_u(488));
+else if(b.attrs)b.attrs[_u(486)]=on?_u(487):_u(488);
 }
 }
 function sizePadCanvas(){
-const cvs=$(_u(451));
+const cvs=$(_u(459));
 if(cvs)sizeCanvas(cvs);
 }
 function redrawPad(){
-const cvs=$(_u(451));
+const cvs=$(_u(459));
 if(cvs&&padWi!=null)drawTraceOnCanvas(cvs,padWi);
 }
 function openPad(wi,mode){
 if(wi==null||!WORDS[wi])return;
 const w=WORDS[wi];
-const ov=$(_u(459));
+const ov=$(_u(467));
 if(!ov)return;
 if(anySheetOpen())closeSheets(true);
 cancelPendingAdvance();
 padWi=wi;
 drawing=null;
 clearPadCanvasEl();
-ov.classList.remove(_u(456));
+ov.classList.remove(_u(464));
 ov.hidden=false;
 ov.dataset.mode=_u(236);
-$(_u(481)).innerHTML=_u(482)+esc(w.w)+_u(483)+pyHTML(w.py)+_u(19);
+$(_u(489)).innerHTML=_u(423)+esc(w.w)+_u(490)+pyHTML(w.py)+_u(19);
 $(_u(177)).classList.remove(_u(178));
+const radBox=$(_u(491)),bar=$(_u(484));
+const single=w.w.length===1;
+const radInfo=RADICAL_MAP[w.w.charAt(0)]||null;
+const totalCnt=hzStrokeCount(w.w.charAt(0));
+if(radBox){
+if(single&&radInfo&&totalCnt){
+$(_u(492)).textContent=radInfo[0]+_u(20)+radInfo[1];
+$(_u(493)).textContent=_u(494)+totalCnt+_u(495);
+radBox.hidden=false;
+if(bar&&bar.classList)bar.classList.add(_u(496));
+}else{
+$(_u(492)).textContent=_u(1);
+$(_u(493)).textContent=_u(1);
+radBox.hidden=true;
+if(bar&&bar.classList)bar.classList.remove(_u(496));
+}
+}
 HZ.reset();
-HZ.build($(_u(470)),wi);
+HZ.build($(_u(478)),wi);
 layoutPad();
-setPadMode(mode===_u(458)?_u(458):_u(236));
+setPadMode(mode===_u(466)?_u(466):_u(236));
 pushPadHistory();
 }
 function closePad(skipHistory){
 if(padWi==null)return;
-const ov=$(_u(459));
+const ov=$(_u(467));
 HZ.reset();
 drawing=null;
 clearPadCanvasEl();
 if(ov){
 ov.hidden=true;
-ov.classList.remove(_u(484),_u(456));
-ov.dataset.mode=_u(485);
+ov.classList.remove(_u(497),_u(464));
+ov.dataset.mode=_u(498);
 }
 padWi=null;padMode=_u(236);
 if(skipHistory!==true)popPadHistoryOnClose();
 }
 function setPadMode(mode){
 if(padWi==null)return;
-if(mode===_u(485)){closePad();return;}
-padMode=(mode===_u(458))?_u(458):_u(236);
-const ov=$(_u(459));
+if(mode===_u(498)){closePad();return;}
+padMode=(mode===_u(466))?_u(466):_u(236);
+const ov=$(_u(467));
 if(!ov)return;
 ov.dataset.mode=padMode;
-ov.classList.toggle(_u(484),padMode===_u(458));
+ov.classList.toggle(_u(497),padMode===_u(466));
 syncPadSeg();
 if(padMode===_u(236)){
 clearPadCanvasEl();
-ov.classList.remove(_u(456));
+ov.classList.remove(_u(464));
 HZ.replay();
 }else{
 HZ.cancel();
@@ -2273,9 +2320,9 @@ traces.set(padWi,[]);
 redrawPad();
 }
 function padCellAt(x,y){
-const board=$(_u(471));
+const board=$(_u(479));
 if(!board||!board.querySelectorAll)return false;
-const cells=board.querySelectorAll(_u(486));
+const cells=board.querySelectorAll(_u(499));
 for(let k=0;k<cells.length;k++){
 const r=cells[k].getBoundingClientRect();
 if(r.width>0&&r.height>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return true;
@@ -2284,35 +2331,35 @@ return false;
 }
 let padSwipe=null,padSwipeBlock=false;
 (function bindPadSwipe(){
-const ov=$(_u(459));
+const ov=$(_u(467));
 if(!ov||!ov.addEventListener)return;
 function nowMs(){try{return performance.now();}catch(e){return Date.now();}}
 function resetSwipe(){
 padSwipe=null;
 if(ov.style)ov.style.transform=_u(1);
-if(ov.classList)ov.classList.remove(_u(487));
+if(ov.classList)ov.classList.remove(_u(500));
 }
-ov.addEventListener(_u(457),function(e){
+ov.addEventListener(_u(465),function(e){
 if(padWi==null)return;
 if(e.pointerType===_u(204)&&e.button!==0)return;
 if(e.isPrimary===false)return;
-const allowed=(padMode!==_u(458))||!padCellAt(e.clientX,e.clientY);
+const allowed=(padMode!==_u(466))||!padCellAt(e.clientX,e.clientY);
 padSwipe={id:e.pointerId,x0:e.clientX,y0:e.clientY,t0:nowMs(),dx:0,mode:null,allowed:allowed};
 },true);
-ov.addEventListener(_u(460),function(e){
+ov.addEventListener(_u(468),function(e){
 if(!padSwipe||e.pointerId!==padSwipe.id||!padSwipe.allowed)return;
 const dx=e.clientX-padSwipe.x0,dy=e.clientY-padSwipe.y0;
 if(padSwipe.mode===null){
 if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
 padSwipe.mode=(dx>10&&dx>Math.abs(dy)*1.25)?_u(285):_u(284);
 if(padSwipe.mode!==_u(285))return;
-if(ov.classList)ov.classList.add(_u(487));
+if(ov.classList)ov.classList.add(_u(500));
 }
 if(padSwipe.mode!==_u(285))return;
 padSwipe.dx=Math.max(0,dx);
 if(ov.style)ov.style.transform=_u(286)+Math.min(padSwipe.dx*0.6,110)+_u(287);
 },true);
-ov.addEventListener(_u(461),function(e){
+ov.addEventListener(_u(469),function(e){
 if(!padSwipe||e.pointerId!==padSwipe.id)return;
 const s=padSwipe;
 const dt=Math.max(1,nowMs()-s.t0);
@@ -2325,31 +2372,31 @@ try{setTimeout(function(){padSwipeBlock=false;},80);}catch(err){}
 closePad();
 }
 },true);
-ov.addEventListener(_u(462),function(e){
+ov.addEventListener(_u(470),function(e){
 if(padSwipe&&e.pointerId===padSwipe.id)resetSwipe();
 },true);
 })();
 (function bindPad(){
-const ov=$(_u(459));
+const ov=$(_u(467));
 if(!ov||!ov.addEventListener)return;
 ov.addEventListener(_u(231),function(e){
 if(padSwipeBlock){padSwipeBlock=false;if(e.preventDefault)e.preventDefault();if(e.stopPropagation)e.stopPropagation();return;}
 const el=e.target&&e.target.closest?e.target.closest(_u(232)):null;
 if(!el)return;
 const act=el.dataset?el.dataset.act:null;
-if(act===_u(488))setPadMode(el.dataset.modeBtn);
-else if(act===_u(489))clearPad();
-else if(act===_u(490))closePad();
+if(act===_u(501))setPadMode(el.dataset.modeBtn);
+else if(act===_u(502))clearPad();
+else if(act===_u(503))closePad();
 });
-[_u(491),_u(492),_u(493)].forEach(function(ev){
+[_u(504),_u(505),_u(506)].forEach(function(ev){
 ov.addEventListener(ev,function(e){if(e.preventDefault)e.preventDefault();});
 });
 })();
 (function bindCopyGuard(){
 function allowed(t){
-try{return!!(t&&t.closest&&t.closest(_u(494)));}catch(e){return false;}
+try{return!!(t&&t.closest&&t.closest(_u(507)));}catch(e){return false;}
 }
-[_u(491),_u(492),_u(493)].forEach(function(ev){
+[_u(504),_u(505),_u(506)].forEach(function(ev){
 document.addEventListener(ev,function(e){
 if(allowed(e&&e.target))return;
 if(e&&e.preventDefault)e.preventDefault();
@@ -2358,7 +2405,7 @@ if(e&&e.preventDefault)e.preventDefault();
 })();
 function init(){
 try{
-const s=JSON.parse(store.get(_u(0))||_u(495));
+const s=JSON.parse(store.get(_u(0))||_u(508));
 state.hide=!!s.hide;
 state.rate=(s.rate===0.8)?0.8:1.0;
 }catch(e){}
@@ -2367,9 +2414,9 @@ if(store.get(_u(196)+i)===_u(179))known.add(i);
 if(store.get(_u(197)+i)===_u(179))review.add(i);
 }
 let saved=null;
-try{saved=JSON.parse(store.get(_u(188))||_u(496));}catch(e){}
+try{saved=JSON.parse(store.get(_u(188))||_u(509));}catch(e){}
 let sd=1;
-if(saved&&typeof saved.d===_u(497)&&saved.d>=1&&saved.d<=NGROUP)sd=saved.d;
+if(saved&&typeof saved.d===_u(510)&&saved.d>=1&&saved.d<=NGROUP)sd=saved.d;
 state.sel={d:sd};
 state.includeKnown=false;
 state.order=_u(0);
