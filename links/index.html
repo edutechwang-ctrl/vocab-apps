@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>중국어 20권 링크 표</title>
+<title>영어·중국어 27권 링크 표</title>
 <style>
   :root{
     --bg:#F6F7F9; --card:#FFFFFF; --text:#181B20; --sub:#5B6472;
@@ -28,7 +28,7 @@
   header h1{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-0.3px;}
   header p{margin:0 0 14px;font-size:13.5px;color:var(--sub);}
   .summary{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;
+    display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:12px;
   }
   .stat{
     background:var(--card); border:1px solid var(--line); border-radius:12px;
@@ -141,24 +141,26 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>🇨🇳 중국어 20권 링크 표</h1>
+    <h1>📚 영어·중국어 27권 링크 표</h1>
     <p>원하는 줄의 <b>복사</b>를 누르면 링크만 복사돼요. 여러 개 체크해서 한 번에 보낼 수도 있어요.</p>
   </header>
 
   <div class="summary">
-    <div class="stat"><b>14권</b><span>단어장 (10,970장)</span></div>
+    <div class="stat"><b>7권</b><span>영어 SKY (단어장·1~6권)</span></div>
+    <div class="stat"><b>14권</b><span>HSK 단어장 (10,970장)</span></div>
     <div class="stat"><b>3권</b><span>실전 회화 900</span></div>
     <div class="stat"><b>3권</b><span>여행 중국어 300</span></div>
   </div>
 
   <div class="actions">
     <button class="btn-main btn-primary" id="btnCopyAll">📋 전체 표·링크 복사</button>
-    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 20개 복사</button>
+    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 27개 복사</button>
   </div>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-cat="all">전체 (20)</button>
-    <button class="tab" data-cat="vocab">단어장 (14)</button>
+    <button class="tab active" data-cat="all">전체 (27)</button>
+    <button class="tab" data-cat="eng">영어 SKY (7)</button>
+    <button class="tab" data-cat="vocab">HSK 단어 (14)</button>
     <button class="tab" data-cat="conv">회화 900 (3)</button>
     <button class="tab" data-cat="travel">여행 (3)</button>
   </div>
@@ -168,17 +170,17 @@
       <thead>
         <tr>
           <th class="c-chk"><input type="checkbox" id="chkAll" title="보이는 항목 전체 선택"></th>
-          <th>급수 · 링크 (누르면 열림)</th>
-          <th class="c-cnt">단어 수</th>
+          <th>과목 · 링크 (누르면 열림)</th>
+          <th class="c-cnt">분량</th>
           <th class="c-act">복사</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
       <tfoot>
         <tr>
-          <td colspan="2">HSK 1~9급 단어장 합계 (14권)</td>
-          <td style="text-align:right">10,970장</td>
-          <td style="text-align:center;color:var(--sub);font-weight:600">공식 11,000</td>
+          <td colspan="2">전체 합계 (영어 7권 + 중국어 20권)</td>
+          <td style="text-align:right">27권</td>
+          <td style="text-align:center;color:var(--sub);font-weight:600">무료 웹앱</td>
         </tr>
       </tfoot>
     </table>
@@ -208,7 +210,15 @@
 
 <script>
 const ITEMS = [
-  {sec:"HSK 3.0 단어장 (14권 · 공식 11,000 / 카드 10,970)",secCat:"vocab"},
+  {sec:"🇺🇸 영어 SKY 시리즈 (7권 · 대입 어원 + 핵심 단어장)",secCat:"eng"},
+  {id:"sky976",cat:"eng",name:"SKY 단어장 976",official:"11개 과 · 최신 v6",count:"976단어",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-976/"},
+  {id:"sky1",cat:"eng",name:"SKY 대입영어 1권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-1/"},
+  {id:"sky2",cat:"eng",name:"SKY 대입영어 2권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-2/"},
+  {id:"sky3",cat:"eng",name:"SKY 대입영어 3권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-3/"},
+  {id:"sky4",cat:"eng",name:"SKY 대입영어 4권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-4/"},
+  {id:"sky5",cat:"eng",name:"SKY 대입영어 5권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-5/"},
+  {id:"sky6",cat:"eng",name:"SKY 대입영어 6권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-6/"},
+  {sec:"🇨🇳 HSK 3.0 단어장 (14권 · 공식 11,000 / 카드 10,970)",secCat:"vocab"},
   {id:"hsk12",cat:"vocab",name:"HSK 1·2급",official:"공식 500",count:"497장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk12-497/"},
   {id:"hsk3",cat:"vocab",name:"HSK 3급",official:"공식 500",count:"499장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk3-499/"},
   {id:"hsk4",cat:"vocab",name:"HSK 4급",official:"공식 1,000",count:"1,000장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk4-1000/"},
@@ -327,8 +337,8 @@ function render(){
     const btn = document.createElement("button");
     btn.className = "btn-copy";
     btn.textContent = "복사";
-    btn.onclick = async ()=>{
-      await copyText(it.url, `${it.name} 링크 복사됨!`);
+    btn.onclick = ()=>{
+      copyText(it.url, `${it.name} 링크 복사됨!`);
       btn.classList.add("done");
       btn.textContent = "완료!";
       setTimeout(()=>{ btn.classList.remove("done"); btn.textContent = "복사"; }, 1400);
@@ -368,19 +378,21 @@ document.getElementById("btnCopySel").onclick = ()=>{
 
 document.getElementById("btnCopyAll").onclick = ()=>{
   const all = ITEMS.filter(x => !x.sec);
-  const txt = "🇨🇳 중국어 단어장 & 회화 무료 학습 앱 모음 (총 20권)\n\n"
-    + "[HSK 3.0 단어장 · 공식 11,000 / 카드 10,970 · 14권]\n"
+  const txt = "📚 영어·중국어 무료 학습 앱 모음 (총 27권)\n\n"
+    + "[🇺🇸 영어 SKY 시리즈 · 7권]\n"
+    + formatList(all.filter(x=>x.cat==="eng")) + "\n\n"
+    + "[🇨🇳 HSK 3.0 단어장 · 공식 11,000 / 카드 10,970 · 14권]\n"
     + formatList(all.filter(x=>x.cat==="vocab")) + "\n\n"
     + "[실전 회화 900 · 3권]\n"
     + formatList(all.filter(x=>x.cat==="conv")) + "\n\n"
     + "[여행 중국어 300 · 난이도별 3권]\n"
     + formatList(all.filter(x=>x.cat==="travel"));
-  copyText(txt, "20권 전체 표·링크 복사됨!");
+  copyText(txt, "27권 전체 표·링크 복사됨!");
 };
 
 document.getElementById("btnCopyUrls").onclick = ()=>{
   const urls = ITEMS.filter(x => !x.sec).map(x => x.url).join("\n");
-  copyText(urls, "링크 20개 복사됨!");
+  copyText(urls, "링크 27개 복사됨!");
 };
 
 document.getElementById("tabs").onclick = (e)=>{
