@@ -414,6 +414,7 @@ const vp = $('vp'), track = $('track'), actionbar = $('actionbar');
 let H = window.innerHeight || 800;
 let pos = 0, offset = 1, animating = false, animToken = 0, drag = null;
 let pendingAdvance = false, feedbackTimer = 0;
+let autoReadPos = -1;
 const STAMP_MS = 140;
 let statusTab = 'known';
 let toastTimer = 0;
@@ -633,7 +634,18 @@ function savePos(){
   posStore.set('pos', JSON.stringify({ b: state.sel.b, d: state.sel.d, i: i }));
 }
 function onSlideChange(){
-  TTS.stop();
+  /* 카드가 바뀐 뒤에도 지금 재생 중인 소리(영어/한국어 단어)가 '새로 보이는 카드'의 단어면 끊지 않고
+     새 카드 DOM의 단어·확성기 버튼에 speaking 표시를 다시 붙인다.
+     (스와이프 자동 읽기, 카드가 넘어오는 310ms 사이에 미리 누른 탭 모두 같은 규칙) */
+  const cur = pos < state.deck.length ? state.deck[pos] : null;
+  if(cur != null && (TTS.stage === 'en' || TTS.stage === 'ko') && TTS.word === cur){
+    const sl = track.querySelector('.slide[data-si="' + pos + '"]');
+    TTS.els = sl ? [sl.querySelector('.word-btn'), sl.querySelector('.speak-btn')] : null;
+    TTS.paint();
+  } else {
+    TTS.stop();
+  }
+  autoReadPos = -1;
   if(store.get('hint') !== '1' && pos > 0){ store.set('hint', '1'); }
   updateUI();
   savePos();
@@ -649,7 +661,10 @@ function animateTo(target){
   const total = state.deck.length + 1;
   if(target < 0 || target > total - 1) return;
   if(target === pos) return;
-  TTS.stop();
+  /* 외웠어요·다시 볼래요 탭은 제스처 안에서 다음 단어 읽기를 미리 시작해 두므로(autoReadPos),
+     그 단어가 이미 재생 중이면 stop()으로 끊지 않고 카드 전환 뒤에도 이어 읽는다 */
+  const keepRead = autoReadPos === target && target < state.deck.length && TTS.word === state.deck[target] && (TTS.stage === 'en' || TTS.stage === 'ko');
+  if(!keepRead) TTS.stop();
   const dir = target > pos ? 1 : -1;
   animating = true;
   track.style.transition = 'transform .3s cubic-bezier(.22,.78,.2,1)';
@@ -667,13 +682,23 @@ function markSwipeReview(){
   review.add(wi); store.set('r' + wi, '1');
   updateUI();
 }
-function go(dir){
+/* 스와이프로 다음/이전 단어에 오면 그 단어를 바로 읽어 준다(영어 → 한국어). touchend 처리 안에서 동기 호출해 iOS 제스처 재생 허용 */
+function autoReadSlide(si){
+  const wi = state.deck[si];
+  if(wi == null) return;
+  const sl = track.querySelector('.slide[data-si="' + si + '"]');
+  const els = sl ? [sl.querySelector('.word-btn'), sl.querySelector('.speak-btn')] : null;
+  autoReadPos = si;
+  TTS.speak(wi, els, false);
+}
+function go(dir, noMark, autoRead){
   if(animating || pendingAdvance) return;
   const total = state.deck.length + 1;
   const target = pos + dir;
   if(target < 0 || target > total - 1){ snapBack(); return; }
-  if(dir > 0) markSwipeReview();
+  if(dir > 0 && !noMark) markSwipeReview();
   animateTo(target);
+  if(autoRead && target < state.deck.length) autoReadSlide(target);
 }
 function snapBack(){
   animating = true;
@@ -716,7 +741,7 @@ function dragEnd(){
   const threshold = Math.min(120, H * 0.14);
   let dir = 0;
   if(Math.abs(d.dy) > threshold || (v > 0.55 && Math.abs(d.dy) > 30)) dir = d.dy < 0 ? 1 : -1;
-  if(dir !== 0) go(dir); else snapBack();
+  if(dir !== 0) go(dir, false, true); else snapBack();
 }
 vp.addEventListener('touchstart', function(e){
   if(e.touches.length !== 1) return;
@@ -797,10 +822,21 @@ function stampThenAdvance(kind){
   if(card) card.classList.add('stamp-' + kind);
   pendingAdvance = true;
   clearTimeout(feedbackTimer);
+  /* 탭(사용자 제스처) 안에서 바로 오디오 잠금을 풀고 다음 단어를 미리 읽기 시작한다(영어 → 한국어).
+     setTimeout 안에서는 iOS가 소리 재생을 막으므로 제스처 컨텍스트를 잃기 전에 시작하고,
+     autoReadPos 에 미리 읽는 슬라이드를 남겨 animateTo()가 이 재생을 끊지 않게 한다. */
+  const nextSi = pos + 1;
+  if(nextSi < state.deck.length){
+    TTS.unlock();
+    if(autoReadPos !== nextSi){
+      TTS.stop();
+      autoReadSlide(nextSi);
+    }
+  }
   feedbackTimer = setTimeout(function(){
     feedbackTimer = 0; pendingAdvance = false;
     if(animating) return;
-    go(1);
+    go(1, true);
   }, STAMP_MS);
 }
 function markKnown(){
@@ -945,11 +981,32 @@ function revealCard(sl){
   const card = sl.querySelector('.card');
   if(card) card.classList.remove('veiled');
 }
+const SILENT_WAV = 'data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 const TTS = {
-  el:null, els:null, token:0, word:null, stage:null, koTimer:0, warm:{}, warmOrder:[],
+  el:null, els:null, token:0, word:null, stage:null, koTimer:0, warm:{}, warmOrder:[], unlocked:false, _unlocking:false,
   paint(){ document.querySelectorAll('.speaking').forEach(function(n){ n.classList.remove('speaking'); }); if(this.els){ this.els.forEach(function(n){ if(n) n.classList.add('speaking'); }); } },
+  /* 첫 사용자 제스처 안에서 0.01초 무음 WAV로 오디오 잠금을 푼다(들리지 않음 · iOS 자동 읽기 허용) */
+  unlock(){
+    if(this.unlocked || this._unlocking) return;
+    if(this.stage !== null || typeof Audio !== 'function'){ this.unlocked = true; return; }
+    const self = this;
+    try{
+      this._unlocking = true;
+      const a = new Audio(SILENT_WAV);
+      a.style.display = 'none';
+      try{ document.body.appendChild(a); }catch(e){}
+      const done = function(){
+        self._unlocking = false; self.unlocked = true;
+        try{ a.pause(); }catch(e){}
+        try{ if(a.parentNode) a.parentNode.removeChild(a); }catch(e){}
+      };
+      const p = a.play();
+      if(p && typeof p.then === 'function') p.then(done, done); else setTimeout(done, 60);
+    }catch(e){ this._unlocking = false; this.unlocked = true; }
+  },
   stop(){
     this.token++;
+    autoReadPos = -1;
     if(this.koTimer){ clearTimeout(this.koTimer); this.koTimer = 0; }
     const a = this.el; this.el = null; this.word = null; this.els = null; this.stage = null;
     if(a){ try{ a.pause(); a.currentTime = 0; }catch(e){} try{ if(a.parentNode) a.parentNode.removeChild(a); }catch(e){} }
