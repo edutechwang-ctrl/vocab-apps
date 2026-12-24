@@ -831,21 +831,24 @@ stage.addEventListener(_u(112),function(e){
 if(!drag)return;
 const t=e.changedTouches[0];
 const dx=t.clientX-drag.x,dy=t.clientY-drag.y;
-const dt=Date.now()-drag.t;
-const scrollMoved=Math.abs(stage.scrollTop-drag.st)>4;
-drag=null;
-if(dt>900||scrollMoved)return;
 const ax=Math.abs(dx),ay=Math.abs(dy);
-if(ax>48&&ax>ay*1.3){
+const scrollable=stage.scrollHeight>stage.clientHeight+8;
+const startedAtTop=drag.st<=12;
+const startedAtBottom=(drag.st+stage.clientHeight)>=(stage.scrollHeight-12);
+const scrollDelta=Math.abs(stage.scrollTop-drag.st);
+drag=null;
+if(ax>45&&ax>ay*1.2){
+if(scrollDelta<24){
 if(dx<0){
 if(state.idx>=state.deck.length-1){toast(_u(183));}else{state.idx++;renderQuestion();}
 }else{
 if(state.idx<=0){toast(_u(184));}else{state.idx--;renderQuestion();}
 }
-}else if(ay>56&&ay>ax*1.3){
-const canScrollDown=stage.scrollTop<stage.scrollHeight-stage.clientHeight-4;
-if(dy<0&&!canScrollDown){markOk();}
-else if(dy>0&&stage.scrollTop<=0){retryCurrent();}
+}
+}else if(dy<-50&&ay>ax*1.2){
+if(!scrollable||startedAtBottom||scrollDelta<12){markOk();}
+}else if(dy>50&&ay>ax*1.2){
+if(!scrollable||startedAtTop||scrollDelta<12){retryCurrent();}
 }
 },{passive:true});
 loadSettings();
