@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>한국어(TOPIK) 1권 링크 표</title>
+<title>한국어(TOPIK) 2권 링크 표</title>
 <style>
   :root{
     --bg:#F6F7F9; --card:#FFFFFF; --text:#181B20; --sub:#5B6472;
@@ -140,20 +140,20 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>🇰🇷 한국어(TOPIK) 1권 링크 표</h1>
-    <p>중국인 학습자용 TOPIK I · 25일 5주 · 음성 404클립<br>링크를 누르면 열리고, <b>복사</b>를 누르면 링크만 복사돼요.</p>
+    <h1>🇰🇷 한국어(TOPIK) 2권 링크 표</h1>
+    <p>중국인 학습자용 TOPIK I·II · 각 25일 5주 · 5문항 퀴즈 125<br>링크를 누르면 열리고, <b>복사</b>를 누르면 링크만 복사돼요.</p>
   </header>
 
   <div class="summary">
-    <div class="stat"><b>1권</b><span>전체</span></div>
+    <div class="stat"><b>2권</b><span>전체</span></div>
     <div class="stat"><b>101문법</b><span>TOPIK I 필수</span></div>
-    <div class="stat"><b>25일 5주</b><span>하루 4문법</span></div>
-    <div class="stat"><b>404클립</b><span>음성 · 고음질 원본</span></div>
+    <div class="stat"><b>100표현</b><span>TOPIK II 쓰기</span></div>
+    <div class="stat"><b>125문항</b><span>책마다 미니 퀴즈</span></div>
   </div>
 
   <div class="actions">
     <button class="btn-main btn-primary" id="btnCopyAll">📋 전체 표·링크 복사</button>
-    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 1개 복사</button>
+    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 복사</button>
   </div>
 
   <div class="table-card">
@@ -167,18 +167,25 @@
         </tr>
       </thead>
       <tbody id="tbody">
-      <tr class="sec" data-sec-cat="topik"><td colspan="4">🇰🇷 TOPIK I 필수문법 101 (1권 · 중국어판)</td></tr>
-      <tr data-id="topik101" data-cat="topik">
+      <tr class="sec" data-sec-cat="topik1"><td colspan="4">🇰🇷 TOPIK I 필수문법 101 (1권 · 중국어판)</td></tr>
+      <tr data-id="topik101" data-cat="topik1">
         <td class="c-chk"><input type="checkbox" class="row-chk" data-id="topik101"></td>
         <td><span class="name">TOPIK I 필수문법 101 (중국어판)</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/topik-gram-101/">…/topik-gram-101/</a></td>
-        <td class="c-cnt"><span class="cnt-main">101문법</span><span class="cnt-sub">25일 5주 · 퀴즈 75 · 고음질 원본</span></td>
+        <td class="c-cnt"><span class="cnt-main">101문법</span><span class="cnt-sub">25일 5주 · 퀴즈 125 · 음성 404클립</span></td>
         <td class="c-act"><button type="button" class="btn-copy" data-id="topik101">복사</button></td>
+      </tr>
+      <tr class="sec" data-sec-cat="topik2"><td colspan="4">✍️ TOPIK II 쓰기 25일 완성 (2권 · 중국어판)</td></tr>
+      <tr data-id="topik25" data-cat="topik2">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="topik25"></td>
+        <td><span class="name">TOPIK II 쓰기 25일 완성 (중국어판)</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/topik-writing-25/">…/topik-writing-25/</a></td>
+        <td class="c-cnt"><span class="cnt-main">100표현</span><span class="cnt-sub">25일 5주 · 퀴즈 125 · 음성 400클립</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="topik25">복사</button></td>
       </tr>
       </tbody>
       <tfoot>
         <tr>
-          <td colspan="2">전체 합계 (한국어 1권)</td>
-          <td style="text-align:right">1권</td>
+          <td colspan="2">전체 합계 (한국어 2권)</td>
+          <td style="text-align:right">2권</td>
           <td style="text-align:center;color:var(--sub);font-weight:600">무료 웹앱</td>
         </tr>
       </tfoot>
@@ -211,7 +218,8 @@
 
 <script>
 const ITEMS = [
-  {id:"topik101",cat:"topik",name:"TOPIK I 필수문법 101 (중국어판)",official:"25일 5주 · 퀴즈 75 · 고음질 원본",count:"101문법",url:"https://edutechwang-ctrl.github.io/vocab-apps/topik-gram-101/"}
+  {id:"topik101",cat:"topik1",name:"TOPIK I 필수문법 101 (중국어판)",official:"25일 5주 · 퀴즈 125 · 음성 404클립",count:"101문법",url:"https://edutechwang-ctrl.github.io/vocab-apps/topik-gram-101/"},
+  {id:"topik25",cat:"topik2",name:"TOPIK II 쓰기 25일 완성 (중국어판)",official:"25일 5주 · 퀴즈 125 · 음성 400클립",count:"100표현",url:"https://edutechwang-ctrl.github.io/vocab-apps/topik-writing-25/"}
 ];
 
 const selected = new Set();
@@ -309,15 +317,15 @@ document.getElementById("btnCopySel").onclick = ()=>{
 };
 
 document.getElementById("btnCopyAll").onclick = ()=>{
-  const txt = "📚 한국어(TOPIK) 무료 학습 앱 모음 (총 1권)\n\n"
-    + "[🇰🇷 TOPIK I 필수문법 101 · 1권]\n"
+  const txt = "📚 한국어(TOPIK) 무료 학습 앱 모음 (총 2권)\n\n"
+    + "[🇰🇷 TOPIK I·II · 2권]\n"
     + formatList(ITEMS);
-  copyText(txt, "1권 전체 표·링크 복사됨!", "한국어 1권 전체 표·링크");
+  copyText(txt, "2권 전체 표·링크 복사됨!", "한국어 2권 전체 표·링크");
 };
 
 document.getElementById("btnCopyUrls").onclick = ()=>{
   const urls = ITEMS.map(x => x.url).join("\n");
-  copyText(urls, "링크 1개 복사됨!", "한국어 1권 링크만");
+  copyText(urls, "링크 2개 복사됨!", "한국어 2권 링크만");
 };
 
 render();
