@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>중국어 24권 링크 표</title>
+<title>중국어 25권 링크 표</title>
 <style>
   :root{
     --bg:#F6F7F9; --card:#FFFFFF; --text:#181B20; --sub:#5B6472;
@@ -36,6 +36,7 @@
   }
   .stat b{display:block;font-size:17px;font-weight:800;color:var(--accent);}
   .stat span{font-size:12px;color:var(--sub);}
+  .stat-wide{grid-column:span 2;}
   .actions{
     display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;
   }
@@ -141,25 +142,27 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>🇨🇳 중국어 24권 링크 표</h1>
+    <h1>🇨🇳 중국어 25권 링크 표</h1>
     <p>원하는 줄의 <b>복사</b>를 누르면 링크만 복사돼요. 여러 개 체크해서 한 번에 보낼 수도 있어요.</p>
   </header>
 
   <div class="summary">
     <div class="stat"><b>14권</b><span>HSK 단어장</span></div>
+    <div class="stat"><b>1권 · 240단어</b><span>단기 집중 코스 (30일)</span></div>
     <div class="stat"><b>6권</b><span>회화·여행</span></div>
     <div class="stat"><b>3권 · 200문항</b><span>TSC 기출·예상</span></div>
-    <div class="stat"><b>1권 · 200개</b><span>TSC 고급 틀</span></div>
+    <div class="stat stat-wide"><b>1권 · 200개</b><span>TSC 고급 틀</span></div>
   </div>
 
   <div class="actions">
     <button class="btn-main btn-primary" id="btnCopyAll">📋 전체 표·링크 복사</button>
-    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 24개 복사</button>
+    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 25개 복사</button>
   </div>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-cat="all">전체 (24)</button>
+    <button class="tab active" data-cat="all">전체 (25)</button>
     <button class="tab" data-cat="vocab">HSK (14)</button>
+    <button class="tab" data-cat="short">단기 (1)</button>
     <button class="tab" data-cat="conv">회화 (3)</button>
     <button class="tab" data-cat="travel">여행 (3)</button>
     <button class="tab" data-cat="tsc">TSC (4)</button>
@@ -261,6 +264,13 @@
         <td class="c-cnt"><span class="cnt-main">785장</span><span class="cnt-sub">4801~5585</span></td>
         <td class="c-act"><button type="button" class="btn-copy" data-id="hsk79_7">복사</button></td>
       </tr>
+      <tr class="sec" data-sec-cat="short"><td colspan="4">⏱️ 단기 집중 코스 (1권 · 30일)</td></tr>
+      <tr data-id="hsk5_30d" data-cat="short">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="hsk5_30d"></td>
+        <td><span class="name">HSK 5급 30일 핵심 코스</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/hsk5-30d/">…/hsk5-30d/</a></td>
+        <td class="c-cnt"><span class="cnt-main">240단어</span><span class="cnt-sub">30일 × 8단어 = 핵심 240단어 · 4급 연계/5급 핵심/3.0 신규 · 720음성</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="hsk5_30d">복사</button></td>
+      </tr>
       <tr class="sec" data-sec-cat="conv"><td colspan="4">실전 중국어 회화 900 (3권 · 오리지널)</td></tr>
       <tr data-id="conv1" data-cat="conv">
         <td class="c-chk"><input type="checkbox" class="row-chk" data-id="conv1"></td>
@@ -328,8 +338,8 @@
       </tbody>
       <tfoot>
         <tr>
-          <td colspan="2">전체 합계 (중국어 24권)</td>
-          <td style="text-align:right">24권</td>
+          <td colspan="2">전체 합계 (중국어 25권)</td>
+          <td style="text-align:right">25권</td>
           <td style="text-align:center;color:var(--sub);font-weight:600">무료 웹앱</td>
         </tr>
       </tfoot>
@@ -375,6 +385,8 @@ const ITEMS = [
   {id:"hsk79_5",cat:"vocab",name:"HSK 7~9급 5권",official:"3201~4000",count:"800장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-5/"},
   {id:"hsk79_6",cat:"vocab",name:"HSK 7~9급 6권",official:"4001~4800",count:"800장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-6/"},
   {id:"hsk79_7",cat:"vocab",name:"HSK 7~9급 7권",official:"4801~5585",count:"785장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk79-7/"},
+  {sec:"⏱️ 단기 집중 코스 (1권 · 30일)",secCat:"short"},
+  {id:"hsk5_30d",cat:"short",name:"HSK 5급 30일 핵심 코스",official:"30일 × 8단어 = 핵심 240단어 · 4급 연계/5급 핵심/3.0 신규 · 720음성",count:"240단어",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk5-30d/"},
   {sec:"실전 중국어 회화 900 (3권 · 오리지널)",secCat:"conv"},
   {id:"conv1",cat:"conv",name:"1권 (HSK 5급)",official:"1~300",count:"300문장",url:"https://edutechwang-ctrl.github.io/vocab-apps/hsk5-conv300/"},
   {id:"conv2",cat:"conv",name:"2권 (HSK 6급)",official:"301~600",count:"300문장",url:"https://edutechwang-ctrl.github.io/vocab-apps/conv900-2/"},
@@ -500,9 +512,11 @@ document.getElementById("btnCopySel").onclick = ()=>{
 
 document.getElementById("btnCopyAll").onclick = ()=>{
   const all = ITEMS.filter(x => !x.sec);
-  const txt = "📚 중국어 무료 학습 앱 모음 (총 24권)\n\n"
+  const txt = "📚 중국어 무료 학습 앱 모음 (총 25권)\n\n"
     + "[🇨🇳 HSK 3.0 단어장 · 공식 11,000 / 카드 10,970 · 14권]\n"
     + formatList(all.filter(x=>x.cat==="vocab")) + "\n\n"
+    + "[⏱️ 단기 집중 코스 · 30일 × 8단어 · 1권]\n"
+    + formatList(all.filter(x=>x.cat==="short")) + "\n\n"
     + "[실전 회화 900 · 3권]\n"
     + formatList(all.filter(x=>x.cat==="conv")) + "\n\n"
     + "[여행 중국어 300 · 난이도별 3권]\n"
@@ -511,12 +525,12 @@ document.getElementById("btnCopyAll").onclick = ()=>{
     + formatList(all.filter(x=>x.id==="tsc1"||x.id==="tsc2"||x.id==="tsc3")) + "\n\n"
     + "[🏆 TSC 고급 만능 문장 틀 200 · 200개]\n"
     + formatList(all.filter(x=>x.id==="tscadv"));
-  copyText(txt, "24권 전체 표·링크 복사됨!", "중국어 24권 전체 표·링크");
+  copyText(txt, "25권 전체 표·링크 복사됨!", "중국어 25권 전체 표·링크");
 };
 
 document.getElementById("btnCopyUrls").onclick = ()=>{
   const urls = ITEMS.filter(x => !x.sec).map(x => x.url).join("\n");
-  copyText(urls, "링크 24개 복사됨!", "중국어 24권 링크만");
+  copyText(urls, "링크 25개 복사됨!", "중국어 25권 링크만");
 };
 
 document.getElementById("tabs").onclick = (e)=>{
