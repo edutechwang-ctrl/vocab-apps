@@ -994,7 +994,7 @@ if(b){b.textContent=state.hide?_u(236):_u(237);b.classList.toggle(_u(238),state.
 });
 }
 const SEQ={on:false,day:1,k:0,ids:[],scope:_u(3),variant:_u(239)};
-const WSEQ={on:false,day:1,k:0,ids:[],scope:_u(3)};
+const WSEQ={on:false,day:1,k:0,ids:[],scope:_u(3),lastBankWi:-1};
 const FOLLOW={pause:false};
 function bankCount(){return filteredWords().length;}
 function seqPlayText(obj){
@@ -1105,6 +1105,7 @@ return;
 SEQ.k=k;updateSeqUI();
 const wi=SEQ.ids[k];
 followCard(wi,SEQ.scope);
+if(SEQ.scope===_u(230))WSEQ.lastBankWi=wi;
 TTS.playSeq(wi,_u(279),function(){
 if(!SEQ.on)return;
 TTS.playSeq(wi,(SEQ.variant===_u(276))?_u(280):_u(281),function(){
@@ -1127,6 +1128,7 @@ if(!WSEQ.on)return;
 if(k>=WSEQ.ids.length){WSEQ.on=false;TTS.seqMode=false;updateWseqUI();toast(_u(282));return;}
 WSEQ.k=k;updateWseqUI();
 followCard(WSEQ.ids[k],WSEQ.scope);
+if(WSEQ.scope===_u(230))WSEQ.lastBankWi=WSEQ.ids[k];
 TTS.playSeq(WSEQ.ids[k],_u(279),function(){
 if(!WSEQ.on)return;
 wseqPlay(k+1);
@@ -1135,20 +1137,23 @@ wseqPlay(k+1);
 function bankSeqStart(wordOnly){
 const ids=filteredWords();
 if(!ids.length){toast(_u(283));return;}
+let start=0;
+const bp=(WSEQ.lastBankWi>=0)?ids.indexOf(WSEQ.lastBankWi):-1;
+if(bp>=0)start=(bp+1<ids.length)?bp+1:0;
 if(wordOnly){
 if(WSEQ.on&&WSEQ.scope===_u(230)){wseqStop();return;}
 seqStopAll();
 FOLLOW.pause=false;
-WSEQ.on=true;WSEQ.day=0;WSEQ.scope=_u(230);WSEQ.ids=ids;WSEQ.k=0;
+WSEQ.on=true;WSEQ.day=0;WSEQ.scope=_u(230);WSEQ.ids=ids;WSEQ.k=start;
 updateWseqUI();
-wseqPlay(0);
+wseqPlay(start);
 }else{
 if(SEQ.on&&SEQ.scope===_u(230)){seqStop();return;}
 seqStopAll();
 FOLLOW.pause=false;
-SEQ.on=true;SEQ.day=0;SEQ.scope=_u(230);SEQ.variant=_u(276);SEQ.ids=ids;SEQ.k=0;
+SEQ.on=true;SEQ.day=0;SEQ.scope=_u(230);SEQ.variant=_u(276);SEQ.ids=ids;SEQ.k=start;
 updateSeqUI();
-seqPlay(0);
+seqPlay(start);
 }
 }
 const AUDIO_SRC={},AUDIO_EX_SRC={},AUDIO_KO_SRC={};
@@ -1281,11 +1286,13 @@ this.paint();
 toast(_u(302));
 },
 toggleWord(i,els){
+if(state.tab===_u(230)&&!state.train)WSEQ.lastBankWi=i;
 seqStopAll();
 this.stop();
 this.speak(i,els);
 },
 toggleEx(i,els){
+if(state.tab===_u(230)&&!state.train)WSEQ.lastBankWi=i;
 seqStopAll();
 this.stop();
 this.speakEx(i,els);
