@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>영어 9권 링크 표</title>
+<title>영어 15권 링크 표</title>
 <style>
   :root{
     --bg:#F6F7F9; --card:#FFFFFF; --text:#181B20; --sub:#5B6472;
     --line:#E5E8EE; --accent:#2563EB; --accent-soft:#EFF6FF;
     --ok:#059669; --ok-soft:#ECFDF5; --chip:#F1F3F7;
+    --l1:#10B981; --l1-soft:#E8FBF3; --l1-ink:#047857;
+    --l2:#0EA5E9; --l2-soft:#E6F6FE; --l2-ink:#0369A1;
+    --l3:#F43F5E; --l3-soft:#FFE9EE; --l3-ink:#BE123C;
   }
   @media(prefers-color-scheme:dark){
     :root{
       --bg:#0F1115; --card:#181C23; --text:#F2F4F8; --sub:#9AA4B2;
       --line:#272D38; --accent:#60A5FA; --accent-soft:#172554;
       --ok:#34D399; --ok-soft:#064E3B; --chip:#222732;
+      --l1:#34D399; --l1-soft:#0B2E24; --l1-ink:#6EE7B7;
+      --l2:#38BDF8; --l2-soft:#0A2C40; --l2-ink:#7DD3FC;
+      --l3:#FB7185; --l3-soft:#3A1019; --l3-ink:#FDA4AF;
     }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -74,6 +80,13 @@
     background:var(--accent-soft); color:var(--accent);
     font-size:12.5px; font-weight:800; padding:7px 12px;
   }
+  tbody tr.sec.l1 td{background:var(--l1-soft); color:var(--l1-ink);}
+  tbody tr.sec.l2 td{background:var(--l2-soft); color:var(--l2-ink);}
+  tbody tr.sec.l3 td{background:var(--l3-soft); color:var(--l3-ink);}
+  .ldot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px;}
+  .ldot.l1{background:var(--l1);}
+  .ldot.l2{background:var(--l2);}
+  .ldot.l3{background:var(--l3);}
   td{padding:11px 8px;vertical-align:middle;}
   td.c-chk{text-align:center;}
   input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer;}
@@ -141,26 +154,27 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>🇺🇸 영어 9권 링크 표</h1>
-    <p>원하는 줄의 <b>복사</b>를 누르면 링크만 복사돼요. 여러 개 체크해서 한 번에 보낼 수도 있어요.</p>
+    <h1>🇺🇸 영어 15권 링크 표</h1>
+    <p>SKY 9권 + 영어를 구하라 999 6권 (1~3호선 · 999개 역)<br>원하는 줄의 <b>복사</b>를 누르면 링크만 복사돼요. 여러 개 체크해서 한 번에 보낼 수도 있어요.</p>
   </header>
 
   <div class="summary">
-    <div class="stat"><b>1권</b><span>SKY 단어장 976 통합</span></div>
-    <div class="stat"><b>2권</b><span>SKY 단어장 고음질 분할</span></div>
-    <div class="stat"><b>6권</b><span>SKY 대입영어 1~6권</span></div>
-    <div class="stat"><b>9권</b><span>전체</span></div>
+    <div class="stat"><b>9권</b><span>SKY (단어장 3 · 대입영어 6)</span></div>
+    <div class="stat"><b>6권</b><span>영어를 구하라 999</span></div>
+    <div class="stat"><b>999역</b><span>1~3호선 전 역</span></div>
+    <div class="stat"><b>15권</b><span>전체</span></div>
   </div>
 
   <div class="actions">
     <button class="btn-main btn-primary" id="btnCopyAll">📋 전체 표·링크 복사</button>
-    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 9개 복사</button>
+    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 15개 복사</button>
   </div>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-cat="all">전체 (9)</button>
+    <button class="tab active" data-cat="all">전체 (15)</button>
     <button class="tab" data-cat="vocab">단어장 (3)</button>
     <button class="tab" data-cat="essay">대입영어 (6)</button>
+    <button class="tab" data-cat="eng999">영어를 구하라 999 (6)</button>
   </div>
 
   <div class="table-card">
@@ -230,11 +244,50 @@
         <td class="c-cnt"><span class="cnt-main">어원·예문</span><span class="cnt-sub">20일 캠프</span></td>
         <td class="c-act"><button type="button" class="btn-copy" data-id="sky6">복사</button></td>
       </tr>
+      <tr class="sec l1" data-sec-cat="eng999"><td colspan="4">🚆 영어를 구하라 999 · 1호선 입문편 (2권 · 1~333번 역)</td></tr>
+      <tr data-id="eng999_1_1" data-cat="eng999">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="eng999_1_1"></td>
+        <td><span class="name"><span class="ldot l1" aria-hidden="true"></span>영어를 구하라 999 · 1-1권</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/english-999-1-1/">…/english-999-1-1/</a></td>
+        <td class="c-cnt"><span class="cnt-main">165역</span><span class="cnt-sub">1호선 입문 · 1~165번 · 33일</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="eng999_1_1">복사</button></td>
+      </tr>
+      <tr data-id="eng999_1_2" data-cat="eng999">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="eng999_1_2"></td>
+        <td><span class="name"><span class="ldot l1" aria-hidden="true"></span>영어를 구하라 999 · 1-2권</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/english-999-1-2/">…/english-999-1-2/</a></td>
+        <td class="c-cnt"><span class="cnt-main">168역</span><span class="cnt-sub">1호선 입문 · 166~333번 · 34일</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="eng999_1_2">복사</button></td>
+      </tr>
+      <tr class="sec l2" data-sec-cat="eng999"><td colspan="4">🚆 영어를 구하라 999 · 2호선 기본편 (2권 · 334~666번 역)</td></tr>
+      <tr data-id="eng999_2_1" data-cat="eng999">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="eng999_2_1"></td>
+        <td><span class="name"><span class="ldot l2" aria-hidden="true"></span>영어를 구하라 999 · 2-1권</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/english-999-2-1/">…/english-999-2-1/</a></td>
+        <td class="c-cnt"><span class="cnt-main">165역</span><span class="cnt-sub">2호선 기본 · 334~498번 · 33일</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="eng999_2_1">복사</button></td>
+      </tr>
+      <tr data-id="eng999_2_2" data-cat="eng999">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="eng999_2_2"></td>
+        <td><span class="name"><span class="ldot l2" aria-hidden="true"></span>영어를 구하라 999 · 2-2권</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/english-999-2-2/">…/english-999-2-2/</a></td>
+        <td class="c-cnt"><span class="cnt-main">168역</span><span class="cnt-sub">2호선 기본 · 499~666번 · 34일</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="eng999_2_2">복사</button></td>
+      </tr>
+      <tr class="sec l3" data-sec-cat="eng999"><td colspan="4">🚆 영어를 구하라 999 · 3호선 핵심편 (2권 · 667~999번 역)</td></tr>
+      <tr data-id="eng999_3_1" data-cat="eng999">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="eng999_3_1"></td>
+        <td><span class="name"><span class="ldot l3" aria-hidden="true"></span>영어를 구하라 999 · 3-1권</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/english-999-3-1/">…/english-999-3-1/</a></td>
+        <td class="c-cnt"><span class="cnt-main">165역</span><span class="cnt-sub">3호선 핵심 · 667~831번 · 33일</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="eng999_3_1">복사</button></td>
+      </tr>
+      <tr data-id="eng999_3_2" data-cat="eng999">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="eng999_3_2"></td>
+        <td><span class="name"><span class="ldot l3" aria-hidden="true"></span>영어를 구하라 999 · 3-2권</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/english-999-3-2/">…/english-999-3-2/</a></td>
+        <td class="c-cnt"><span class="cnt-main">168역</span><span class="cnt-sub">3호선 핵심 · 832~999번 · 34일</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="eng999_3_2">복사</button></td>
+      </tr>
       </tbody>
       <tfoot>
         <tr>
-          <td colspan="2">전체 합계 (영어 9권)</td>
-          <td style="text-align:right">9권</td>
+          <td colspan="2">전체 합계 (영어 15권)</td>
+          <td style="text-align:right">15권</td>
           <td style="text-align:center;color:var(--sub);font-weight:600">무료 웹앱</td>
         </tr>
       </tfoot>
@@ -275,7 +328,16 @@ const ITEMS = [
   {id:"sky3",cat:"essay",name:"SKY 대입영어 3권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-3/"},
   {id:"sky4",cat:"essay",name:"SKY 대입영어 4권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-4/"},
   {id:"sky5",cat:"essay",name:"SKY 대입영어 5권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-5/"},
-  {id:"sky6",cat:"essay",name:"SKY 대입영어 6권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-6/"}
+  {id:"sky6",cat:"essay",name:"SKY 대입영어 6권",official:"20일 캠프",count:"어원·예문",url:"https://edutechwang-ctrl.github.io/vocab-apps/sky-6/"},
+  {sec:"🚆 영어를 구하라 999 · 1호선 입문편 (2권 · 1~333번 역)",secCat:"eng999"},
+  {id:"eng999_1_1",cat:"eng999",name:"영어를 구하라 999 · 1-1권",official:"1호선 입문 · 1~165번 · 33일",count:"165역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-1-1/"},
+  {id:"eng999_1_2",cat:"eng999",name:"영어를 구하라 999 · 1-2권",official:"1호선 입문 · 166~333번 · 34일",count:"168역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-1-2/"},
+  {sec:"🚆 영어를 구하라 999 · 2호선 기본편 (2권 · 334~666번 역)",secCat:"eng999"},
+  {id:"eng999_2_1",cat:"eng999",name:"영어를 구하라 999 · 2-1권",official:"2호선 기본 · 334~498번 · 33일",count:"165역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-2-1/"},
+  {id:"eng999_2_2",cat:"eng999",name:"영어를 구하라 999 · 2-2권",official:"2호선 기본 · 499~666번 · 34일",count:"168역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-2-2/"},
+  {sec:"🚆 영어를 구하라 999 · 3호선 핵심편 (2권 · 667~999번 역)",secCat:"eng999"},
+  {id:"eng999_3_1",cat:"eng999",name:"영어를 구하라 999 · 3-1권",official:"3호선 핵심 · 667~831번 · 33일",count:"165역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-3-1/"},
+  {id:"eng999_3_2",cat:"eng999",name:"영어를 구하라 999 · 3-2권",official:"3호선 핵심 · 832~999번 · 34일",count:"168역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-3-2/"}
 ];
 
 let curCat = "all";
@@ -387,17 +449,19 @@ document.getElementById("btnCopySel").onclick = ()=>{
 
 document.getElementById("btnCopyAll").onclick = ()=>{
   const all = ITEMS.filter(x => !x.sec);
-  const txt = "📚 영어 무료 학습 앱 모음 (총 9권)\n\n"
+  const txt = "📚 영어 무료 학습 앱 모음 (총 15권)\n\n"
     + "[🇺🇸 SKY 단어장 976 · 3권]\n"
     + formatList(all.filter(x=>x.cat==="vocab")) + "\n\n"
     + "[🎓 SKY 대입영어 · 6권]\n"
-    + formatList(all.filter(x=>x.cat==="essay"));
-  copyText(txt, "9권 전체 표·링크 복사됨!", "영어 9권 전체 표·링크");
+    + formatList(all.filter(x=>x.cat==="essay")) + "\n\n"
+    + "[🚆 영어를 구하라 999 · 6권]\n"
+    + formatList(all.filter(x=>x.cat==="eng999"));
+  copyText(txt, "15권 전체 표·링크 복사됨!", "영어 15권 전체 표·링크");
 };
 
 document.getElementById("btnCopyUrls").onclick = ()=>{
   const urls = ITEMS.filter(x => !x.sec).map(x => x.url).join("\n");
-  copyText(urls, "링크 9개 복사됨!", "영어 9권 링크만");
+  copyText(urls, `링크 ${ITEMS.filter(x=>!x.sec).length}개 복사됨!`, "영어 15권 링크만");
 };
 
 document.getElementById("tabs").onclick = (e)=>{
