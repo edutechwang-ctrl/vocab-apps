@@ -1792,11 +1792,13 @@ if(o&&typeof o===_u(476)&&!Array.isArray(o)){for(const k in o){EV.shown[k]=o[k];
 }catch(e){}
 state.evShown=EV.shown;
 EV.lastCount=known.size;
-if(EV.bound)return;
+if(!EV.bound){
 EV.bound=true;
 const root=$(_u(477));
 if(root)root.addEventListener(_u(239),evClick);
 document.addEventListener(_u(213),function(e){if(e.key===_u(478)&&EV.cur)evClose();});
+}
+for(let k=0;k<EV.M.length;k++){const e=EV.M[k];if(EV.lastCount>=e.m&&!EV.shown[e.key])evQueue(e);}
 }
 function evCountChanged(){
 const n=known.size,prev=EV.lastCount;
