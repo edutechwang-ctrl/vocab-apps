@@ -794,7 +794,7 @@ if(lab)lab.textContent=label;else b1 .textContent=label;
 b1 .classList.toggle(_u(192),state.hide);
 }
 }
-const SEQ={on:false,day:1,k:0,ids:[],scope:_u(0),todayMode:_u(1),bankMode:_u(195),gapTimer:0};
+const SEQ={on:false,day:1,k:0,ids:[],scope:_u(0),todayMode:_u(1),bankMode:_u(195),gapTimer:0,lastBankGi:-1};
 const FOLLOW={pause:false};
 function seqPlayText(obj){
 const gi=obj.ids[Math.min(obj.k,obj.ids.length-1)];
@@ -900,6 +900,7 @@ SEQ.k=k;updateSeqUI();
 const gi=SEQ.ids[k];
 followCard(gi,SEQ.scope);
 if(SEQ.scope===_u(186)){
+SEQ.lastBankGi=gi;
 if(SEQ.bankMode===_u(212)){
 TTS.playStageSeq(gi,_u(195),function(){
 if(!SEQ.on||SEQ.k!==k)return;
@@ -960,9 +961,12 @@ const ids=filteredSets();
 if(!ids.length){toast(_u(239));return;}
 seqStopAll();
 FOLLOW.pause=false;
-SEQ.on=true;SEQ.day=0;SEQ.scope=_u(186);SEQ.bankMode=mode;SEQ.ids=ids;SEQ.k=0;
+let start=0;
+const bp=(SEQ.lastBankGi>=0)?ids.indexOf(SEQ.lastBankGi):-1;
+if(bp>=0)start=(bp+1<ids.length)?bp+1:0;
+SEQ.on=true;SEQ.day=0;SEQ.scope=_u(186);SEQ.bankMode=mode;SEQ.ids=ids;SEQ.k=start;
 updateSeqUI();
-seqPlay(0);
+seqPlay(start);
 }
 const AUDIO_SRC={word:{},ex:{},def:{},tip:{}};
 function blobUrlOf(b64){
@@ -1091,6 +1095,7 @@ this.paint();
 toast(_u(256));
 },
 toggleStage(gi,stage,els){
+if(state.tab===_u(186)&&!state.train)SEQ.lastBankGi=gi;
 if(this.gi===gi&&this.stage===stage&&this.el&&!this.seqMode){this.stop();return;}
 seqStopAll();
 this.stop();
