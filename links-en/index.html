@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>영어 21권 링크 표</title>
+<title>영어 22권 링크 표</title>
 <style>
   :root{
     --bg:#F6F7F9; --card:#FFFFFF; --text:#181B20; --sub:#5B6472;
@@ -154,28 +154,30 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>🇺🇸 영어 21권 링크 표</h1>
-    <p>SKY 15권 (단어장 3 · 대입영어 6 · 6시리즈 6) + 영어를 구하라 999 6권 (1~3호선 · 999개 역)<br>원하는 줄의 <b>복사</b>를 누르면 링크만 복사돼요. 여러 개 체크해서 한 번에 보낼 수도 있어요.</p>
+    <h1>🇺🇸 영어 22권 링크 표</h1>
+    <p>SKY 15권 (단어장 3 · 대입영어 6 · 6시리즈 6) + 영어를 구하라 999 6권 (1~3호선 · 999개 역) + 공무원 9급 영어 1권 (실무·다의어·관용구 180선)<br>원하는 줄의 <b>복사</b>를 누르면 링크만 복사돼요. 여러 개 체크해서 한 번에 보낼 수도 있어요.</p>
   </header>
 
   <div class="summary">
     <div class="stat"><b>15권</b><span>SKY (단어장 3 · 대입영어 6 · 6시리즈 6)</span></div>
     <div class="stat"><b>6권</b><span>영어를 구하라 999</span></div>
     <div class="stat"><b>999역</b><span>1~3호선 전 역</span></div>
-    <div class="stat"><b>21권</b><span>전체</span></div>
+    <div class="stat"><b>1권</b><span>공무원 9급 영어</span></div>
+    <div class="stat"><b>22권</b><span>전체</span></div>
   </div>
 
   <div class="actions">
     <button class="btn-main btn-primary" id="btnCopyAll">📋 전체 표·링크 복사</button>
-    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 21개 복사</button>
+    <button class="btn-main btn-secondary" id="btnCopyUrls">🔗 링크만 22개 복사</button>
   </div>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-cat="all">전체 (21)</button>
+    <button class="tab active" data-cat="all">전체 (22)</button>
     <button class="tab" data-cat="vocab">단어장 (3)</button>
     <button class="tab" data-cat="essay">대입영어 (6)</button>
     <button class="tab" data-cat="series">6시리즈 (6)</button>
     <button class="tab" data-cat="eng999">영어를 구하라 999 (6)</button>
+    <button class="tab" data-cat="gongmuwon">공무원 영어 (1)</button>
   </div>
 
   <div class="table-card">
@@ -321,11 +323,18 @@
         <td class="c-cnt"><span class="cnt-main">168역</span><span class="cnt-sub">3호선 핵심 · 832~999번 · 34일</span></td>
         <td class="c-act"><button type="button" class="btn-copy" data-id="eng999_3_2">복사</button></td>
       </tr>
+      <tr class="sec" data-sec-cat="gongmuwon"><td colspan="4">📘 공무원 9급 영어 (1권 · 2025~26 신기조 · 실무·다의어·관용구 180선)</td></tr>
+      <tr data-id="gmw1" data-cat="gongmuwon">
+        <td class="c-chk"><input type="checkbox" class="row-chk" data-id="gmw1"></td>
+        <td><span class="name">공무원 9급 영어 1권</span><a class="url-link" href="https://edutechwang-ctrl.github.io/vocab-apps/gongmuwon-eng-1/">…/gongmuwon-eng-1/</a></td>
+        <td class="c-cnt"><span class="cnt-main">180단어</span><span class="cnt-sub">20일 · 회독 正正 · 신기조</span></td>
+        <td class="c-act"><button type="button" class="btn-copy" data-id="gmw1">복사</button></td>
+      </tr>
       </tbody>
       <tfoot>
         <tr>
-          <td colspan="2">전체 합계 (영어 21권)</td>
-          <td style="text-align:right">21권</td>
+          <td colspan="2">전체 합계 (영어 22권)</td>
+          <td style="text-align:right">22권</td>
           <td style="text-align:center;color:var(--sub);font-weight:600">무료 웹앱</td>
         </tr>
       </tfoot>
@@ -382,7 +391,9 @@ const ITEMS = [
   {id:"eng999_2_2",cat:"eng999",name:"영어를 구하라 999 · 2-2권",official:"2호선 기본 · 499~666번 · 34일",count:"168역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-2-2/"},
   {sec:"🚆 영어를 구하라 999 · 3호선 핵심편 (2권 · 667~999번 역)",secCat:"eng999"},
   {id:"eng999_3_1",cat:"eng999",name:"영어를 구하라 999 · 3-1권",official:"3호선 핵심 · 667~831번 · 33일",count:"165역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-3-1/"},
-  {id:"eng999_3_2",cat:"eng999",name:"영어를 구하라 999 · 3-2권",official:"3호선 핵심 · 832~999번 · 34일",count:"168역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-3-2/"}
+  {id:"eng999_3_2",cat:"eng999",name:"영어를 구하라 999 · 3-2권",official:"3호선 핵심 · 832~999번 · 34일",count:"168역",url:"https://edutechwang-ctrl.github.io/vocab-apps/english-999-3-2/"},
+  {sec:"📘 공무원 9급 영어 (1권 · 2025~26 신기조 · 실무·다의어·관용구 180선)",secCat:"gongmuwon"},
+  {id:"gmw1",cat:"gongmuwon",name:"공무원 9급 영어 1권",official:"20일 · 회독 正正 · 신기조",count:"180단어",url:"https://edutechwang-ctrl.github.io/vocab-apps/gongmuwon-eng-1/"}
 ];
 
 let curCat = "all";
@@ -494,7 +505,7 @@ document.getElementById("btnCopySel").onclick = ()=>{
 
 document.getElementById("btnCopyAll").onclick = ()=>{
   const all = ITEMS.filter(x => !x.sec);
-  const txt = "📚 영어 무료 학습 앱 모음 (총 21권)\n\n"
+  const txt = "📚 영어 무료 학습 앱 모음 (총 22권)\n\n"
     + "[🇺🇸 SKY 단어장 976 · 3권]\n"
     + formatList(all.filter(x=>x.cat==="vocab")) + "\n\n"
     + "[🎓 SKY 대입영어 · 6권]\n"
@@ -502,13 +513,15 @@ document.getElementById("btnCopyAll").onclick = ()=>{
     + "[🎓 SKY 대입영어 6시리즈 (v6.3 최종판) · 6권]\n"
     + formatList(all.filter(x=>x.cat==="series")) + "\n\n"
     + "[🚆 영어를 구하라 999 · 6권]\n"
-    + formatList(all.filter(x=>x.cat==="eng999"));
-  copyText(txt, "21권 전체 표·링크 복사됨!", "영어 21권 전체 표·링크");
+    + formatList(all.filter(x=>x.cat==="eng999")) + "\n\n"
+    + "[📘 공무원 9급 영어 · 1권]\n"
+    + formatList(all.filter(x=>x.cat==="gongmuwon"));
+  copyText(txt, "22권 전체 표·링크 복사됨!", "영어 22권 전체 표·링크");
 };
 
 document.getElementById("btnCopyUrls").onclick = ()=>{
   const urls = ITEMS.filter(x => !x.sec).map(x => x.url).join("\n");
-  copyText(urls, `링크 ${ITEMS.filter(x=>!x.sec).length}개 복사됨!`, "영어 21권 링크만");
+  copyText(urls, `링크 ${ITEMS.filter(x=>!x.sec).length}개 복사됨!`, "영어 22권 링크만");
 };
 
 document.getElementById("tabs").onclick = (e)=>{
