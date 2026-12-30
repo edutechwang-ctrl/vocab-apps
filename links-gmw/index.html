@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>공무원 15권 링크 표</title>
+<title>공무원·한능검 19권 링크 표</title>
 <style>
   :root{
     --bg:#F4F7FD; --card:#FFFFFF; --text:#0F172A; --sub:#475569;
@@ -52,17 +52,17 @@
   .hero .stat b{display:block; font-size:14.5px; font-weight:800; white-space:nowrap; color:#fff;}
   .hero .stat span{display:block; font-size:11px; font-weight:700; color:#fff;}
   .tabs{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:5px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:4px;
     background:var(--tray); border-radius:16px; padding:5px; margin-bottom:12px;
   }
   .tab{
     min-height:52px; border:1px solid transparent; border-radius:12px;
     background:transparent; color:var(--sub); font:inherit; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:2px; padding:6px 3px; min-width:0;
+    gap:2px; padding:6px 2px; min-width:0;
   }
-  .tab b{font-size:13.5px; font-weight:800; letter-spacing:-.2px; white-space:nowrap;}
-  .tab span{font-size:10.5px; font-weight:600; opacity:.95; white-space:nowrap;}
+  .tab b{font-size:clamp(11.5px, 3.25vw, 13.5px); font-weight:800; letter-spacing:-.2px; white-space:nowrap;}
+  .tab span{font-size:clamp(9px, 2.6vw, 10.5px); font-weight:600; opacity:.95; white-space:nowrap;}
   .tab.active{
     background:var(--card); color:var(--ink); border-color:var(--soft-line);
     box-shadow:0 2px 8px rgba(15,23,42,.08);
@@ -155,6 +155,13 @@
   }
   .btn-daily-copy:active{transform:scale(.95);}
   .btn-daily-copy.done{background:#fff; color:#3730A3;}
+  .card.hng-sample{
+    background:var(--soft); border:1px solid var(--soft-line);
+  }
+  .card.hng-sample .num{background:var(--grad); color:#fff; border:0;}
+  .card.hng-sample .chip:not(.ok){background:var(--card);}
+  .card.hng-sample .chip.hi{background:var(--card); color:var(--ink); border:1px solid var(--soft-line);}
+  .card.hng-sample .btn-copy{background:var(--card);}
   .sheet{
     background:var(--card); border:1px solid var(--line); border-radius:18px;
     box-shadow:var(--shadow); padding:15px 14px 13px; margin-bottom:10px;
@@ -239,20 +246,21 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <h1>🏛 공무원 15권 링크 표</h1>
-    <p>2025~26 9급 개편 신기조 · 영어 12권 + 국어 3권<br>누르면 열리고, <b>복사</b>를 누르면 링크만 복사돼요.</p>
+    <h1>🏛 공무원·한능검 19권 링크 표</h1>
+    <p>2025~26 9급 개편 신기조 · 2027 한국사 → 한능검 3급<br>영어 12권 · 국어 3권 · 한능검 4권 = <b>총 19권 · 3,100항목</b> (+ 샘플 1개 · 일일 테스트)<br>누르면 열리고, <b>복사</b>를 누르면 링크만 복사돼요.</p>
     <div class="stats">
-      <div class="stat"><b>15권</b><span>전체</span></div>
+      <div class="stat"><b>19권</b><span>전체</span></div>
       <div class="stat"><b>2,160단어</b><span>영어 12권</span></div>
       <div class="stat"><b>540항목</b><span>국어 3권</span></div>
-      <div class="stat"><b>2,700개</b><span>합계</span></div>
+      <div class="stat"><b>400선</b><span>한능검 4권</span></div>
     </div>
   </header>
 
-  <div class="tabs" id="tabs" role="tablist" aria-label="공무원 15권 구역">
-    <button class="tab active" data-tab="eng" role="tab" aria-selected="true"><b>영어 1~12권</b><span>12권 · 2,160단어</span></button>
-    <button class="tab" data-tab="kor" role="tab" aria-selected="false"><b>국어 1~3권</b><span>3권 · 540항목</span></button>
-    <button class="tab" data-tab="plan" role="tab" aria-selected="false"><b>기획서</b><span>현황 · 설계 · 판매</span></button>
+  <div class="tabs" id="tabs" role="tablist" aria-label="공무원·한능검 19권 구역">
+    <button class="tab active" data-tab="eng" role="tab" aria-selected="true"><b>영어 1~12권</b><span>2,160단어</span></button>
+    <button class="tab" data-tab="kor" role="tab" aria-selected="false"><b>국어 1~3권</b><span>540항목</span></button>
+    <button class="tab" data-tab="hng" role="tab" aria-selected="false"><b>한능검 1~4권</b><span>400선</span></button>
+    <button class="tab" data-tab="plan" role="tab" aria-selected="false"><b>기획서</b><span>현황·설계·판매</span></button>
   </div>
 
   <!-- ===== 영어 1~12권 ===== -->
@@ -547,9 +555,105 @@
     <div class="total"><span>국어 3권 합계</span><span>180항목 × 3 = 540항목</span></div>
   </section>
 
+  <!-- ===== 한능검 1~4권 ===== -->
+  <section class="panel" id="panel-hng" role="tabpanel">
+    <p class="lead"><b>한능검 3급 4권</b> · 각 100선 · 10일 · 퀴즈 120(O/X 100 + 4지선다 20) · 연표 순서 10라운드 · 음성 100클립 · D안</p>
+    <div class="actions">
+      <button class="btn-main btn-primary" id="btnCopyHngAll">📋 전체 표·링크 복사</button>
+      <button class="btn-main btn-secondary" id="btnCopyHngUrls">🔗 링크만 복사</button>
+    </div>
+    <div id="hngCards">
+<article class="card hng-sample" id="hngSampleCard" data-id="hnge0">
+  <div class="card-top">
+    <span class="num">샘플</span>
+    <div style="min-width:0">
+      <h2>📜 한능검 3급 핵심 샘플</h2>
+      <p class="sub">전 시대 대표 10선 맛보기 · 고조선 8조법 ~ 대한제국 고종</p>
+    </div>
+  </div>
+  <div class="chips"><span class="chip ok">🎁 무료 맛보기</span><span class="chip hi">10선</span><span class="chip">4탭 체험</span><span class="chip">퀴즈 10문항</span><span class="chip">음성 10클립</span><span class="chip">0.429 MiB</span></div>
+  <p class="themes"><b>맛보기 구성</b> — 고조선 · 삼국 · 남북국 · 고려 · 조선 · 근현대 대표 10항목 · 연표 순서 게임 3라운드 · 기출 퀴즈(O/X 5 + 4지선다 5)</p>
+  <a class="url" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-sample/">https://edutechwang-ctrl.github.io/vocab-apps/hanneung-sample/</a>
+  <div class="btns">
+    <a class="btn-open" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-sample/">▶ 바로 열기</a>
+    <button type="button" class="btn-copy" data-id="hnge0">🔗 복사</button>
+  </div>
+</article>
+
+<article class="card" data-id="hnge1">
+  <div class="card-top">
+    <span class="num">1권</span>
+    <div style="min-width:0">
+      <h2>한능검 3급 1권</h2>
+      <p class="sub">선사·고조선·삼국·남북국 100선</p>
+    </div>
+  </div>
+  <div class="chips"><span class="chip hi">100선</span><span class="chip">10일</span><span class="chip">퀴즈 120문항</span><span class="chip">연표 10라운드</span><span class="chip">음성 100클립</span><span class="chip">3.590 MiB</span></div>
+  <p class="themes"><b>시대 구분</b> — 선사 · 고조선 · 여러 나라 · 삼국 · 남북국 (약 70만 년 전~926)</p>
+  <a class="url" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-1/">https://edutechwang-ctrl.github.io/vocab-apps/hanneung-1/</a>
+  <div class="btns">
+    <a class="btn-open" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-1/">▶ 바로 열기</a>
+    <button type="button" class="btn-copy" data-id="hnge1">🔗 복사</button>
+  </div>
+</article>
+
+<article class="card" data-id="hnge2">
+  <div class="card-top">
+    <span class="num">2권</span>
+    <div style="min-width:0">
+      <h2>한능검 3급 2권</h2>
+      <p class="sub">고려 시대 100선</p>
+    </div>
+  </div>
+  <div class="chips"><span class="chip hi">100선</span><span class="chip">10일</span><span class="chip">퀴즈 120문항</span><span class="chip">연표 10라운드</span><span class="chip">음성 100클립</span><span class="chip">3.382 MiB</span></div>
+  <p class="themes"><b>시대 구분</b> — 전기 918~1170 · 중기 1170~1270 · 후기 1270~1392</p>
+  <a class="url" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-2/">https://edutechwang-ctrl.github.io/vocab-apps/hanneung-2/</a>
+  <div class="btns">
+    <a class="btn-open" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-2/">▶ 바로 열기</a>
+    <button type="button" class="btn-copy" data-id="hnge2">🔗 복사</button>
+  </div>
+</article>
+
+<article class="card" data-id="hnge3">
+  <div class="card-top">
+    <span class="num">3권</span>
+    <div style="min-width:0">
+      <h2>한능검 3급 3권</h2>
+      <p class="sub">조선 시대 100선</p>
+    </div>
+  </div>
+  <div class="chips"><span class="chip hi">100선</span><span class="chip">10일</span><span class="chip">퀴즈 120문항</span><span class="chip">연표 10라운드</span><span class="chip">음성 100클립</span><span class="chip">3.400 MiB</span></div>
+  <p class="themes"><b>시대 구분</b> — 전기 1392~1592 · 임병 1592~1637 · 후기 1637~1897</p>
+  <a class="url" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-3/">https://edutechwang-ctrl.github.io/vocab-apps/hanneung-3/</a>
+  <div class="btns">
+    <a class="btn-open" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-3/">▶ 바로 열기</a>
+    <button type="button" class="btn-copy" data-id="hnge3">🔗 복사</button>
+  </div>
+</article>
+
+<article class="card" data-id="hnge4">
+  <div class="card-top">
+    <span class="num">4권</span>
+    <div style="min-width:0">
+      <h2>한능검 3급 4권</h2>
+      <p class="sub">근현대사 100선</p>
+    </div>
+  </div>
+  <div class="chips"><span class="chip hi">100선</span><span class="chip">10일</span><span class="chip">퀴즈 120문항</span><span class="chip">연표 10라운드</span><span class="chip">음성 100클립</span><span class="chip">3.739 MiB</span></div>
+  <p class="themes"><b>시대 구분</b> — 개항 1863~1910 · 일제 1910~1945 · 현대 1945~현재</p>
+  <a class="url" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-4/">https://edutechwang-ctrl.github.io/vocab-apps/hanneung-4/</a>
+  <div class="btns">
+    <a class="btn-open" href="https://edutechwang-ctrl.github.io/vocab-apps/hanneung-4/">▶ 바로 열기</a>
+    <button type="button" class="btn-copy" data-id="hnge4">🔗 복사</button>
+  </div>
+</article>
+</div>
+    <div class="total"><span>한능검 4권 합계</span><span>100선 × 4 = 400선 (+ 핵심 샘플 10선)</span></div>
+  </section>
+
   <!-- ===== 기획서 ===== -->
   <section class="panel" id="panel-plan" role="tabpanel">
-    <p class="lead"><b>공무원 시리즈 기획서</b> — 설계 메모(2026-12-29) + 완결 현황(2026-12-30 기준)</p>
+    <p class="lead"><b>공무원·한능검 시리즈 기획서</b> — 설계 메모(2026-12-29) + 완결 현황(2026-12-31 기준)</p>
     <div class="actions" style="grid-template-columns:1fr">
       <button class="btn-main btn-primary" id="btnCopyPlan">📋 기획서 요약 복사</button>
     </div>
@@ -566,9 +670,13 @@
       </div>
       <div class="done-row">
         <span class="pill ok">✅ 완료</span>
-        <div class="txt"><b>전 과목 링크 표</b>영어 33권 · 한국어 6권 · 중국어 25권 링크 표에 공무원 영어·국어가 모두 연결됨</div>
+        <div class="txt"><b>한능검 3급 4권 · 400선 (+ 핵심 샘플 10선)</b>1권 선사~남북국 · 2권 고려 · 3권 조선 · 4권 근현대 · 각 100선 · 10일 · 퀴즈 120(O/X 100 + 4지선다 20) · 연표 순서 10라운드 · 음성 100클립 · D안</div>
       </div>
-      <div class="big-total">합계 15권 · 2,700개 완결!</div>
+      <div class="done-row">
+        <span class="pill ok">✅ 완료</span>
+        <div class="txt"><b>전 과목 링크 표</b>전체 68권(영어 33 · 중국어 25 · 한국어 6 · 한능검 4). 공무원 영어·국어와 한능검 4권이 이 표에 모두 연결됨</div>
+      </div>
+      <div class="big-total">합계 19권 · 3,100항목 완결!</div>
     </div>
 
     <div class="sheet">
@@ -578,6 +686,7 @@
         <li><b>디지털 회독(正正)</b> — <b>0회 → 1~2회 → 3~4회 → 5회+</b> · 1탭 +1 회독 배지 · 색 단계(회색 → 파랑 → 민트 → 금색 마스터) · 누적 회독 필터</li>
         <li><b>O/X 비교표</b>(국어) — 규정 1줄 → 맞는 표기 O / 틀린 표기 X 비교 → 규칙 → 대표 예문 1줄 → 미니 퀴즈 + 회독 표시</li>
         <li><b>1줄 헤더 · 음성·이어듣기 표준</b> — ▶ 오늘 전체 듣기 (9개 연속) · 카톡 보고 복사 · 오늘·누적·카드 훈련·미니 퀴즈 4탭</li>
+        <li><b>2027년 9급 개편</b> — 한국사가 <b>한능검 3급</b>으로 대체 → 한능검 3급 4권(시대순 100선씩 · 400선)으로 대비</li>
         <li><b>경쟁 상품 대비</b> — 당근 판매자 4권 세트 13,000원은 음성 0·예문 0·퀴즈 0 → 우리는 음성·예문·퀴즈·회독·O/X로 차별화</li>
       </ul>
     </div>
@@ -600,11 +709,11 @@
         <li><b>공무원 영어 실전 문법·독해</b> — 문법 개념·문법 오답·독해 지문</li>
         <li><b>생활영어·이메일 특강</b> — 실무 표현 심화</li>
         <li><b>기출 모의고사 / 회독 워크북</b> — 실전 점검용</li>
-        <li><b>한국사 · 행정학 등</b> — 다른 공무원 과목</li>
+        <li><b>행정법총론 · 행정학개론</b> — 남은 공무원 과목</li>
       </ul>
     </div>
 
-    <p class="foot">기준: 설계 메모 gongmuwon_english_blueprint_20261229.md(2026-12-29) · 완결 현황 2026-12-30.</p>
+    <p class="foot">기준: 설계 메모 gongmuwon_english_blueprint_20261229.md(2026-12-29) · 완결 현황 2026-12-31.</p>
   </section>
 
   <div class="back-link"><a href="https://edutechwang-ctrl.github.io/vocab-apps/links/">← 전체 링크 표 모음</a></div>
@@ -647,9 +756,18 @@ const KOR = [
   {id:"gmwk3", no:"3권", title:"공무원 9급 국어 3권", sub:"외래어 표기법 · 로마자 표기 · 실전 함정 180선", themes:"외래어 표기 기본 원칙 · 영어 외래어 단골 어휘 · 기타 언어·인명·지명 · 로마자·한글 맞춤법 함정", macro:"분류: 외래어·원칙 132 · 허용·복수 2 · 함정·예외 46", mb:"6.506", clips:718, slug:"gongmuwon-ko-3"}
 ];
 
+const HNG = [
+  {id:"hnge0", no:"샘플", title:"한능검 3급 핵심 샘플", sub:"전 시대 대표 10선 맛보기", meta:"10선 · 4탭 · 퀴즈 10문항 · 음성 10클립", mb:"0.429", slug:"hanneung-sample"},
+  {id:"hnge1", no:"1권", title:"한능검 3급 1권", sub:"선사·고조선·삼국·남북국 100선", meta:"100선 · 10일 · 퀴즈 120문항 · 음성 100클립", mb:"3.590", slug:"hanneung-1"},
+  {id:"hnge2", no:"2권", title:"한능검 3급 2권", sub:"고려 시대 100선", meta:"100선 · 10일 · 퀴즈 120문항 · 음성 100클립", mb:"3.382", slug:"hanneung-2"},
+  {id:"hnge3", no:"3권", title:"한능검 3급 3권", sub:"조선 시대 100선", meta:"100선 · 10일 · 퀴즈 120문항 · 음성 100클립", mb:"3.400", slug:"hanneung-3"},
+  {id:"hnge4", no:"4권", title:"한능검 3급 4권", sub:"근현대사 100선", meta:"100선 · 10일 · 퀴즈 120문항 · 음성 100클립", mb:"3.739", slug:"hanneung-4"}
+];
+
 const ALL = {};
 ENG.forEach(x => { x.url = BASE + x.slug + "/"; x.kind = "eng"; ALL[x.id] = x; });
 KOR.forEach(x => { x.url = BASE + x.slug + "/"; x.kind = "kor"; ALL[x.id] = x; });
+HNG.forEach(x => { x.url = BASE + x.slug + "/"; x.kind = "hng"; ALL[x.id] = x; });
 
 /* ---------- 복사 ---------- */
 const toastEl = document.getElementById("toast");
@@ -718,6 +836,16 @@ function copyKorAll(){
 function copyKorUrls(){
   copyText(KOR.map(x=>x.url).join("\n"), "링크 3개 복사됨!", "공무원 국어 3권 링크만");
 }
+function hngLine(it){
+  return `• ${it.title} — ${it.sub} (${it.meta} · ${it.mb} MiB)\n  ${it.url}`;
+}
+function copyHngAll(){
+  const txt = "🏛 한능검 3급 4권 (+ 핵심 샘플 10선) — 총 400선 · 10일씩 · 퀴즈 120문항\n\n" + HNG.map(hngLine).join("\n");
+  copyText(txt, "한능검 4권+샘플 전체 표·링크 복사됨!", "한능검 3급 4권 (+ 샘플) 전체 표·링크");
+}
+function copyHngUrls(){
+  copyText(HNG.map(x=>x.url).join("\n"), "링크 5개 복사됨!", "한능검 3급 4권 (+ 샘플) 링크만");
+}
 /* ---------- 일일 테스트 카드: 정적 href를 그대로 읽어 복사 ---------- */
 document.body.addEventListener("click", (e)=>{
   const btn = e.target.closest(".btn-daily-copy");
@@ -734,14 +862,16 @@ document.getElementById("btnCopyEngAll").onclick = copyEngAll;
 document.getElementById("btnCopyEngUrls").onclick = copyEngUrls;
 document.getElementById("btnCopyKorAll").onclick = copyKorAll;
 document.getElementById("btnCopyKorUrls").onclick = copyKorUrls;
+document.getElementById("btnCopyHngAll").onclick = copyHngAll;
+document.getElementById("btnCopyHngUrls").onclick = copyHngUrls;
 
 document.getElementById("btnCopyPlan").onclick = ()=>{
-  const txt = "🏛 공무원 15권 기획서 요약 (2026-12-30)\n"
-    + "✅ 완료: 영어 12권(2,160단어) + 국어 3권(540항목) = 15권 · 2,700개 완결\n"
-    + "• 설계: 2025~26 9급 개편 신기조 · 디지털 회독(0회 → 1~2회 → 3~4회 → 5회+) · O/X 비교표 · 1줄 헤더 · 음성·이어듣기\n"
+  const txt = "🏛 공무원·한능검 19권 기획서 요약 (2026-12-31)\n"
+    + "✅ 완료: 영어 12권(2,160단어) + 국어 3권(540항목) + 한능검 3급 4권(400선, + 샘플 10선) = 19권 · 3,100항목 완결\n"
+    + "• 설계: 2025~26 9급 개편 신기조 · 2027 한국사→한능검 3급 · 디지털 회독(0회 → 1~2회 → 3~4회 → 5회+) · O/X 비교표 · 1줄 헤더 · 음성·이어듣기\n"
     + "• 판매(래피드·크몽 기준, 등록 전): 입문 2,900원 · 주력 3,900원 · 묶음 9,900원~ / 당근은 홍보·나눔 전용\n"
-    + "• 다음 후보(예정·선택 대기): 실전 문법·독해 / 생활영어·이메일 특강 / 기출 모의고사·회독 워크북 / 한국사·행정학";
-  copyText(txt, "기획서 요약 복사됨!", "공무원 15권 기획서 요약");
+    + "• 다음 후보(예정·선택 대기): 실전 문법·독해 / 생활영어·이메일 특강 / 기출 모의고사·회독 워크북 / 행정법총론·행정학개론";
+  copyText(txt, "기획서 요약 복사됨!", "공무원·한능검 19권 기획서 요약");
 };
 
 /* ---------- 탭 ---------- */

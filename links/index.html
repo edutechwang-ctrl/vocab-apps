@@ -24,7 +24,7 @@
   }
   .wrap{max-width:520px;margin:0 auto;}
   h1{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-0.3px;}
-  p.lead{margin:0 0 18px;font-size:14px;color:var(--sub);}
+  p.lead{margin:0 0 18px;font-size:14px;color:var(--sub);word-break:keep-all;}
   .hub{display:flex;flex-direction:column;gap:12px;}
   .hub-card{
     display:flex; align-items:center; gap:14px;
@@ -35,7 +35,7 @@
   .hub-card:active{transform:scale(.98);}
   .hub-card .flag{font-size:40px;line-height:1;flex:0 0 auto;}
   .hub-card .txt{flex:1;min-width:0;}
-  .hub-card strong{display:block;font-size:19px;font-weight:800;letter-spacing:-0.2px;}
+  .hub-card strong{display:block;font-size:19px;font-weight:800;letter-spacing:-0.2px;word-break:keep-all;}
   .hub-card small{display:block;margin-top:4px;font-size:13px;color:var(--sub);}
   .hub-card .arrow{font-size:22px;color:var(--accent);flex:0 0 auto;}
 </style>
@@ -43,7 +43,7 @@
 <body>
 <div class="wrap">
   <h1>📚 학습 앱 링크 표 모음</h1>
-  <p class="lead">중국어 25권 · 영어 33권 · 한국어 6권 · 전체 64권<br>4개 링크 표 (공무원 15권은 영어 12·국어 3에 포함, 별도 모음도 있음)<br>원하는 표를 누르면 열려요.</p>
+  <p class="lead">중국어 25권 · 영어 33권 · 한국어 6권 · 한능검 4권 · <span style="white-space:nowrap">전체 68권</span><br>4개 링크 표 (공무원 15권은 영어 12·국어 3에 포함, <span style="white-space:nowrap">별도 모음도 있음</span>)<br>원하는 표를 누르면 열려요.</p>
   <nav class="hub" aria-label="링크 표 목록">
     <a class="hub-card" href="https://edutechwang-ctrl.github.io/vocab-apps/links-zh/">
       <span class="flag" aria-hidden="true">🇨🇳</span>
@@ -72,8 +72,8 @@
     <a class="hub-card" href="https://edutechwang-ctrl.github.io/vocab-apps/links-gmw/">
       <span class="flag" aria-hidden="true">🏛</span>
       <span class="txt">
-        <strong>공무원 15권 링크 표</strong>
-        <small>영어 12 · 국어 3 · 기획서 (2,700개 완결)</small>
+        <strong>🏛 공무원·한능검 19권 <span style="white-space:nowrap">링크 표</span></strong>
+        <small>영어 12 · 국어 3 · 한능검 4(+샘플) · 기획서 (3,100항목)</small>
       </span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
