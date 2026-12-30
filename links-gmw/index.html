@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>공무원 15권 링크 표</title>
+<style>
+  :root{
+    --bg:#F4F7FD; --card:#FFFFFF; --text:#0F172A; --sub:#475569;
+    --line:#E2E8F4; --ink:#3730A3; --accent:#4338CA; --link:#3730A3;
+    --soft:#EEF2FF; --soft-line:#C7D2FE; --tray:#E8EEF9;
+    --grad:linear-gradient(135deg,#2B66E8,#4338CA);
+    --grad-shadow:0 6px 16px rgba(67,56,202,.28);
+    --ok:#047857; --ok-soft:#ECFDF5; --ok-line:#6EE7B7;
+    --warn:#92400E; --warn-soft:#FFFBEB; --warn-line:#FCD34D;
+    --chip:#F1F5F9; --chip-ink:#334155;
+    --shadow:0 6px 18px rgba(15,23,42,.07);
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#0B1220; --card:#141F36; --text:#F1F5F9; --sub:#A5B4CF;
+      --line:#24365A; --ink:#C7D2FE; --accent:#818CF8; --link:#A5B4FF;
+      --soft:#1E2A55; --soft-line:#3730A3; --tray:#16213A;
+      --grad:linear-gradient(135deg,#2563EB,#4338CA);
+      --grad-shadow:0 6px 16px rgba(0,0,0,.45);
+      --ok:#6EE7B7; --ok-soft:#0B2E24; --ok-line:#047857;
+      --warn:#FCD34D; --warn-soft:#2B2109; --warn-line:#B45309;
+      --chip:#1E2A44; --chip-ink:#CBD5E1;
+      --shadow:0 6px 18px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    background:var(--bg); color:var(--text);
+    padding:14px 13px calc(40px + env(safe-area-inset-bottom));
+    line-height:1.4;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  .hero{
+    background:var(--grad); color:#fff; border-radius:20px;
+    padding:18px 16px 16px; margin-bottom:12px; box-shadow:var(--grad-shadow);
+  }
+  .hero h1{margin:0 0 5px; font-size:22px; font-weight:800; letter-spacing:-.3px; line-height:1.25;}
+  .hero p{margin:0; font-size:13.5px; line-height:1.5; color:#fff;}
+  .hero .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px;}
+  .hero .stat{
+    background:rgba(15,23,42,.20); border:1px solid rgba(255,255,255,.24);
+    border-radius:12px; padding:8px 3px; text-align:center; min-width:0;
+  }
+  .hero .stat b{display:block; font-size:14.5px; font-weight:800; white-space:nowrap; color:#fff;}
+  .hero .stat span{display:block; font-size:11px; font-weight:700; color:#fff;}
+  .tabs{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:5px;
+    background:var(--tray); border-radius:16px; padding:5px; margin-bottom:12px;
+  }
+  .tab{
+    min-height:52px; border:1px solid transparent; border-radius:12px;
+    background:transparent; color:var(--sub); font:inherit; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:2px; padding:6px 3px; min-width:0;
+  }
+  .tab b{font-size:13.5px; font-weight:800; letter-spacing:-.2px; white-space:nowrap;}
+  .tab span{font-size:10.5px; font-weight:600; opacity:.95; white-space:nowrap;}
+  .tab.active{
+    background:var(--card); color:var(--ink); border-color:var(--soft-line);
+    box-shadow:0 2px 8px rgba(15,23,42,.08);
+  }
+  @media(prefers-color-scheme:dark){
+    .tab.active{background:#3730A3; color:#fff; border-color:#3730A3;}
+  }
+  .panel{display:none;}
+  .panel.active{display:block;}
+  .lead{margin:0 2px 10px; font-size:13.5px; color:var(--sub); line-height:1.5; word-break:keep-all;}
+  .lead b{color:var(--text);}
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+  .btn-main{
+    min-height:46px; border:0; border-radius:12px; font:inherit; font-size:14px; font-weight:800;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;
+    transition:transform .08s; padding:0 8px;
+  }
+  .btn-main:active{transform:scale(.97);}
+  .btn-primary{background:var(--grad); color:#fff; box-shadow:var(--grad-shadow);}
+  .btn-secondary{background:var(--card); color:var(--ink); border:1px solid var(--soft-line);}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow); padding:14px; margin-bottom:10px;
+  }
+  .card-top{display:flex; align-items:flex-start; gap:10px;}
+  .num{
+    flex:0 0 auto; min-width:46px; height:46px; padding:0 8px;
+    border-radius:12px; background:var(--soft); border:1px solid var(--soft-line);
+    color:var(--ink); font-size:14px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.2px; line-height:1.3; word-break:keep-all;}
+  .sub{margin:3px 0 0; font-size:13.5px; color:var(--sub); line-height:1.45; word-break:keep-all;}
+  .chips{display:flex; flex-wrap:wrap; gap:5px; margin:10px 0 8px;}
+  .chip{
+    display:inline-block; font-size:12px; font-weight:700; padding:4px 9px;
+    border-radius:999px; background:var(--chip); color:var(--chip-ink); white-space:nowrap;
+  }
+  .chip.hi{background:var(--soft); color:var(--ink); border:1px solid var(--soft-line);}
+  .chip.ok{background:var(--ok-soft); color:var(--ok); border:1px solid var(--ok-line);}
+  .themes{margin:0 0 8px; font-size:12.5px; color:var(--sub); line-height:1.55; word-break:keep-all;}
+  .themes b{color:var(--text); font-weight:700;}
+  .url{
+    display:block; font-size:12px; color:var(--link); text-decoration:none;
+    word-break:break-all; margin-bottom:10px; line-height:1.4;
+  }
+  .btns{display:grid; grid-template-columns:1fr auto; gap:8px; align-items:stretch;}
+  .btn-open{
+    min-height:46px; border-radius:12px; background:var(--grad); color:#fff;
+    font-size:14.5px; font-weight:800; text-decoration:none;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    box-shadow:var(--grad-shadow); transition:transform .08s;
+  }
+  .btn-open:active{transform:scale(.97);}
+  .btn-copy{
+    min-height:46px; padding:0 14px; border-radius:12px;
+    border:1px solid var(--soft-line); background:var(--card); color:var(--ink);
+    font:inherit; font-size:14px; font-weight:800; cursor:pointer; white-space:nowrap;
+    transition:transform .08s;
+  }
+  .btn-copy:active{transform:scale(.95);}
+  .btn-copy.done{background:var(--ok-soft); color:var(--ok); border-color:var(--ok);}
+  .total{
+    margin:12px 0 0; padding:12px 14px; border-radius:14px;
+    background:var(--soft); border:1px solid var(--soft-line);
+    font-size:13.5px; font-weight:800; color:var(--ink);
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  }
+  .sheet{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow); padding:15px 14px 13px; margin-bottom:10px;
+  }
+  .sheet h3{margin:0 0 9px; font-size:16.5px; font-weight:800; letter-spacing:-.2px; display:flex; align-items:center; gap:6px;}
+  .sheet p{margin:0 0 7px; font-size:13.5px; color:var(--sub); line-height:1.55; word-break:keep-all;}
+  .sheet ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px;}
+  .sheet li{
+    font-size:13.5px; line-height:1.55; color:var(--sub); padding-left:17px;
+    position:relative; word-break:keep-all;
+  }
+  .sheet li::before{content:"•"; position:absolute; left:3px; top:0; color:var(--accent); font-weight:800;}
+  .sheet li b, .sheet p b{color:var(--text); font-weight:700;}
+  .done-row{
+    display:flex; gap:9px; align-items:flex-start; padding:9px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .done-row:last-of-type{border-bottom:0; padding-bottom:4px;}
+  .done-row .txt{min-width:0; font-size:13px; color:var(--sub); line-height:1.55; word-break:keep-all;}
+  .done-row .txt b{display:block; font-size:14.5px; color:var(--text); font-weight:800; margin-bottom:1px;}
+  .pill{
+    flex:0 0 auto; font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:999px;
+    white-space:nowrap; line-height:1.3; margin-top:1px;
+  }
+  .pill.ok{background:var(--ok-soft); color:var(--ok); border:1px solid var(--ok-line);}
+  .pill.wait{background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-line);}
+  .pill.plan{background:var(--soft); color:var(--ink); border:1px solid var(--soft-line);}
+  .big-total{
+    background:var(--grad); color:#fff; border-radius:14px; padding:12px 10px;
+    text-align:center; font-size:16.5px; font-weight:800; margin-top:9px;
+    box-shadow:var(--grad-shadow); letter-spacing:-.2px;
+  }
+  .ladder{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:4px 0 9px;}
+  .step{
+    background:var(--soft); border:1px solid var(--soft-line); border-radius:13px;
+    padding:10px 4px; text-align:center; min-width:0;
+  }
+  .step .lv{display:block; font-size:11.5px; font-weight:800; color:var(--ink);}
+  .step b{display:block; font-size:14.5px; font-weight:800; color:var(--text); margin:2px 0 1px; white-space:nowrap;}
+  .step .what{display:block; font-size:11px; color:var(--sub); line-height:1.35; word-break:keep-all;}
+  .note{
+    margin:8px 0 0; padding:9px 11px; border-radius:12px;
+    background:var(--warn-soft); border:1px solid var(--warn-line);
+    font-size:12.5px; line-height:1.55; color:var(--text); word-break:keep-all;
+  }
+  .foot{margin:14px 2px 0; font-size:12px; color:var(--sub); line-height:1.55; word-break:keep-all;}
+  .back-link{margin-top:14px; text-align:center;}
+  .back-link a{
+    display:inline-flex; align-items:center; justify-content:center; min-height:46px;
+    padding:0 18px; border-radius:12px; border:1px solid var(--soft-line);
+    background:var(--card); color:var(--ink); font-size:14px; font-weight:800;
+    text-decoration:none;
+  }
+  .back-link a:active{transform:scale(.97);}
+  .toast{
+    position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(16px);
+    background:#1E1B4B; color:#fff; padding:11px 18px; border-radius:999px;
+    font-size:13.5px; font-weight:700; opacity:0; pointer-events:none;
+    transition:all .2s; z-index:99; white-space:nowrap; max-width:92vw;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .copy-modal{
+    position:fixed; inset:0; background:rgba(2,6,23,.5);
+    display:none; align-items:center; justify-content:center; padding:18px; z-index:120;
+  }
+  .copy-modal.show{display:flex;}
+  .copy-box{
+    width:100%; max-width:480px; background:var(--card); border-radius:16px;
+    padding:16px; border:1px solid var(--line);
+  }
+  .copy-box h3{margin:0 0 6px; font-size:16px;}
+  .copy-box p{margin:0 0 10px; font-size:13px; color:var(--sub);}
+  .copy-box textarea{
+    width:100%; min-height:140px; border:1px solid var(--line); border-radius:10px;
+    padding:10px; font-size:13.5px; color:var(--text); background:var(--bg);
+    font-family:inherit; resize:vertical; -webkit-user-select:text; user-select:text;
+  }
+  .copy-box .row{display:flex; gap:8px; margin-top:10px; justify-content:flex-end;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🏛 공무원 15권 링크 표</h1>
+    <p>2025~26 9급 개편 신기조 · 영어 12권 + 국어 3권<br>누르면 열리고, <b>복사</b>를 누르면 링크만 복사돼요.</p>
+    <div class="stats">
+      <div class="stat"><b>15권</b><span>전체</span></div>
+      <div class="stat"><b>2,160단어</b><span>영어 12권</span></div>
+      <div class="stat"><b>540항목</b><span>국어 3권</span></div>
+      <div class="stat"><b>2,700개</b><span>합계</span></div>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="공무원 15권 구역">
+    <button class="tab active" data-tab="eng" role="tab" aria-selected="true"><b>영어 1~12권</b><span>12권 · 2,160단어</span></button>
+    <button class="tab" data-tab="kor" role="tab" aria-selected="false"><b>국어 1~3권</b><span>3권 · 540항목</span></button>
+    <button class="tab" data-tab="plan" role="tab" aria-selected="false"><b>기획서</b><span>현황 · 설계 · 판매</span></button>
+  </div>
+
+  <!-- ===== 영어 1~12권 ===== -->
+  <section class="panel active" id="panel-eng" role="tabpanel">
+    <p class="lead"><b>공무원 9급 영어 12권</b> · 각 180단어 · 20일 · 퀴즈 160 · 음성 720클립 · 디지털 회독(正正)</p>
+    <div class="actions">
+      <button class="btn-main btn-primary" id="btnCopyEngAll">📋 전체 표·링크 복사</button>
+      <button class="btn-main btn-secondary" id="btnCopyEngUrls">🔗 링크만 복사</button>
+    </div>
+    <div id="engCards"></div>
+    <div class="total"><span>영어 12권 합계</span><span>180단어 × 12 = 2,160단어</span></div>
+  </section>
+
+  <!-- ===== 국어 1~3권 ===== -->
+  <section class="panel" id="panel-kor" role="tabpanel">
+    <p class="lead"><b>공무원 9급 국어 3권</b> · 각 180항목 · 20일 · O/X 비교표 · 퀴즈 160(O/X 4 + 4지선다 4) · D안 + 누적 1안 정리 완료</p>
+    <div class="actions">
+      <button class="btn-main btn-primary" id="btnCopyKorAll">📋 전체 표·링크 복사</button>
+      <button class="btn-main btn-secondary" id="btnCopyKorUrls">🔗 링크만 복사</button>
+    </div>
+    <div id="korCards"></div>
+    <div class="total"><span>국어 3권 합계</span><span>180항목 × 3 = 540항목</span></div>
+  </section>
+
+  <!-- ===== 기획서 ===== -->
+  <section class="panel" id="panel-plan" role="tabpanel">
+    <p class="lead"><b>공무원 시리즈 기획서</b> — 설계 메모(2026-12-29) + 완결 현황(2026-12-30 기준)</p>
+    <div class="actions" style="grid-template-columns:1fr">
+      <button class="btn-main btn-primary" id="btnCopyPlan">📋 기획서 요약 복사</button>
+    </div>
+
+    <div class="sheet">
+      <h3>✅ 완료 현황</h3>
+      <div class="done-row">
+        <span class="pill ok">✅ 완료</span>
+        <div class="txt"><b>영어 12권 · 2,160단어</b>1~12권 · 각 180단어(중복 0) · 20일 · 퀴즈 160 · 음성 720클립 · 회독(正正)</div>
+      </div>
+      <div class="done-row">
+        <span class="pill ok">✅ 완료</span>
+        <div class="txt"><b>국어 3권 · 540항목</b>1권 어문 규정 · 2권 표준어·혼동 어휘 · 3권 외래어·로마자 · 각 180항목 · 20일 · O/X 비교 · 퀴즈 160 · 음성 627 / 722 / 718클립 · D안·1안 정리</div>
+      </div>
+      <div class="done-row">
+        <span class="pill ok">✅ 완료</span>
+        <div class="txt"><b>전 과목 링크 표</b>영어 33권 · 한국어 6권 · 중국어 25권 링크 표에 공무원 영어·국어가 모두 연결됨</div>
+      </div>
+      <div class="big-total">합계 15권 · 2,700개 완결!</div>
+    </div>
+
+    <div class="sheet">
+      <h3>🎯 설계 핵심</h3>
+      <ul>
+        <li><b>2025~2026년 9급 개편 기조</b> — 옛 희귀 단어가 아니라 실무·행정·독해·어법 중심으로 180선씩</li>
+        <li><b>디지털 회독(正正)</b> — <b>0회 → 1~2회 → 3~4회 → 5회+</b> · 1탭 +1 회독 배지 · 색 단계(회색 → 파랑 → 민트 → 금색 마스터) · 누적 회독 필터</li>
+        <li><b>O/X 비교표</b>(국어) — 규정 1줄 → 맞는 표기 O / 틀린 표기 X 비교 → 규칙 → 대표 예문 1줄 → 미니 퀴즈 + 회독 표시</li>
+        <li><b>1줄 헤더 · 음성·이어듣기 표준</b> — ▶ 오늘 전체 듣기 (9개 연속) · 카톡 보고 복사 · 오늘·누적·카드 훈련·미니 퀴즈 4탭</li>
+        <li><b>경쟁 상품 대비</b> — 당근 판매자 4권 세트 13,000원은 음성 0·예문 0·퀴즈 0 → 우리는 음성·예문·퀴즈·회독·O/X로 차별화</li>
+      </ul>
+    </div>
+
+    <div class="sheet">
+      <h3>💰 유료 판매 사다리 <span class="pill wait">등록 전 · 제안</span></h3>
+      <div class="ladder">
+        <div class="step"><span class="lv">입문</span><b>2,900원</b><span class="what">첫 권<br>맛보기</span></div>
+        <div class="step"><span class="lv">주력</span><b>3,900원</b><span class="what">핵심 권<br>단품</span></div>
+        <div class="step"><span class="lv">묶음</span><b>9,900원~</b><span class="what">3권 묶음<br>세트</span></div>
+      </div>
+      <p>판매 채널은 <b>래피드 · 크몽</b> 기준이에요.</p>
+      <div class="note">※ 당근은 디지털 거래·외부 유도 제재 위험이 있어 <b>판매가 아니라 홍보·나눔 전용</b>으로 분리해요.</div>
+    </div>
+
+    <div class="sheet">
+      <h3>🧭 다음 확장 후보 <span class="pill plan">예정 · 선택 대기</span></h3>
+      <p>아직 만들지 않은 후보예요. 고르시면 다음에 만듭니다.</p>
+      <ul>
+        <li><b>공무원 영어 실전 문법·독해</b> — 문법 개념·문법 오답·독해 지문</li>
+        <li><b>생활영어·이메일 특강</b> — 실무 표현 심화</li>
+        <li><b>기출 모의고사 / 회독 워크북</b> — 실전 점검용</li>
+        <li><b>한국사 · 행정학 등</b> — 다른 공무원 과목</li>
+      </ul>
+    </div>
+
+    <p class="foot">기준: 설계 메모 gongmuwon_english_blueprint_20261229.md(2026-12-29) · 완결 현황 2026-12-30.</p>
+  </section>
+
+  <div class="back-link"><a href="https://edutechwang-ctrl.github.io/vocab-apps/links/">← 전체 링크 표 모음</a></div>
+</div>
+
+<div class="copy-modal" id="copyModal">
+  <div class="copy-box">
+    <h3 id="copyTitle">복사할 내용</h3>
+    <p>자동 복사가 안 되면 아래 글자를 <b>길게 눌러 복사</b>하세요.</p>
+    <textarea id="copyArea" readonly></textarea>
+    <div class="row">
+      <button class="btn-main btn-primary" style="padding:0 18px;min-height:44px" id="btnCloseModal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BASE = "https://edutechwang-ctrl.github.io/vocab-apps/";
+
+const ENG = [
+  {id:"gmw1", no:"1권", title:"공무원 9급 영어 1권", sub:"실무·다의어·관용구 180선", themes:"실무 기초 · 행정·문서·회계 · 인사·계약·정책 · 국제·예산·생활", mb:"10.695", clips:720, slug:"gongmuwon-eng-1"},
+  {id:"gmw2", no:"2권", title:"공무원 9급 영어 2권", sub:"공직·행정 어휘 I 180선", themes:"공직 실무 기초 I · 예산·회계·인사 · 법무·계약·감사 · 조직·문서·행정", mb:"9.928", clips:720, slug:"gongmuwon-eng-2"},
+  {id:"gmw3", no:"3권", title:"공무원 9급 영어 3권", sub:"공직·행정 어휘 II 180선", themes:"정책·복지·환경 · 교통·도시·시설 · IT·디지털 행정 · 민원·소통·재난", mb:"9.723", clips:720, slug:"gongmuwon-eng-3"},
+  {id:"gmw4", no:"4권", title:"공무원 9급 영어 4권", sub:"독해 핵심 어휘 I 180선", themes:"논리·주장 · 인과·변화 · 평가·태도 · 사회·경제", mb:"9.595", clips:720, slug:"gongmuwon-eng-4"},
+  {id:"gmw5", no:"5권", title:"공무원 9급 영어 5권", sub:"독해 핵심 어휘 II 180선", themes:"과학·기술 · 문화·예술 · 심리·행동 · 역사·교육·의학", mb:"9.454", clips:720, slug:"gongmuwon-eng-5"},
+  {id:"gmw6", no:"6권", title:"공무원 9급 영어 6권", sub:"동의어·다의어 심화 180선", themes:"동의어 묶음 I · 동의어 묶음 II · 다의어 심화 I · 다의어 심화 II", mb:"9.840", clips:720, slug:"gongmuwon-eng-6"},
+  {id:"gmw7", no:"7권", title:"공무원 9급 영어 7권", sub:"동의어 묶음·다의어 심화 II 180선", themes:"동의어 묶음 III · 동의어 묶음 IV · 다의어 심화 III · 다의어 심화 IV", mb:"9.917", clips:720, slug:"gongmuwon-eng-7"},
+  {id:"gmw8", no:"8권", title:"공무원 9급 영어 8권", sub:"동의어 묶음·다의어 심화 III 180선", themes:"동의어 묶음 V · 동의어 묶음 VI · 다의어 심화 V · 다의어 심화 VI", mb:"9.713", clips:720, slug:"gongmuwon-eng-8"},
+  {id:"gmw9", no:"9권", title:"공무원 9급 영어 9권", sub:"이메일·공문·보고서 실무 표현 180선", themes:"이메일 기본 표현 · 공문·보고서 표현 · 협의·일정·회의 · 보고·평가·마무리", mb:"9.846", clips:720, slug:"gongmuwon-eng-9"},
+  {id:"gmw10", no:"10권", title:"공무원 9급 영어 10권", sub:"핵심 숙어·구동사·전치사구 180선", themes:"핵심 구동사 I · 핵심 구동사 II · 전치사구 I · 전치사구 II", mb:"10.032", clips:720, slug:"gongmuwon-eng-10"},
+  {id:"gmw11", no:"11권", title:"공무원 9급 영어 11권", sub:"혼동어·어법 핵심 I 180선", themes:"유사 철자·혼동어 I · 유사 철자·혼동어 II · 품사·형태 혼동 · 수일치·시제 포인트", mb:"9.407", clips:720, slug:"gongmuwon-eng-11"},
+  {id:"gmw12", no:"12권", title:"공무원 9급 영어 12권", sub:"혼동어·어법 핵심 II 180선", themes:"준동사 포인트 · 관계사·접속사 포인트 · 가정법·조동사 포인트 · 연결어·비교 포인트", mb:"9.395", clips:720, slug:"gongmuwon-eng-12"}
+];
+
+const KOR = [
+  {id:"gmwk1", no:"1권", title:"공무원 9급 국어 1권", sub:"어문 규정 · 한글 맞춤법 · 띄어쓰기 · 준말 180선", themes:"접미사(제19항) · 조사·의존 명사 띄어쓰기 · 보조 용언·허용 복수·단위 명사 · 준말·실전 함정", macro:"분류: 맞춤법·원칙 116 · 허용·복수 21 · 함정·예외 43", mb:"5.459", clips:627, slug:"gongmuwon-ko-1"},
+  {id:"gmwk2", no:"2권", title:"공무원 9급 국어 2권", sub:"표준어 · 복수 표준어 · 혼동 어휘 180선", themes:"비표준어(설렘·며칠·개수) · 복수 표준어(짜장면/자장면 등) · 혼동 어휘 ①·② · 혼동 어휘 ③", macro:"분류: 표준어·원칙 37 · 허용·복수 46 · 함정·예외 97", mb:"7.895", clips:722, slug:"gongmuwon-ko-2"},
+  {id:"gmwk3", no:"3권", title:"공무원 9급 국어 3권", sub:"외래어 표기법 · 로마자 표기 · 실전 함정 180선", themes:"외래어 표기 기본 원칙 · 영어 외래어 단골 어휘 · 기타 언어·인명·지명 · 로마자·한글 맞춤법 함정", macro:"분류: 외래어·원칙 132 · 허용·복수 2 · 함정·예외 46", mb:"6.506", clips:718, slug:"gongmuwon-ko-3"}
+];
+
+const ALL = {};
+ENG.forEach(x => { x.url = BASE + x.slug + "/"; x.kind = "eng"; ALL[x.id] = x; });
+KOR.forEach(x => { x.url = BASE + x.slug + "/"; x.kind = "kor"; ALL[x.id] = x; });
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+function cardHTML(it){
+  const isKor = it.kind === "kor";
+  const unit = isKor ? "180항목" : "180단어";
+  const chips = [
+    `<span class="chip hi">${unit}</span>`,
+    `<span class="chip">20일</span>`
+  ];
+  if(isKor){
+    chips.push('<span class="chip">O/X 비교표</span>');
+    chips.push('<span class="chip">퀴즈 160</span>');
+  } else {
+    chips.push('<span class="chip">퀴즈 160</span>');
+    chips.push('<span class="chip">회독 正正</span>');
+  }
+  chips.push(`<span class="chip">음성 ${it.clips}클립</span>`);
+  chips.push(`<span class="chip">${it.mb} MiB</span>`);
+  if(isKor) chips.push('<span class="chip ok">✅ D안 · 1안 정리 완료</span>');
+  const macro = isKor ? `<p class="themes">${esc(it.macro)}</p>` : "";
+  return `<article class="card" data-id="${it.id}">
+  <div class="card-top">
+    <span class="num">${esc(it.no)}</span>
+    <div style="min-width:0">
+      <h2>${esc(it.title)}</h2>
+      <p class="sub">${esc(it.sub)}</p>
+    </div>
+  </div>
+  <div class="chips">${chips.join("")}</div>
+  <p class="themes"><b>4주 테마</b> — ${esc(it.themes)}</p>
+  ${macro}
+  <a class="url" href="${it.url}">${esc(it.url)}</a>
+  <div class="btns">
+    <a class="btn-open" href="${it.url}">▶ 바로 열기</a>
+    <button type="button" class="btn-copy" data-id="${it.id}">🔗 복사</button>
+  </div>
+</article>`;
+}
+
+document.getElementById("engCards").innerHTML = ENG.map(cardHTML).join("");
+document.getElementById("korCards").innerHTML = KOR.map(cardHTML).join("");
+
+/* ---------- 복사 ---------- */
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 1900);
+}
+function copyText(text, msg, title){
+  let ok = false;
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+  }catch(e){ ok = false; }
+  if(ok){
+    showToast(msg || "복사됐어요!");
+  } else {
+    document.getElementById("copyTitle").textContent = title || "복사할 내용";
+    const area = document.getElementById("copyArea");
+    area.value = text;
+    document.getElementById("copyModal").classList.add("show");
+    setTimeout(()=>{ area.focus(); area.select(); area.setSelectionRange(0, text.length); }, 50);
+  }
+}
+document.getElementById("btnCloseModal").onclick = ()=>document.getElementById("copyModal").classList.remove("show");
+document.getElementById("copyModal").onclick = (e)=>{ if(e.target.id==="copyModal") e.target.classList.remove("show"); };
+
+document.body.addEventListener("click", (e)=>{
+  const btn = e.target.closest(".btn-copy");
+  if(!btn) return;
+  const it = ALL[btn.dataset.id];
+  if(!it) return;
+  copyText(it.url, `${it.title} 링크 복사됨!`, `${it.title} 링크`);
+  btn.classList.add("done");
+  btn.textContent = "완료!";
+  setTimeout(()=>{ btn.classList.remove("done"); btn.textContent = "🔗 복사"; }, 1400);
+});
+
+function listLine(it){
+  const unit = it.kind === "kor" ? "180항목" : "180단어";
+  return `• ${it.title} — ${it.sub} (${unit} · 20일 · 음성 ${it.clips}클립 · ${it.mb} MiB)\n  ${it.url}`;
+}
+function copyEngAll(){
+  const txt = "🏛 공무원 9급 영어 12권 (2025~26 신기조 · 총 2,160단어)\n\n" + ENG.map(listLine).join("\n");
+  copyText(txt, "영어 12권 전체 표·링크 복사됨!", "공무원 영어 12권 전체 표·링크");
+}
+function copyEngUrls(){
+  copyText(ENG.map(x=>x.url).join("\n"), "링크 12개 복사됨!", "공무원 영어 12권 링크만");
+}
+function copyKorAll(){
+  const txt = "🏛 공무원 9급 국어 3권 (총 540항목 · O/X 비교표 · D안·1안 정리)\n\n" + KOR.map(listLine).join("\n");
+  copyText(txt, "국어 3권 전체 표·링크 복사됨!", "공무원 국어 3권 전체 표·링크");
+}
+function copyKorUrls(){
+  copyText(KOR.map(x=>x.url).join("\n"), "링크 3개 복사됨!", "공무원 국어 3권 링크만");
+}
+document.getElementById("btnCopyEngAll").onclick = copyEngAll;
+document.getElementById("btnCopyEngUrls").onclick = copyEngUrls;
+document.getElementById("btnCopyKorAll").onclick = copyKorAll;
+document.getElementById("btnCopyKorUrls").onclick = copyKorUrls;
+
+document.getElementById("btnCopyPlan").onclick = ()=>{
+  const txt = "🏛 공무원 15권 기획서 요약 (2026-12-30)\n"
+    + "✅ 완료: 영어 12권(2,160단어) + 국어 3권(540항목) = 15권 · 2,700개 완결\n"
+    + "• 설계: 2025~26 9급 개편 신기조 · 디지털 회독(0회 → 1~2회 → 3~4회 → 5회+) · O/X 비교표 · 1줄 헤더 · 음성·이어듣기\n"
+    + "• 판매(래피드·크몽 기준, 등록 전): 입문 2,900원 · 주력 3,900원 · 묶음 9,900원~ / 당근은 홍보·나눔 전용\n"
+    + "• 다음 후보(예정·선택 대기): 실전 문법·독해 / 생활영어·이메일 특강 / 기출 모의고사·회독 워크북 / 한국사·행정학";
+  copyText(txt, "기획서 요약 복사됨!", "공무원 15권 기획서 요약");
+};
+
+/* ---------- 탭 ---------- */
+const tabs = Array.from(document.querySelectorAll(".tab"));
+function showTab(key){
+  tabs.forEach(t=>{
+    const on = t.dataset.tab === key;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  document.querySelectorAll(".panel").forEach(p=>{
+    p.classList.toggle("active", p.id === "panel-" + key);
+  });
+  try{ sessionStorage.setItem("gmw_links_tab", key); }catch(e){}
+}
+document.getElementById("tabs").addEventListener("click", (e)=>{
+  const t = e.target.closest(".tab");
+  if(!t) return;
+  showTab(t.dataset.tab);
+});
+(function(){
+  let saved = "eng";
+  try{ saved = sessionStorage.getItem("gmw_links_tab") || "eng"; }catch(e){}
+  if(!document.getElementById("panel-" + saved)) saved = "eng";
+  showTab(saved);
+})();
+</script>
+</body>
+</html>
