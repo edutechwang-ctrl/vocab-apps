@@ -131,6 +131,30 @@
     font-size:13.5px; font-weight:800; color:var(--ink);
     display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
   }
+  .card.daily{
+    background:var(--grad); border:0; color:#fff; box-shadow:var(--grad-shadow);
+    padding:15px 14px 13px; margin-bottom:12px;
+  }
+  .card.daily h2{color:#fff; font-size:18px; letter-spacing:-.3px;}
+  .card.daily .sub{color:#fff; margin-top:4px;}
+  .card.daily .sub .nowrap{white-space:nowrap;}
+  .daily-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;}
+  .btn-daily{
+    min-height:48px; border-radius:12px; background:#fff; color:#3730A3;
+    font-size:15.5px; font-weight:800; text-decoration:none; white-space:nowrap;
+    display:flex; align-items:center; justify-content:center; gap:4px;
+    transition:transform .08s; box-shadow:0 3px 10px rgba(15,23,42,.18);
+  }
+  .btn-daily:active{transform:scale(.97); background:#EEF2FF;}
+  .daily-foot{display:flex; justify-content:center; margin-top:9px;}
+  .btn-daily-copy{
+    min-height:44px; padding:0 16px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.65); background:rgba(255,255,255,.10); color:#fff;
+    font:inherit; font-size:13.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+    transition:transform .08s;
+  }
+  .btn-daily-copy:active{transform:scale(.95);}
+  .btn-daily-copy.done{background:#fff; color:#3730A3;}
   .sheet{
     background:var(--card); border:1px solid var(--line); border-radius:18px;
     box-shadow:var(--shadow); padding:15px 14px 13px; margin-bottom:10px;
@@ -453,6 +477,18 @@
       <button class="btn-main btn-primary" id="btnCopyKorAll">📋 전체 표·링크 복사</button>
       <button class="btn-main btn-secondary" id="btnCopyKorUrls">🔗 링크만 복사</button>
     </div>
+    <!-- ===== 일일 5·10문제 테스트 바로가기 (국어 2권) ===== -->
+    <article class="card daily" id="korDailyCard">
+      <h2>📝 국어 2권 · 일일 5·10문제 테스트</h2>
+      <p class="sub">카톡 전송용 초경량 85.9 KB · 다 풀면 <span class="nowrap">[카톡으로 결과 보내기] 버튼</span></p>
+      <div class="daily-btns">
+        <a class="btn-daily" data-daily="5" href="https://edutechwang-ctrl.github.io/vocab-apps/gmw-ko2-daily/?d=1&amp;n=5">▶ 5문제 열기</a>
+        <a class="btn-daily" data-daily="10" href="https://edutechwang-ctrl.github.io/vocab-apps/gmw-ko2-daily/?d=1&amp;n=10">▶ 10문제 열기</a>
+      </div>
+      <div class="daily-foot">
+        <button type="button" class="btn-daily-copy" data-daily-copy="5">🔗 5문제 링크 복사</button>
+      </div>
+    </article>
     <div id="korCards">
 <article class="card" data-id="gmwk1">
   <div class="card-top">
@@ -682,6 +718,18 @@ function copyKorAll(){
 function copyKorUrls(){
   copyText(KOR.map(x=>x.url).join("\n"), "링크 3개 복사됨!", "공무원 국어 3권 링크만");
 }
+/* ---------- 일일 테스트 카드: 정적 href를 그대로 읽어 복사 ---------- */
+document.body.addEventListener("click", (e)=>{
+  const btn = e.target.closest(".btn-daily-copy");
+  if(!btn) return;
+  const key = btn.dataset.dailyCopy;
+  const a = document.querySelector('.btn-daily[data-daily="' + key + '"]');
+  if(!a) return;
+  copyText(a.getAttribute("href"), key + "문제 링크 복사됨!", "국어 2권 일일 " + key + "문제 링크");
+  btn.classList.add("done");
+  btn.textContent = "✓ 복사됨";
+  setTimeout(()=>{ btn.classList.remove("done"); btn.textContent = "🔗 " + key + "문제 링크 복사"; }, 1400);
+});
 document.getElementById("btnCopyEngAll").onclick = copyEngAll;
 document.getElementById("btnCopyEngUrls").onclick = copyEngUrls;
 document.getElementById("btnCopyKorAll").onclick = copyKorAll;
