@@ -909,7 +909,7 @@ function renderTimeline(){
     return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-era="' + esc(e) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
       + esc(e) + ' <span class="chip-n">' + cnt + '</span></button>';
   }).join('');
-  let shown = 0, h = '';
+  let shown = 0, h = '', ord = 0;
   ERAS.forEach(function(era){
     if(state.era !== '전체' && state.era !== era) return;
     const list = ITEMS.filter(function(it){ return it.era === era; });
@@ -922,7 +922,7 @@ function renderTimeline(){
       const open = !!state.expanded[it.num];
       h += '<div class="tl-wrap' + (open ? ' open' : '') + '">'
         + '<button type="button" class="tl-item" data-tl="' + it.num + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(it.title + ' 자세히 보기') + '">'
-        + '<span class="tl-num">' + it.num + '</span>'
+        + '<span class="tl-num">' + (++ord) + '</span>'
         + '<span class="tl-body">'
         + '<span class="tl-h"><b class="tl-title">' + esc(it.title) + '</b><span class="tag sm ' + tagCls(it.tag) + '">' + esc(it.tag) + '</span></span>'
         + '<span class="tl-sub">' + esc(it.year) + ' · ' + esc(it.keywords.join(' · ')) + '</span>'
