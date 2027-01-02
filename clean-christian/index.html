@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="바른말씀 필터 — 검증한 기독교 유튜브 채널 130곳(설교 70곳 포함)을 모아 보여 주는 무료·비영리 6단계 샘플. AI 제작 여부를 🧑 실제 제작 / 🤝 AI 보조·혼합 / 🤖 전체 AI 생성 / ⏳ 미표기·검토 중 4단계로 투명하게 분류. 설교·육성 찬양·AI 찬양·간증·성경 공부·추천 앱 9개, 찬양 장르(찬송가·CCM·워십·연주·기도) 필터, 최신 영상 목록, ⭐ 내 관심 통합 피드, + 내 채널 추가·양호도 점검, 순서 편집(📌 맨 위 고정·▲▼), 필터링 기준, 성경 공부 6단계 과정, 설교 본문 66권·절기·주제 필터.">
+<meta name="description" content="바른말씀 필터 — 검증한 기독교 유튜브 채널 130곳(설교 70곳 포함)을 모아 보여 주는 무료·비영리 6단계 샘플. AI 제작 여부를 🧑 실제 제작 / 🤝 AI 보조·혼합 / 🤖 전체 AI 생성 / ⏳ 미표기·검토 중 4단계로 투명하게 분류. 설교·육성 찬양·AI 찬양·간증·성경 공부·추천 앱 9개, 찬양 장르(찬송가·CCM·워십·연주·기도) 필터, 최신 영상 목록, ⭐ 내 관심 통합 피드, 검색 결과에서 내 목록에 추가·양호도 점검, 순서 편집(📌 맨 위 고정·▲▼), 필터링 기준, 성경 공부 6단계 과정, 설교 본문 66권·절기·주제 필터.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#163a63">
 <title>바른말씀 필터 · 6단계 (채널 130 · 설교 70 · 4단계 AI 투명 분류 · 최신 영상 · 성경 공부 6과정 · 본문·절기·주제)</title>
@@ -128,7 +128,10 @@ html[data-theme="dark"] .tab[aria-selected="true"]{background:#2c66a8;border-col
 .chip[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-line);color:var(--chip-on-ink)}
 .legend{display:flex;flex-wrap:wrap;gap:.3rem .85rem;font-size:.75rem;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:.8rem;padding:.45rem .7rem;line-height:1.5}
 .legend b{color:var(--text);white-space:nowrap}
-.statusline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .8rem;margin:.75rem 0 .5rem;font-size:.84rem;color:var(--muted);min-height:1.4rem}
+.statusline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .6rem;margin:.75rem 0 .5rem;font-size:.84rem;color:var(--muted);min-height:1.4rem}
+#status{flex:1 1 0%;min-width:0}
+.status-order{flex:0 0 auto;margin-left:auto;display:flex;align-items:center}
+.status-order:empty{display:none}
 .statusline b{color:var(--text)}
 .autostatus{display:block;flex:1 1 100%;font-size:.78rem;line-height:1.45;color:var(--muted)}
 .autostatus b{font-weight:800;color:var(--text2)}
@@ -403,6 +406,11 @@ html[data-theme="dark"] .searchstatus .ss-text b{color:#8fc0ff}
 .tool-mini{display:inline-flex;align-items:center;gap:.2rem;min-height:2.45rem;padding:.3rem .75rem;border-radius:.8rem;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-weight:800;font-size:.84rem;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 .tool-mini:hover{border-color:var(--primary-2)}
 .tool-mini[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-line);color:var(--chip-on-ink)}
+.tool-mini.order-inline{min-height:1.85rem;padding:.15rem .6rem;font-size:.8rem;border-radius:.7rem}
+.searchaddbar{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:.4rem .6rem;flex-wrap:wrap;margin:.1rem 0 .15rem;padding:.5rem .65rem;border:1.5px dashed var(--line);border-radius:.9rem;background:var(--card);text-align:center}
+.searchaddbar .sab-q{margin:0;font-size:.84rem;font-weight:700;color:var(--muted);line-height:1.45}
+.searchaddbar .addbtn{min-height:2.35rem;font-size:.84rem}
+.empty .unreg-links .addbtn{width:100%;min-height:2.7rem;font-size:.86rem;padding:.4rem .65rem;border-radius:.75rem;white-space:normal;word-break:keep-all;line-height:1.4}
 .order-hint{flex:1 1 100%;margin:0;font-size:.78rem;color:var(--muted);line-height:1.5}
 .reorder-bar{display:flex;flex-wrap:wrap;gap:.35rem;border-top:1px dashed var(--line);padding-top:.5rem}
 .re-btn{flex:1 1 auto;min-height:2.65rem;padding:.3rem .5rem;border-radius:.7rem;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-weight:800;font-size:.82rem;cursor:pointer;white-space:nowrap;touch-action:manipulation}
@@ -466,7 +474,6 @@ html[data-theme="dark"] .toast{background:#2c66a8}
         <button type="button" data-region="global" aria-pressed="false">🌍 해외</button>
       </div>
       <button type="button" id="favBtn" class="favbtn" aria-pressed="false" aria-label="내 관심 채널 최신 영상 보기">⭐ 내 관심 <span class="fc" id="favCount">0</span></button>
-      <button type="button" id="addChannelBtn" class="addbtn" aria-haspopup="dialog" aria-controls="addModal">+ 내 채널 추가</button>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="콘텐츠 항목">
       <button type="button" class="tab" role="tab" id="tab-sermon" data-tab="설교" aria-selected="true" aria-controls="panel" tabindex="0"><span class="ico" aria-hidden="true">🎙️</span><span class="tab-label">설교</span></button>
@@ -480,7 +487,7 @@ html[data-theme="dark"] .toast{background:#2c66a8}
   </section>
 
   <div id="panel" role="tabpanel" aria-labelledby="tab-sermon">
-    <div class="statusline"><span id="status" aria-live="polite"></span><span id="autoStatus" class="autostatus"></span></div>
+    <div class="statusline"><span id="status" aria-live="polite"></span><span id="statusOrder" class="status-order"></span><span id="autoStatus" class="autostatus"></span></div>
     <div id="searchStatus" class="searchstatus" hidden aria-live="polite"></div>
     <div id="listTools" class="listtools"></div>
     <section id="myChannelsSection" class="mysec" hidden aria-label="내가 추가한 채널">
@@ -516,7 +523,7 @@ html[data-theme="dark"] .toast{background:#2c66a8}
         <li>공개 채널 페이지·RSS를 직접 열어 확인한 유튜브 채널 <b>130곳</b>(설교 <b>70곳</b> · 육성 찬양 23곳 · AI 찬양 27곳 · 간증 4곳 · 성경 공부 6곳)을 모아 보여 드립니다.</li>
         <li>모든 채널을 <b>🧑 실제 제작 · 🤝 AI 보조·혼합 · 🤖 전체 AI 생성 · ⏳ 미표기·검토 중</b> 4단계로 나누고, 카드마다 <b>제작 근거 보기</b>로 원문 인용과 참고 신호를 보여 드립니다.</li>
         <li>사람이 직접 만든 <b><span data-tab-label="실제 찬양">육성 찬양</span></b>과 AI 관련 <b>AI 찬양</b>을 탭으로 분리하고, AI 찬양 탭에서는 4단계 필터로 골라 볼 수 있습니다.</li>
-        <li><b>+ 내 채널 추가</b>로 우리 교회·채널을 직접 담고(검증 명단·교단 키워드·AI 표기 자동 점검 + 양호도 배지, 이 기기 저장), <b>↕ 순서 편집</b>으로 카드를 <b>📌 맨 위 고정</b>·<b>▲ 위로</b>·<b>▼ 아래로</b> 옮기고 <b>기본 순서로 되돌리기</b>로 복원합니다.</li>
+        <li>검색 결과에서 <b>➕ 내 목록에 추가</b>로 우리 교회·채널을 직접 담고(검증 명단·교단 키워드·AI 표기 자동 점검 + 양호도 배지, 이 기기 저장), <b>↕ 순서 편집</b>으로 카드를 <b>📌 맨 위 고정</b>·<b>▲ 위로</b>·<b>▼ 아래로</b> 옮기고 <b>기본 순서로 되돌리기</b>로 복원합니다.</li>
         <li>검색창은 오른쪽 <b>🔍 돋보기</b> 버튼으로 실행하고, 글자가 길어지면 입력 칸이 자동으로 넓어집니다. 검색하면 탭·칩을 접고 <b>검색 결과를 화면 맨 위</b>에 바로 보여 드립니다.</li>
         <li>채널마다 <b>최신 영상</b>을 유튜브 공개 RSS에서 하루 3번 자동으로 모으고, 제목·설명란의 AI/실제 제작 키워드를 <b>자동 참고 신호</b>로 감지합니다.</li>
         <li>관심 있는 채널을 <b>⭐ 내 관심</b>으로 담아 최신 영상을 날짜순 한 화면에 모아 봅니다.</li>
@@ -535,7 +542,7 @@ html[data-theme="dark"] .toast{background:#2c66a8}
         <li>오디오를 기계적으로 분석해 100% AI 여부를 판별하지 않습니다(자동 스캔은 소개란·설명란·제목 키워드만 봅니다).</li>
         <li>후원·결제·광고·회원가입·개인정보 수집이 없습니다.</li>
         <li>추천 앱과 이 앱은 어떤 후원·제휴 관계도 없습니다. 앱 안의 광고·결제는 해당 앱의 정책을 따릅니다.</li>
-        <li>입력한 검색어·관심 표시·링크·내 채널·순서 설정은 이 기기 안에서만 쓰입니다. + 내 채널 추가로 담은 채널은 자동 점검(명단 대조·키워드) 결과일 뿐, 이 앱이 소속·건전성을 보증하지 않습니다.</li>
+        <li>입력한 검색어·관심 표시·링크·내 채널·순서 설정은 이 기기 안에서만 쓰입니다. 직접 추가한 채널은 자동 점검(명단 대조·키워드) 결과일 뿐, 이 앱이 소속·건전성을 보증하지 않습니다.</li>
       </ul>
     </div>
     <div class="about-box" style="grid-column:1 / -1">
@@ -5961,6 +5968,14 @@ function principleHTML() {
   </article>`;
 }
 
+function searchAddBarHTML() {
+  const raw = state.q.trim().replace(/[<>&"]/g, "").slice(0, 60);
+  if (!raw) return "";
+  return `<div class="searchaddbar" id="searchResultAddBar">
+      <p class="sab-q">찾는 교회가 없나요?</p>
+      <button type="button" id="searchResultAddBtn" class="addbtn" data-add-prefill="1" aria-haspopup="dialog" aria-controls="addModal">➕ “${esc(raw)}” 내 목록에 추가</button>
+    </div>`;
+}
 function emptyHTML() {
   if (isSearching()) {
     const raw = state.q.trim().replace(/[<>&"]/g, "").slice(0, 60);
@@ -5970,10 +5985,11 @@ function emptyHTML() {
       <p><b>검색어와 맞는 채널이 없습니다.</b></p>
       <p>다른 검색어로 찾아보세요. 예: 장로교, CBS, 성경, 찬양, 간증</p>
       <div class="unreg" id="unregBox">
-        <p class="unreg-h">미등록 채널인가요? 유튜브에서 AI 표기·소속 직접 확인하기</p>
+        <p class="unreg-h">미등록 채널인가요? 유튜브에서 직접 찾아보거나, 검색어로 내 목록에 바로 담아 보세요</p>
         <div class="unreg-links">
-          <a class="u1" id="unregChannelSearch" href="${esc(chUrl)}" target="_blank" rel="noopener noreferrer">① 유튜브 채널 검색: “${esc(raw)}” ↗</a>
-          <a class="u2" id="unregAiSearch" href="${esc(aiUrl)}" target="_blank" rel="noopener noreferrer">② “${esc(raw)}” AI OR Suno OR 직접 검색 ↗</a>
+          <a class="u1" id="unregChannelSearch" href="${esc(chUrl)}" target="_blank" rel="noopener noreferrer">“${esc(raw)}” 유튜브에서 찾기 ↗</a>
+          <button type="button" class="addbtn" id="searchEmptyAddBtn" data-add-prefill="1" aria-haspopup="dialog" aria-controls="addModal">➕ “${esc(raw)}” 내 목록에 바로 추가</button>
+          <a class="u2" id="unregAiSearch" href="${esc(aiUrl)}" target="_blank" rel="noopener noreferrer">“${esc(raw)}” AI OR Suno OR 직접 검색 ↗</a>
         </div>
       </div>
       <button type="button" class="btn-ghost" id="resetFilters">검색·필터 모두 풀기</button>
@@ -6179,10 +6195,10 @@ function showAddResult(kind, html) {
   r.className = "result " + kind;
   r.innerHTML = html;
 }
-function openAddChannelModal() {
+function openAddChannelModal(prefill) {
   editingCustomId = null;
   const i = document.getElementById("addInput"), n = document.getElementById("addName"), m = document.getElementById("addMemo");
-  if (i) i.value = ""; if (n) n.value = ""; if (m) m.value = "";
+  if (i) i.value = (typeof prefill === "string" ? prefill : ""); if (n) n.value = ""; if (m) m.value = "";
   const run = document.getElementById("addRun"); if (run) run.textContent = "필터 점검하고 추가하기";
   const ce = document.getElementById("addCancelEdit"); if (ce) ce.hidden = true;
   const r = document.getElementById("addResult"); if (r) { r.hidden = true; r.innerHTML = ""; }
@@ -6368,16 +6384,22 @@ function renderSearchStatus(count) {
 }
 function renderListTools(searching) {
   const el = document.getElementById("listTools");
+  const slot = document.getElementById("statusOrder");
   if (!el) return;
   const isApps = state.tab === "추천 앱";
-  if (searching || state.fav || isApps) { el.hidden = true; el.innerHTML = ""; return; }
+  const hide = searching || state.fav || isApps;
+  if (slot) {
+    slot.innerHTML = hide ? "" : `<button type="button" id="orderEditBtn" class="tool-mini order-inline" aria-pressed="${state.orderEdit ? "true" : "false"}">↕ 순서 편집${state.orderEdit ? " 끄기" : ""}</button>`;
+  }
+  if (hide) { el.hidden = true; el.innerHTML = ""; return; }
   el.hidden = false;
   const has = ORDER.length > 0 || PINNED.length > 0;
-  el.innerHTML = `<button type="button" id="orderEditBtn" class="tool-mini" aria-pressed="${state.orderEdit ? "true" : "false"}">↕ 순서 편집${state.orderEdit ? " 끄기" : ""}</button>` +
-    ((has || state.orderEdit) ? `<button type="button" id="orderResetBtn" class="tool-mini">기본 순서로 되돌리기</button>` : "") +
+  // 6.1: '↕ 순서 편집'은 상태 줄 오른쪽(#statusOrder)에 컴팩트 인라인 배치
+  el.innerHTML = ((has || state.orderEdit) ? `<button type="button" id="orderResetBtn" class="tool-mini">기본 순서로 되돌리기</button>` : "") +
     (state.orderEdit
       ? `<p class="order-hint" id="orderHint">카드의 <b>📌 맨 위 고정</b> · <b>▲ 위로</b> · <b>▼ 아래로</b>로 순서를 바꿉니다. 바꾼 순서는 이 기기(bmf_channel_order · bmf_pinned)에 저장되며, <b>기본 순서로 되돌리기</b>로 언제든 복원합니다.</p>`
       : (has ? `<p class="order-hint" id="orderHint">내가 바꾼 순서가 적용 중입니다${PINNED.length ? " · 📌 고정 " + PINNED.length + "곳" : ""}.</p>` : ""));
+  if (!el.innerHTML) { el.hidden = true; }
 }
 function renderMySection(searching) {
   const sec = document.getElementById("myChannelsSection");
@@ -6412,8 +6434,9 @@ function render() {
     const favChs = CHANNELS.filter((c) => FAV.has(c.id));
     const items = favFeedVideos();
     const customHits = searching ? customMatches() : [];
-    listEl.innerHTML = favFeedHTML() + customHits.map((x) => customCardHTML(x)).join("");
-    renderSearchStatus(favChs.length + customHits.length);
+    const favTotal = favChs.length + customHits.length;
+    listEl.innerHTML = favFeedHTML() + customHits.map((x) => customCardHTML(x)).join("") + ((searching && favTotal > 0) ? searchAddBarHTML() : "");
+    renderSearchStatus(favTotal);
     const parts = [];
     parts.push(`<b>⭐ 내 관심</b> ${favChs.length}곳`);
     parts.push(`${searching ? "검색 결과" : "최신 영상"} <b>${items.length}개</b>`);
@@ -6463,7 +6486,9 @@ function render() {
   if (state.tab === "실제 찬양" && !searching) html.push(humanNoticeHTML());
   if (searching) customHits.forEach((x) => html.push(customCardHTML(x)));
   shownRows.forEach((c) => html.push(cardHTML(c)));
-  if (shownRows.length === 0 && customHits.length === 0) html.push(emptyHTML());
+  const totalHits = shownRows.length + customHits.length;
+  if (totalHits === 0) html.push(emptyHTML());
+  else if (searching) html.push(searchAddBarHTML());
   listEl.innerHTML = html.join("");
   if (isAI && !searching) mountGenreBar();
 
@@ -6643,10 +6668,10 @@ panelEl.addEventListener("click", async (e) => {
     }
     return;
   }
+  const addPre = e.target.closest("[data-add-prefill]");
+  if (addPre) { openAddChannelModal(state.q.trim()); return; }
   if (e.target.closest("#openAddBtn2")) { openAddChannelModal(); return; }
 });
-const addBtnEl = document.getElementById("addChannelBtn");
-if (addBtnEl) addBtnEl.addEventListener("click", openAddChannelModal);
 const addModalEl = document.getElementById("addModal");
 if (addModalEl) {
   addModalEl.addEventListener("click", (e) => {
