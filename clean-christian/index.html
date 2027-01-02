@@ -585,6 +585,43 @@ html[data-theme="dark"] .p-st-global{background:#0f3530;color:#8fe6d8}
 .p-how-d{font-size:.78rem;border-top:1px dashed var(--line);padding-top:.45rem}
 .p-how-d > summary{cursor:pointer;font-size:.78rem;font-weight:800;color:var(--muted);min-height:1.9rem;display:flex;align-items:center;gap:.3rem;line-height:1.4}
 .p-how-d .p-how{border-top:0;padding-top:.25rem}
+
+/* ===== 6.6: 상단 헤더 2행 — ‘채널 검색 ↔ 링크 점검’ 나란히 동적 확장 ===== */
+.searchbar{display:flex;flex-wrap:nowrap;align-items:stretch;gap:14px;column-gap:14px;transition:column-gap .2s ease}
+.searchbar[data-mode="search"],.searchbar[data-mode="link"]{gap:12px;column-gap:12px}
+.searchbar .search-field{flex:1 1 0%;width:auto;min-width:0;max-width:none;padding:0 .3rem 0 .8rem;border:2px solid transparent;border-radius:999px;background:#fff;
+  transition:flex-grow .22s ease,flex-basis .22s ease,padding .22s ease,box-shadow .18s ease}
+.searchbar .search-field input{flex:1 1 auto;width:auto;min-width:0}
+.search-field:focus-within{border-color:#ffd98a;box-shadow:0 0 0 3px #fde047}
+.link-field{flex:1 1 0%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:.15rem;padding:0 .3rem 0 .8rem;background:#eff6ff;border:2px solid #93c5fd;border-radius:999px;color:#1c5aa6;cursor:pointer;
+  transition:flex-grow .22s ease,flex-basis .22s ease,padding .22s ease,box-shadow .18s ease}
+.link-field:hover{border-color:#5b9be6}
+.link-field:focus-within{box-shadow:0 0 0 3px #fde047;border-color:#7fb2f0}
+.lf-label{flex:0 0 auto;font-size:1rem;font-weight:700;line-height:1.2;color:#1c5aa6;white-space:nowrap;pointer-events:none;user-select:none}
+.lf-input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;color:#14212f;font-size:1rem;font-weight:700;padding:.42rem 0;min-height:2.6rem;font-family:inherit;-webkit-appearance:none;appearance:none;display:none}
+.lf-input::placeholder{color:#51637a;font-weight:600;opacity:1}
+.link-field .link-go{width:38px;height:38px;flex:0 0 38px}
+.searchbar[data-mode="search"] .search-field{flex:1 1 0%}
+.searchbar[data-mode="search"] .link-field{flex:0 0 44px;width:44px;min-width:44px;padding:0;justify-content:center}
+.searchbar[data-mode="search"] .link-field .lf-label,
+.searchbar[data-mode="search"] .link-field .lf-input{display:none}
+.searchbar[data-mode="search"] .link-field .link-go{width:100%;height:100%;flex:1 1 auto;border-radius:999px}
+.searchbar[data-mode="link"] .search-field{flex:0 0 44px;width:44px;min-width:44px;padding:0;justify-content:center;cursor:pointer}
+.searchbar[data-mode="link"] .search-field input{display:none}
+.searchbar[data-mode="link"] .search-field .search-go{width:100%;height:100%;flex:1 1 auto;border-radius:999px}
+.searchbar[data-mode="link"] .link-field{flex:1 1 0%;padding:0 .25rem 0 .55rem}
+.searchbar[data-mode="link"] .link-field .lf-label{display:none}
+.searchbar[data-mode="link"] .lf-input{display:block}
+html.big .searchbar[data-mode="link"] .lf-input{font-size:.88rem}
+.searchbar[data-mode="link"] .search-field .search-go:hover{background:#e3edfa}
+html[data-theme="dark"] .link-field{background:#12294a;border-color:#5b9be6;color:#dbeafe}
+html[data-theme="dark"] .link-field:hover{border-color:#8fc0ff}
+html[data-theme="dark"] .lf-label{color:#dbeafe}
+html[data-theme="dark"] .lf-input{color:#f2f8ff}
+html[data-theme="dark"] .lf-input::placeholder{color:#9fc2ea}
+html[data-theme="dark"] .link-field .link-go{color:#dbeafe}
+html[data-theme="dark"] .link-field .link-go:hover{background:#1b3a5f}
+html[data-theme="dark"] .searchbar[data-mode="link"] .search-field .search-go:hover{background:#1b3049}
 </style>
 </head>
 <body>
@@ -604,10 +641,15 @@ html[data-theme="dark"] .p-st-global{background:#0f3530;color:#8fe6d8}
         <button type="button" id="themeBtn" class="tool" aria-pressed="false">🌙 <span id="themeLabel">다크</span></button>
       </div>
     </div>
-    <div class="searchbar">
+    <div class="searchbar" id="searchBar" data-mode="default">
       <div class="search-field" id="searchField">
         <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="채널 검색" aria-controls="list" placeholder="채널 검색">
         <button type="button" id="searchBtn" class="search-go" aria-label="검색 실행" title="검색">🔍</button>
+      </div>
+      <div class="link-field" id="linkField">
+        <span class="lf-label" aria-hidden="true">링크 점검</span>
+        <input id="linkQuick" class="lf-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="유튜브 링크 점검" placeholder="https://youtu.be/...">
+        <button type="button" id="linkQuickRun" class="search-go link-go" aria-label="링크 점검 열기" title="링크 점검">🔎</button>
       </div>
     </div>
   </div>
@@ -7218,10 +7260,7 @@ function applyBig(on) {
   relayoutChips();
 }
 
-/* ===== 칩 (교단·분류 / 찬양 장르) · `전체` 바로 옆 🔎 링크 점검 알약 ===== */
-const CHIP_LINK_HTML = `<button type="button" id="openLinkBtn" class="chip chip-link" aria-haspopup="dialog" aria-controls="linkModal">🔎 링크 점검</button>`;
-const CHIP_LINK_HINT = `<span class="chip-hint">받은 링크가 의심되면</span>`;
-const CHIP_LINK_HINTED = CHIP_LINK_HINT + CHIP_LINK_HTML;
+/* ===== 칩 (교단·분류 / 찬양 장르) — 6.6: 아래 칩 줄의 중복 🔎 링크 점검 알약 제거(상단 헤더로 이동) ===== */
 function chipBtnHTML(kind, key, n, pressed) {
   const cnt = (typeof n === "number") ? `<span class="cn">(${n})</span>` : "";
   const label = esc(key);
@@ -7256,7 +7295,7 @@ function genreChipItems(tab) {
   const pool = genrePool();
   const gs = availableGenres(tab, pool);
   if (state.genre !== "전체" && !gs.includes(state.genre)) state.genre = "전체";
-  const items = [chipBtnHTML("genre", "전체", pool.length, state.genre === "전체"), CHIP_LINK_HTML];
+  const items = [chipBtnHTML("genre", "전체", pool.length, state.genre === "전체")];
   gs.forEach((g) => items.push(chipBtnHTML("genre", g, pool.filter((c) => genreListOf(c).includes(g)).length, state.genre === g)));
   return items;
 }
@@ -7280,13 +7319,13 @@ function appCatItems() {
 }
 function chipItems() {
   const tab = state.tab;
-  if (state.fav) return [CHIP_LINK_HINTED];
-  if (tab === "AI 찬양") return isSearching() ? [CHIP_LINK_HINTED] : [];
+  if (state.fav) return [];
+  if (tab === "AI 찬양") return [];
   if (tab === "추천 앱") return appCatItems();
   if (tab === "실제 찬양") return genreChipItems(tab);
   const list = chipListFor(tab, state.region);
   if (!list.includes(state.chip)) state.chip = "전체";
-  const items = [chipBtnHTML("chip", "전체", undefined, state.chip === "전체"), CHIP_LINK_HTML];
+  const items = [chipBtnHTML("chip", "전체", undefined, state.chip === "전체")];
   list.slice(1).forEach((c) => items.push(chipBtnHTML("chip", c, undefined, state.chip === c)));
   return items;
 }
@@ -8449,32 +8488,10 @@ function refocusMove(id, dir) {
   } catch (e) {}
 }
 
-/* ===== 6단계: 검색창 자동 확장 ===== */
+/* ===== 6.6: 검색 입력칸은 헤더 2행 flex 확장에 맞춰 폭을 자동으로 채움 (6단계 자동 확장 폭 계산 해제) ===== */
 function autoGrowSearch() {
   if (!qEl) return;
-  if (!searchSizer) {
-    searchSizer = document.createElement("span");
-    searchSizer.setAttribute("aria-hidden", "true");
-    searchSizer.className = "search-sizer";
-    document.body.appendChild(searchSizer);
-  }
-  const cs = getComputedStyle(qEl);
-  searchSizer.style.fontFamily = cs.fontFamily;
-  searchSizer.style.fontSize = cs.fontSize;
-  searchSizer.style.fontWeight = cs.fontWeight;
-  searchSizer.style.letterSpacing = cs.letterSpacing;
-  searchSizer.textContent = qEl.value || qEl.getAttribute("placeholder") || "";
-  const textW = searchSizer.getBoundingClientRect().width;
-  searchSizer.textContent = qEl.getAttribute("placeholder") || "";
-  const phW = searchSizer.getBoundingClientRect().width;
-  const bar = document.querySelector(".searchbar");
-  const btn = document.getElementById("searchBtn");
-  const barW = bar ? bar.clientWidth : 340;
-  const btnW = btn ? btn.getBoundingClientRect().width : 40;
-  const maxW = Math.max(80, barW - btnW - 26);
-  const minW = Math.min(maxW, Math.max(78, phW + 16));
-  const w = Math.min(maxW, Math.max(minW, textW + 18));
-  qEl.style.width = Math.round(w) + "px";
+  qEl.style.width = "";
 }
 
 /* ===== 렌더 ===== */
@@ -8756,9 +8773,8 @@ tabsEl.addEventListener("keydown", (e) => {
   }
 });
 
-/* ===== 이벤트: 칩 (교단·분류 / 장르) · 🔎 링크 점검 알약 ===== */
+/* ===== 이벤트: 칩 (교단·분류 / 장르) ===== */
 chipsEl.addEventListener("click", (e) => {
-  if (e.target.closest("#openLinkBtn")) { openModal(linkModal); return; }
   const ac = e.target.closest(".chip[data-appcat]");
   if (ac) {
     clearSearch();
@@ -8781,7 +8797,7 @@ chipsEl.addEventListener("click", (e) => {
   render();
 });
 
-/* ===== 이벤트: 검색 (오른쪽 🔍 버튼·엔터로 실행, 입력 칸 자동 확장, 결과 최상단) ===== */
+/* ===== 이벤트: 검색 (오른쪽 🔍 버튼·엔터로 실행, 결과 최상단) + 6.6 헤더 2행(채널 검색 ↔ 링크 점검) ===== */
 function runSearchNow() {
   state.q = qEl.value;
   autoGrowSearch();
@@ -8790,6 +8806,7 @@ function runSearchNow() {
   else qEl.focus();
 }
 qEl.addEventListener("input", () => {
+  if (hdrMode === "default") setHdrMode("search");
   state.q = qEl.value;
   autoGrowSearch();
   render();
@@ -8797,10 +8814,128 @@ qEl.addEventListener("input", () => {
 });
 qEl.addEventListener("keydown", (e) => {
   if (e.key === "Enter") { e.preventDefault(); runSearchNow(); }
-  else if (e.key === "Escape") { clearSearch(); render(); }
+  else if (e.key === "Escape") { e.preventDefault(); clearSearch(); render(); qEl.blur(); setHdrMode("default"); }
 });
+
+/* ===== 6.6: 상단 헤더 ‘채널 검색 ↔ 링크 점검’ — 기본 반반 / 검색 확장 / 링크 점검 확장 ===== */
+const searchBarEl = document.getElementById("searchBar");
+const searchFieldEl = document.getElementById("searchField");
+const linkFieldEl = document.getElementById("linkField");
+const linkQuickEl = document.getElementById("linkQuick");
+const linkQuickRunEl = document.getElementById("linkQuickRun");
 const searchBtnEl = document.getElementById("searchBtn");
-if (searchBtnEl) searchBtnEl.addEventListener("click", runSearchNow);
+let hdrMode = "default";
+let linkRunPress = false;
+function setHdrMode(mode) {
+  mode = (mode === "search" || mode === "link") ? mode : "default";
+  hdrMode = mode;
+  if (searchBarEl) searchBarEl.setAttribute("data-mode", mode);
+  if (searchBtnEl) {
+    const compact = mode === "link";
+    searchBtnEl.setAttribute("aria-label", compact ? "채널 검색 열기" : "검색 실행");
+    searchBtnEl.setAttribute("title", compact ? "채널 검색" : "검색");
+  }
+  if (linkQuickRunEl) {
+    linkQuickRunEl.setAttribute("aria-label", mode === "link" ? "링크 점검 실행" : "링크 점검 열기");
+    linkQuickRunEl.setAttribute("title", "링크 점검");
+  }
+}
+function openLinkQuickMode() {
+  linkRunPress = false;
+  setHdrMode("link");
+  if (linkQuickEl) {
+    try { linkQuickEl.focus({ preventScroll: true }); } catch (e) { linkQuickEl.focus(); }
+  }
+}
+function openSearchMode() {
+  setHdrMode("search");
+  if (qEl) {
+    try { qEl.focus({ preventScroll: true }); } catch (e) { qEl.focus(); }
+  }
+}
+function runQuickLinkCheck() {
+  const v = (linkQuickEl.value || "").trim();
+  const li = document.getElementById("linkInput");
+  if (li) li.value = v;
+  const lm = document.getElementById("linkModal");
+  openModal(lm);
+  if (v) runLinkCheck();
+  else {
+    const r = document.getElementById("linkResult");
+    if (r) { r.hidden = true; r.innerHTML = ""; }
+  }
+}
+/* 비운 입력칸이 blur/바깥 클릭되면 기본 반반으로 복귀. 다른 칸에 값이 남아 있으면 그 칸 확장 상태를 유지 */
+function collapseHeaderMode() {
+  if (hdrMode === "search") {
+    if ((qEl.value || "").trim()) return;
+    if ((linkQuickEl.value || "").trim()) { setHdrMode("link"); return; }
+    setHdrMode("default");
+  } else if (hdrMode === "link") {
+    if ((linkQuickEl.value || "").trim()) return;
+    if ((qEl.value || "").trim()) { setHdrMode("search"); return; }
+    setHdrMode("default");
+  }
+}
+qEl.addEventListener("focus", () => {
+  if (hdrMode !== "search") setHdrMode("search");
+});
+qEl.addEventListener("blur", () => {
+  setTimeout(() => {
+    if (hdrMode !== "search") return;
+    if (searchFieldEl && searchFieldEl.contains(document.activeElement)) return;
+    if (document.querySelector(".backdrop:not([hidden])")) return;
+    collapseHeaderMode();
+  }, 30);
+});
+if (searchFieldEl) searchFieldEl.addEventListener("click", () => {
+  if (hdrMode === "link") openSearchMode();
+  else if (document.activeElement !== qEl) {
+    try { qEl.focus({ preventScroll: true }); } catch (e) { qEl.focus(); }
+  }
+});
+if (searchBtnEl) searchBtnEl.addEventListener("click", (e) => {
+  if (hdrMode === "link") { e.stopPropagation(); openSearchMode(); return; }
+  runSearchNow();
+});
+if (linkFieldEl) linkFieldEl.addEventListener("click", (e) => {
+  if (e.target.closest("#linkQuickRun")) return;
+  if (hdrMode !== "link") openLinkQuickMode();
+  else if (document.activeElement !== linkQuickEl) {
+    try { linkQuickEl.focus({ preventScroll: true }); } catch (err) { linkQuickEl.focus(); }
+  }
+});
+if (linkQuickRunEl) {
+  linkQuickRunEl.addEventListener("pointerdown", () => { if (hdrMode !== "link") linkRunPress = true; });
+  linkQuickRunEl.addEventListener("click", (e) => {
+    linkRunPress = false;
+    e.stopPropagation();
+    if (hdrMode === "link") { runQuickLinkCheck(); return; }
+    openLinkQuickMode();
+  });
+}
+if (linkQuickEl) {
+  linkQuickEl.addEventListener("focus", () => { if (hdrMode !== "link") setHdrMode("link"); });
+  linkQuickEl.addEventListener("input", () => { if (hdrMode !== "link") setHdrMode("link"); });
+  linkQuickEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); runQuickLinkCheck(); }
+    else if (e.key === "Escape") { e.preventDefault(); linkQuickEl.value = ""; linkQuickEl.blur(); setHdrMode("default"); }
+  });
+  linkQuickEl.addEventListener("blur", () => {
+    setTimeout(() => {
+      if (hdrMode !== "link") return;
+      if (linkRunPress) return;
+      if (linkFieldEl && linkFieldEl.contains(document.activeElement)) return;
+      if (document.querySelector(".backdrop:not([hidden])")) return;
+      collapseHeaderMode();
+    }, 30);
+  });
+}
+document.addEventListener("pointerdown", (e) => {
+  if (!searchBarEl || searchBarEl.contains(e.target)) return;
+  if (hdrMode === "default") return;
+  collapseHeaderMode();
+});
 
 /* ===== 이벤트: 패널 안 새 기능(검색 닫기·순서 편집·내 채널) ===== */
 panelEl.addEventListener("click", async (e) => {
@@ -8912,7 +9047,6 @@ listEl.addEventListener("click", (e) => {
     return;
   }
   if (e.target.closest("#nsMoreBtn")) { NS_SHOWN += NS_STEP; preserveScrollRender(); return; }
-  if (e.target.closest("#openLinkBtn")) { openModal(linkModal); return; }
   const gchip = e.target.closest(".chip[data-genre]");
   if (gchip) {
     clearSearch();
