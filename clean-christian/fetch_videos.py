@@ -4,8 +4,10 @@
 바른말씀 필터 — 최신 영상 수집 스크립트 (YouTube 공개 RSS, API 키 없음)
 
 - Python 표준 라이브러리만 사용 (urllib, xml.etree.ElementTree, json)
-- 등록된 70개 채널의 https://www.youtube.com/feeds/videos.xml?channel_id=<UC...> 를
+- 등록된 130개 채널의 https://www.youtube.com/feeds/videos.xml?channel_id=<UC...> 를
   순차 조회해 채널당 최대 15개 최신 영상을 videos.json 에 저장합니다.
+- RSS(feeds) 가 일시적으로 503 등으로 실패하면 그 채널만 유튜브 채널 '동영상' 페이지 HTML을
+  대체로 읽어 최신 영상을 채웁니다(source: html-fallback, 상대시간 기반 근사 날짜 표시).
 - 영상 설명란에 AI/Suno/Udio 등 AI 자기표기가 있는지 감지해 ai_suspect 로 표시합니다.
 - 4단계 자동 스캔: 각 영상 제목·설명란에서 AI/실제 제작 키워드(suno, udio, ai, 인공지능,
   ai의 도움, ai 보컬, ai 음악, created with ai, ai-generated, 직접 연주, 라이브, 예배 실황 등)를
@@ -24,11 +26,12 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
-# index.html 의 CHANNELS 와 같은 70개 채널 (id, 이름, YouTube 채널 ID)
+# index.html 의 CHANNELS 와 같은 130개 채널 (id, 이름, YouTube 채널 ID)
 CHANNELS = [
     ("onnuri", "온누리교회", "UC-JbwIkZI1f3Bings3VO3Sg"),
     ("sarang", "사랑의교회", "UCceXHeKTEwpcA7MmDvScXNQ"),
@@ -103,10 +106,179 @@ CHANNELS = [
     ("worship_ai", "Worship A.I.", "UCi5fj9aPk2VcEZXuP6UHO5A"),
     ("specialselection", "Special selection of hymns", "UChscOjjRfPVcmeMhBQQZVYw"),
     ("timelesshymns", "Timeless Hymns", "UC7q1gqhC89CEr69B44ihImg"),
+    # --- 6단계: 설교 60곳 추가 (2027-01-02 YouTube 채널 정보 페이지 직접 확인) ---
+    ("myeongseong", "명성교회", "UCnCvSPesoxJJgVtWxHuVEPQ"),
+    ("somang", "소망교회", "UCIItIEnZPjKo0eqvq9qIJAg"),
+    ("youngnak", "영락교회", "UCRCxmthIPRHNXxa07_4jaNg"),
+    ("sooyoungro", "수영로교회", "UCfJqjGzxG09kzLNDkYJJegA"),
+    ("samil", "삼일교회", "UCdUkQwI7Ozo5KnTGMPhzuhw"),
+    ("choonghyun", "충현교회", "UCctXsTmxLVtoGCe6yuMehVw"),
+    ("saemoonan", "새문안교회", "UCM1lj8Gqmiw_aqTKqYNXcSQ"),
+    ("daegujeil", "대구제일교회", "UCg8O_btGQIK-C7xZgmM6u8A"),
+    ("dongshin", "동신교회", "UCkoI24hotsNceF6houQj__Q"),
+    ("jejuyoungnak", "제주영락교회", "UCN00h-iuCithcXb8AxITs3g"),
+    ("hansomang", "한소망교회", "UCCUiwnIMfFpig9Ui0u4y3Rg"),
+    ("dongnaejungang", "동래중앙교회", "UCetdj5X51mI_RLGXd0UQW3w"),
+    ("pungseong", "풍성한교회", "UCSzxIvfnVwcvnytUK7NemfA"),
+    ("oryun", "오륜교회", "UCCATFGVyXoa361VN6lELz3w"),
+    ("saeeden", "새에덴교회", "UCapBxZyEfCAjx0udd3DWsgQ"),
+    ("seongnamjeil", "성남제일교회", "UCMeDaRRVSsnJzbjFN4gNfqg"),
+    ("saeronam", "대전새로남교회", "UCiTVak4zXwou9IDXacjFl7w"),
+    ("daegudongshin", "대구동신교회", "UCuWebi6hqVRFsvb6UmWr9Qg"),
+    ("daeguseongmyeong", "대구성명교회", "UCjXgp4gK0WN75zaDhfXOgdA"),
+    ("bujeon", "부전교회", "UCj4KAzxrIbyPZuBSLdzjoEQ"),
+    ("jeonjuseomun", "전주서문교회", "UCr1nMkVgUEUqFEqei1VvF3Q"),
+    ("ansandongsan", "안산동산교회", "UCFJrKLtMEjhibI6gJav6F3g"),
+    ("segero", "세계로교회", "UCdyL69IH7WHJHOGhtejC8bQ"),
+    ("oncheon", "온천교회", "UC6ySGVEgX_j-WGsHfhgK8EQ"),
+    ("ulsannam", "울산남부교회", "UCmC-2K5RBkfOfxuLw7bHgDA"),
+    ("anyangilsim", "안양일심교회", "UCOSm6GMCn6cHUWrI_NMnJWg"),
+    ("eunhyesemmul", "은혜샘물교회", "UCRB69CTifmGJoZcL6RWKaHg"),
+    ("saemmul", "샘물교회", "UCZXCfvbM7C0WYqdovGMg5Xg"),
+    ("jinhae", "진해드림교회", "UCv5AjWWZOQb0gmnNVf9Qv8g"),
+    ("soongshin", "숭신교회", "UC7xGYPwsiujG1kJlUYslAaA"),
+    ("eungok", "은곡교회", "UCXqhBHxis-hT7XCl1RWwStw"),
+    ("daerim", "대림장로교회", "UCBeizurb4hkZ82USXzXD3ZA"),
+    ("saesaem", "새샘교회", "UCtkcO6T6C6E2w_POQ0UqQiA"),
+    ("jeongdong", "정동제일교회", "UC9jzYT9SrrNwVOBqsPfKqYw"),
+    ("naeri", "내리교회", "UCEHLHJ91LIAgAmxp2b8EVnw"),
+    ("gsmch", "선한목자교회", "UCjXMsndMsc538jppd4zqnCg"),
+    ("immanuel", "기독교대한감리회 임마누엘교회", "UC8XsX2FEj61FL20MlTDjV8g"),
+    ("kmchq", "기독교대한감리회 본부", "UCnCnOn2Lihq9PCF2BqB9Tog"),
+    ("fggn", "순복음강남교회", "UCknJsyw7oW7j3xco2hIkSgw"),
+    ("fgbd", "여의도순복음분당교회", "UCSqJs1BACYJs7oyiLxOu8SQ"),
+    ("fgdc", "순복음대구교회", "UCWc2bf2SabfFF9UelS03gTQ"),
+    ("fggwangju", "광주순복음교회", "UC_E4t3o1-W9pjtinYhIfK3A"),
+    ("seoulsg", "서울성결교회", "UC51A8N_ma6BpLhGFEllhAPw"),
+    ("ahyun", "아현성결교회", "UC8Ocm22qdmr_7n1XWvGpQAQ"),
+    ("seouljeilsg", "서울제일성결교회", "UC9Cgz6g3LILuCKZYhr70BOw"),
+    ("gwangjujeilsg", "광주제일교회", "UCaehqzSQB0qgIv1tb7d_s1Q"),
+    ("ulsanjeilsg", "울산제일성결교회", "UCpqP-UCM2s5wBFso8Athi3g"),
+    ("kehc", "기독교대한성결교회 총회본부", "UC4QS9PLkmDuF2kD3PAnJLvw"),
+    ("seonggyeoltv", "성결TV 예수교대한성결교회", "UCQbdtg1BYYpTfypCvvOeAEg"),
+    ("yeomgwang", "예수교대한성결교회 염광교회", "UCAe_HMozDuiwRjKy31U4cgA"),
+    ("wonju", "원주침례교회", "UCMXGpmuKXu8hSyCtudle2aA"),
+    ("banseok", "대전반석침례교회", "UCPW8BF7ub-1BtxPU11MrtYw"),
+    ("seoulbap", "서울침례교회", "UCgXJmlu2LWSP8oeGWVMEjLw"),
+    ("busanbap", "기독교한국침례회 부산교회", "UCEokLLpJyWyQmahem50qoOA"),
+    ("salvation", "구세군서울제일교회", "UCJ7QzSNSN3GuupB0Za3Xhgw"),
+    ("anglican", "대한성공회 서울주교좌성당", "UCN0jjLjtmHMQan6jHDEf1yw"),
+    ("luther", "중앙루터교회", "UCfcJaftnme7lJE8bHvOlvHw"),
+    ("yncla", "LA 영락교회", "UC-7TPIee1r0cotOPTM5LCYA"),
+    ("torontoyn", "토론토영락교회", "UChHYs_H_lWNlQNexf_m3YFQ"),
+    ("bsbc", "남가주 새누리교회", "UCcNAi0Cztgxw3fWgbfTdwrw"),
 ]
 
 RSS_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
 MAX_VIDEOS = 15
+VIDEOS_PAGE_URL = "https://www.youtube.com/channel/{cid}/videos"
+REL_RE = re.compile(r"(\d+)\s*(초|분|시간|일|주|개월|년)\s*전")
+REL_UNIT_SEC = {"초": 1, "분": 60, "시간": 3600, "일": 86400, "주": 7 * 86400, "개월": 30 * 86400, "년": 365 * 86400}
+
+
+def _find_all(o, key, out):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == key:
+                out.append(v)
+            _find_all(v, key, out)
+    elif isinstance(o, list):
+        for v in o:
+            _find_all(v, key, out)
+
+
+def _approx_iso_from_relative(text, now=None):
+    """'3일 전' 같은 상대 시간을 UTC ISO 로 근사 변환 (HTML 대체 수집 전용)."""
+    m = REL_RE.search(text or "")
+    if not m:
+        return ""
+    n = int(m.group(1))
+    unit = m.group(2)
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    t = now - datetime.timedelta(seconds=n * REL_UNIT_SEC[unit])
+    return t.strftime("%Y-%m-%dT%H:%M:%S+00:00")
+
+
+def fetch_feed_html(channel_id, timeout=20):
+    """RSS 장애 시 대체: 채널 동영상 페이지 HTML(ytInitialData)에서 최신 영상을 읽습니다."""
+    url = VIDEOS_PAGE_URL.format(cid=channel_id)
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        html = res.read().decode("utf-8", errors="replace")
+    mt = re.search(r'<meta property="og:title" content="([^"]*)"', html)
+    feed_title = unicodedata.normalize("NFC", mt.group(1)) if mt else ""
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", html, re.S)
+    if not m:
+        raise ValueError("ytInitialData 없음")
+    data = json.loads(m.group(1))
+    lockups = []
+    _find_all(data, "lockupViewModel", lockups)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    videos = []
+    for lk in lockups:
+        vid = lk.get("contentId") or ""
+        if not vid or len(vid) != 11:
+            continue
+        md = ((lk.get("metadata") or {}).get("lockupMetadataViewModel") or {})
+        title = unicodedata.normalize("NFC", ((md.get("title") or {}).get("content") or "").strip())
+        rel = ""
+        for row in (((md.get("metadata") or {}).get("contentMetadataViewModel") or {}).get("metadataRows") or []):
+            for part in (row.get("metadataParts") or []):
+                tx = ((part.get("text") or {}).get("content") or "")
+                if REL_RE.search(tx):
+                    rel = tx
+        thumb = "https://i.ytimg.com/vi/{}/hqdefault.jpg".format(vid)
+        videos.append({
+            "id": vid,
+            "title": title,
+            "published": _approx_iso_from_relative(rel, now),
+            "thumb": thumb,
+            "url": "https://www.youtube.com/watch?v={}".format(vid),
+            "ai_suspect": False,
+            "ai_hits": [],
+            "date_from": "relative-html",
+        })
+        if len(videos) >= MAX_VIDEOS:
+            break
+    if not videos:
+        # 짧은 영상(Shorts)만 있는 채널: shortsLockupViewModel 대체
+        shorts = []
+        _find_all(data, "shortsLockupViewModel", shorts)
+        for sh in shorts[:MAX_VIDEOS]:
+            vid = (((sh.get("onTap") or {}).get("innertubeCommand") or {}).get("reelWatchEndpoint") or {}).get("videoId") or ""
+            if not vid:
+                continue
+            acc = unicodedata.normalize("NFC", sh.get("accessibilityText") or "")
+            title = acc.split(",")[0].strip() if acc else ""
+            videos.append({
+                "id": vid, "title": title, "published": "",
+                "thumb": "https://i.ytimg.com/vi/{}/hqdefault.jpg".format(vid),
+                "url": "https://www.youtube.com/shorts/{}".format(vid),
+                "ai_suspect": False, "ai_hits": [], "date_from": "shorts-html",
+            })
+    if not videos:
+        # 구형 레이아웃(videoRenderer) 대체
+        vrs = []
+        _find_all(data, "videoRenderer", vrs)
+        for vr in vrs[:MAX_VIDEOS]:
+            vid = vr.get("videoId") or ""
+            if not vid:
+                continue
+            title = unicodedata.normalize("NFC", "".join(r.get("text", "") for r in ((vr.get("title") or {}).get("runs") or [])))
+            rel = ((vr.get("publishedTimeText") or {}).get("simpleText") or "")
+            videos.append({
+                "id": vid, "title": title,
+                "published": _approx_iso_from_relative(rel, now),
+                "thumb": "https://i.ytimg.com/vi/{}/hqdefault.jpg".format(vid),
+                "url": "https://www.youtube.com/watch?v={}".format(vid),
+                "ai_suspect": False, "ai_hits": [], "date_from": "relative-html",
+            })
+    return feed_title, videos
+
 KST = datetime.timezone(datetime.timedelta(hours=9))
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -209,6 +381,23 @@ def fetch_feed(channel_id, timeout=20):
         return res.read()
 
 
+def fetch_feed_retry(channel_id, timeout=20, retries=1, retry_delay=1.0):
+    """RSS 일시 503(속도 제한) 대응: 실패 시 retry_delay 초 쉬고 다시 시도합니다."""
+    last = None
+    for attempt in range(max(1, retries)):
+        try:
+            return fetch_feed(channel_id, timeout=timeout)
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+        except Exception as e:  # noqa: BLE001
+            last = e
+        if attempt < retries - 1:
+            time.sleep(retry_delay)
+    raise last
+
+
 def parse_feed(raw, limit=MAX_VIDEOS):
     root = ET.fromstring(raw)
     feed_title = (root.findtext("atom:title", default="", namespaces=NS) or "").strip()
@@ -274,6 +463,8 @@ def main():
     ap.add_argument("--delay", type=float, default=0.35, help="채널 사이 대기(초)")
     ap.add_argument("--timeout", type=float, default=20.0)
     ap.add_argument("--only", default="", help="쉼표로 구분한 채널 id 만 조회(디버그용)")
+    ap.add_argument("--rss-retries", type=int, default=2, help="RSS 503(속도 제한) 시 재시도 횟수")
+    ap.add_argument("--rss-retry-delay", type=float, default=1.0, help="RSS 재시도 사이 대기(초)")
     args = ap.parse_args()
 
     old = load_existing(args.out)
@@ -285,6 +476,7 @@ def main():
     ok_count = 0
     total_videos = 0
     total_signals = 0
+    fallback_count = 0
 
     for idx, (cid_key, name, uid) in enumerate(CHANNELS):
         if only and cid_key not in only:
@@ -301,7 +493,7 @@ def main():
             "videos": [],
         }
         try:
-            raw = fetch_feed(uid, timeout=args.timeout)
+            raw = fetch_feed_retry(uid, timeout=args.timeout, retries=args.rss_retries, retry_delay=args.rss_retry_delay)
             feed_title, videos = parse_feed(raw)
             if not videos:
                 raise ValueError("RSS 응답에 영상이 없습니다")
@@ -315,10 +507,35 @@ def main():
             ok_count += 1
             total_videos += len(videos)
             total_signals += len(signals)
-        except Exception as e:  # noqa: BLE001 - 어떤 실패든 기록하고 계속
+        except Exception as e:  # noqa: BLE001 - RSS 실패 시: 기존 정상 데이터가 있으면 유지, 없으면 HTML 대체 수집
             msg = "{}: {}".format(type(e).__name__, str(e)[:160])
-            entry["error"] = msg
             prev = old_channels.get(cid_key)
+            has_good_prev = bool(prev and prev.get("videos") and prev.get("source") != "html-fallback")
+            rescued = False
+            if not has_good_prev:
+                try:
+                    feed_title, videos = fetch_feed_html(uid, timeout=args.timeout)
+                    if videos:
+                        signals = detect_signals(videos)
+                        entry["ok"] = True
+                        entry["feed_title"] = feed_title
+                        entry["ai_signals"] = signals
+                        entry["videos"] = videos
+                        entry["source"] = "html-fallback"
+                        entry["rss_error"] = msg
+                        ok_count += 1
+                        total_videos += len(videos)
+                        total_signals += len(signals)
+                        fallback_count += 1
+                        rescued = True
+                except Exception as e2:  # noqa: BLE001
+                    msg = "RSS {} / HTML {}: {}".format(msg, type(e2).__name__, str(e2)[:120])
+            if rescued:
+                channels[cid_key] = entry
+                if idx < len(CHANNELS) - 1 and not only:
+                    time.sleep(args.delay)
+                continue
+            entry["error"] = msg
             if prev and prev.get("videos"):
                 # 실패한 채널은 기존 데이터를 유지하고 표시만 남깁니다.
                 entry["videos"] = prev["videos"]
@@ -326,16 +543,25 @@ def main():
                 entry["stale"] = True
                 entry["last_ok_kst"] = prev.get("fetched_at_kst", "")
                 entry["name"] = prev.get("name", name)
+                if prev.get("source"):
+                    entry["source"] = prev.get("source")
             failed.append({"id": cid_key, "name": name, "channel_id": uid, "error": msg})
         channels[cid_key] = entry
         if idx < len(CHANNELS) - 1 and not only:
             time.sleep(args.delay)
 
     if only:
-        # 부분 갱신: 기존 요약 값 유지
+        # 부분 갱신: 요약 값도 channels 기준으로 다시 계산
         data = dict(old)
         data["channels"] = channels
         data["updated_at_kst"] = now_kst()
+        data["channel_count"] = len(CHANNELS)
+        data["ok_count"] = sum(1 for v in channels.values() if v.get("ok"))
+        data["video_count"] = sum(len(v.get("videos") or []) for v in channels.values())
+        data["signal_count"] = sum(len(v.get("ai_signals") or []) for v in channels.values())
+        data["html_fallback_count"] = sum(1 for v in channels.values() if v.get("ok") and v.get("source") == "html-fallback")
+        data["failed"] = [{"id": k, "name": v.get("name", ""), "channel_id": v.get("channel_id", ""), "error": v.get("error", "")}
+                          for k, v in channels.items() if not v.get("ok")]
     else:
         data = {
             "updated_at_kst": now_kst(),
@@ -346,13 +572,14 @@ def main():
             "ok_count": ok_count,
             "video_count": total_videos,
             "signal_count": total_signals,
+            "html_fallback_count": fallback_count,
             "failed": failed,
             "channels": channels,
         }
     save_atomic(args.out, data)
     print(
-        "[fetch_videos] {} 저장 · 성공 {}/{}채널 · 영상 {}개 · 자동 감지 신호 {}건 · 실패 {}개".format(
-            args.out, ok_count, len(CHANNELS) if not only else len(only), total_videos, total_signals, len(failed)
+        "[fetch_videos] {} 저장 · 성공 {}/{}채널 · 영상 {}개 · 자동 감지 신호 {}건 · 실패 {}개 · HTML대체 {}개".format(
+            args.out, ok_count, len(CHANNELS) if not only else len(only), total_videos, total_signals, len(failed), fallback_count
         )
     )
     for f in failed:
