@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="바른말씀 필터 — 검증한 기독교 유튜브 채널 130곳(설교 70곳 포함)을 모아 보여 주는 무료·비영리 6단계 샘플. AI 제작 여부를 🧑 실제 제작 / 🤝 AI 보조·혼합 / 🤖 전체 AI 생성 / ⏳ 미표기·검토 중 4단계로 투명하게 분류. 설교·육성 찬양·AI 찬양·간증·성경 공부·추천 앱 19곳(분류 칩), 찬양 장르(찬송가·CCM·워십·연주·기도) 필터, 최신 영상 목록, ⭐ 내 관심 통합 피드, 검색 결과에서 내 목록에 추가·양호도 점검, 순서 편집(📌 맨 위 고정·▲▼), 필터링 기준, 성경 공부 6단계 과정, 설교 본문 66권·절기·주제 필터.">
+<meta name="description" content="바른말씀 필터 — 검증한 기독교 유튜브 채널 130곳(설교 70곳 포함)을 모아 보여 주는 무료·비영리 6단계 샘플. AI 제작 여부를 🧑 실제 제작 / 🤝 AI 보조·혼합 / 🤖 전체 AI 생성 / ⏳ 미표기·검토 중 4단계로 투명하게 분류. 설교·육성 찬양·AI 찬양·간증·성경 공부·추천 앱 19곳(분류 칩), 찬양 장르(찬송가·CCM·워십·연주·기도) 필터, 최신 영상 목록, ⭐ 내 관심 통합 피드, 검색 결과에서 내 목록에 추가·양호도 점검, 순서 편집(📌 맨 위 고정·▲▼), 필터링 기준, 성경 공부 6단계 과정, 권별 강해설교 시리즈(핵심 10권·실제 재생목록 20개·진도 저장), 설교 본문 66권·절기·주제 필터.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#163a63">
 <title>바른말씀 필터 · 6단계 (채널 130 · 설교 70 · 4단계 AI 투명 분류 · 최신 영상 · 성경 공부 6과정 · 본문·절기·주제)</title>
@@ -441,6 +441,53 @@ html[data-theme="dark"] .badge.grade-basic{background:#3a2f0a;color:#ffdf7a}
 .my-item .btn-line{min-height:2.3rem;padding:.25rem .55rem;font-size:.78rem;flex:0 0 auto}
 .toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:300;background:#163a63;color:#fff;font-weight:800;font-size:.88rem;padding:.6rem 1rem;border-radius:.8rem;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 2rem);text-align:center;line-height:1.45}
 html[data-theme="dark"] .toast{background:#2c66a8}
+
+/* ===== 6.3: 권별 강해설교 시리즈 책장 (핵심 10권) ===== */
+.expo-shelf{gap:.55rem}
+.expo-progress{margin:0;display:block;font-size:.88rem;font-weight:800;background:var(--primary-soft);color:var(--chip-on-ink);border-radius:.75rem;padding:.45rem .7rem;line-height:1.5}
+.expo-progress b{font-weight:900}
+.expo-progress .ep-sub{font-weight:800;opacity:.85}
+.expo-shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:start}
+.expo-col{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.expo-col-h{margin:0;font-size:.86rem;font-weight:900;color:var(--text);line-height:1.35}
+.expo-book-list{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.expo-book{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.06rem;width:100%;min-height:2.95rem;border:1.5px solid var(--line);background:var(--bg);border-radius:.75rem;padding:.34rem .6rem;cursor:pointer;text-align:left;color:var(--text);min-width:0;line-height:1.25}
+.expo-book:hover{border-color:var(--primary-2)}
+.expo-book .eb-n{font-weight:900;font-size:1rem;word-break:keep-all}
+.expo-book .eb-c{font-size:.7rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.expo-book[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-line);color:var(--chip-on-ink)}
+.expo-book[aria-pressed="true"] .eb-c{color:var(--chip-on-ink)}
+.expo-cur-head{font-size:1rem}
+.expo-series{background:var(--card);border:1.5px solid var(--line);border-radius:1rem;padding:.8rem .85rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.expo-series .ava{font-size:.98rem}
+.expo-series h3{word-break:keep-all}
+.badge.expo-btag{background:var(--primary-soft);color:var(--chip-on-ink)}
+.badge.expo-denom{background:var(--human-bg);color:var(--human-ink)}
+.badge.expo-count{background:var(--ok-bg);color:var(--ok-ink)}
+.expo-open{min-height:2.8rem}
+.series-prog{display:flex;flex-direction:column;gap:.4rem;border-top:1px dashed var(--line);padding-top:.55rem}
+.series-prog-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.prog-state{display:inline-flex;align-items:center;justify-content:center;min-height:2.6rem;padding:.3rem .75rem;border-radius:.75rem;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-weight:900;font-size:.86rem;cursor:pointer;white-space:nowrap;line-height:1.2}
+.prog-state:hover{border-color:var(--primary-2)}
+.prog-state[data-state="doing"]{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-ink)}
+.prog-state[data-state="done"]{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-ink)}
+.prog-step{display:inline-flex;align-items:center;gap:.3rem;margin-left:auto}
+.prog-btn{width:2.6rem;height:2.6rem;border-radius:.75rem;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-weight:900;font-size:1.15rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.prog-btn:hover{border-color:var(--primary-2)}
+.prog-upto{min-width:5rem;text-align:center;font-weight:900;font-size:.86rem;color:var(--text);white-space:nowrap}
+.prog-memo{width:100%;min-height:2.6rem;border:1.5px solid var(--line);border-radius:.75rem;background:var(--bg);color:var(--text);padding:.4rem .65rem;font:inherit;font-size:.86rem;line-height:1.4}
+.prog-memo::placeholder{color:var(--muted);opacity:1}
+.expo-verify{margin:0;font-size:.76rem;color:var(--muted);line-height:1.5;border-top:1px dashed var(--line);padding-top:.45rem;overflow-wrap:anywhere}
+.expo-recent{border:1.5px solid var(--line);border-radius:.85rem;background:var(--bg);padding:.45rem .7rem}
+.expo-recent > summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;min-height:2.4rem;font-weight:900;font-size:.95rem;line-height:1.4;color:var(--text)}
+.expo-recent > summary .er-hint{font-size:.75rem;font-weight:800;color:var(--muted)}
+.expo-recent > summary .er-arrow{display:inline-block;font-size:.85rem;line-height:1;transition:transform .15s}
+.expo-recent[open] > summary .er-arrow{transform:rotate(180deg)}
+.expo-recent[open] > summary{margin-bottom:.2rem}
+.expo-bookgroups{display:flex;flex-direction:column}
+.expo-bg{margin-top:.35rem}
+.expo-bg-h{margin:.55rem 0 .1rem;font-size:.9rem;font-weight:900;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;line-height:1.4}
+.expo-bg .vid-list.in-card{margin-top:.35rem}
 </style>
 </head>
 <body>
@@ -508,7 +555,7 @@ html[data-theme="dark"] .toast{background:#2c66a8}
   <!-- 5번: 안내 및 범례 박스 (콘텐츠 아래쪽 · 면책 문구 위) -->
   <section class="guidebox" id="guideBox" aria-label="안내 및 범례">
     <button type="button" id="criteriaBtn" class="guide-btn" aria-haspopup="dialog" aria-controls="criteriaModal">🛡 필터링 기준 자세히 보기 (4단계 안내)</button>
-    <p class="guide-lead">설교 · <span data-tab-label="실제 찬양">육성 찬양</span> · AI 찬양 · 간증 · 성경 공부 · 추천 앱 <b>19곳</b> — 검증 채널 <b>130곳</b>(설교 <b>70곳</b>) · AI 제작 여부는 <b>4단계</b>로 투명 표시 · <b>무료·비영리·회원가입 없음</b></p>
+    <p class="guide-lead">설교 · <span data-tab-label="실제 찬양">육성 찬양</span> · AI 찬양 · 간증 · 성경 공부(권별 강해설교 <b>10권</b> 시리즈 <b>20개</b>) · 추천 앱 <b>19곳</b> — 검증 채널 <b>130곳</b>(설교 <b>70곳</b>) · AI 제작 여부는 <b>4단계</b>로 투명 표시 · <b>무료·비영리·회원가입 없음</b></p>
     <div class="legend" aria-label="배지 안내">
       <span><b>✅ 소속 확인됨</b> 공식 채널·교단·기관 확인</span>
       <span><b>🧑 실제 제작</b> 라이브·실명·소속·직접 연주 확인</span>
@@ -532,7 +579,7 @@ html[data-theme="dark"] .toast{background:#2c66a8}
         <li>채널마다 <b>최신 영상</b>을 유튜브 공개 RSS에서 하루 3번 자동으로 모으고, 제목·설명란의 AI/실제 제작 키워드를 <b>자동 참고 신호</b>로 감지합니다.</li>
         <li>관심 있는 채널을 <b>⭐ 내 관심</b>으로 담아 최신 영상을 날짜순 한 화면에 모아 봅니다.</li>
         <li>공식 스토어에서 직접 확인한 <b>추천 앱 19곳</b>을 용도·요금·광고 여부와 함께 안내하고, <b>성경 / QT·묵상 / 찬송가 / 방송·영상 / 원어·공부</b> 분류 칩으로 골라 봅니다.</li>
-        <li>성경 공부 탭은 <b>6단계 과정</b>별로, 설교 탭은 <b>본문 66권·절기·주제</b>로 최신 설교를 찾아 드립니다.</li>
+        <li>성경 공부 탭은 <b>6단계 과정</b>별로, 설교 탭은 <b>본문 66권·절기·주제</b>로 최신 설교를 찾아 드립니다. <b>성경 공부 → 권별 강해설교</b>에는 구약 5권(창세기·시편·잠언·이사야·다니엘)과 신약 5권(마태복음·요한복음·사도행전·로마서·에베소서)의 <b>검증된 강해설교 재생목록 20개</b>를 책장으로 모았고, 시리즈마다 <b>진도(○ 시작 전·▶ 듣는 중·✓ 완주 → 강 수 −/＋)·진도 메모</b>를 이 기기에 저장합니다. 제목 일치 최신 영상은 성경 권별로 묶어 접어 두었습니다.</li>
         <li>아래쪽 <b>안내 및 범례</b> 상자의 <b>🛡 필터링 기준 자세히 보기</b> 버튼에서 4단계 분류 기준과 자동 스캔의 한계를 언제든 확인하실 수 있습니다.</li>
         <li>모르는 링크는 등록 채널과 대조하고, 스스로 확인하는 점검표를 드립니다.</li>
         <li>어르신도 편하게 보시도록 <b>큰 글씨</b>와 라이트·다크 화면을 지원합니다.</li>
@@ -555,6 +602,7 @@ html[data-theme="dark"] .toast{background:#2c66a8}
         <li><b>국내</b> — 예장통합·예장합동·예장고신·예장합신·기감·기성·예성·기하성(순복음)·기침·구세군·성공회·루터교 등 주요 교단 소속 교회의 공식 채널(설교 70곳), 그리고 CBS·CGN·CTS·극동방송 같은 공식 방송 채널을 담았습니다.</li>
         <li><b>해외</b> — 복음주의·개혁주의 공개 기관(BibleProject·TGC·Desiring God·Ligonier·Grace to You·Gospel in Life), 성경적 찬양 사역팀(Getty·Sovereign Grace Music·CityAlight·Elevation Worship·Hillsong Worship·Bethel Music·Rosemary Siemens), 공식 방송(CBN The 700 Club)과 실명 연주자·합창단을 담았습니다.</li>
         <li><b>설교 70곳</b> — 예장통합·예장합동·예장고신·예장합신·기감·기성·예성·기하성(순복음)·기침과 구세군·성공회·루터교, 해외 한인 교회(LA 영락·토론토 영락·남가주 새누리)까지 교단·지역(서울·경기·인천·부산·대구·광주·대전·울산·전주·원주·제주)을 균형 있게 담았습니다.</li>
+        <li><b>권별 강해설교 시리즈 20개</b> — 유튜브 재생목록 페이지를 직접 열어 제목·채널·편수를 확인한 것만 담았습니다(2027-01-02). 삼일·새문안·서울제일성결교회·서울광염교회·서울침례교회·순복음강남교회·선한목자교회·남가주 새누리교회 등 검증 채널과 CBS성서학당·CTS기독교TV(두란노성경교실) 공식 방송만 수록했고, 용량·깨진 링크 0건입니다.</li>
         <li><b><span data-tab-label="실제 찬양">육성 찬양</span></b> — 라이브·실명·소속·직접 연주가 확인되는 사역팀·연주자·개인 사역(예람워십·택피아노·손경민·피아워십·WELOVE·아바프레이즈·마음과마음 등)을 담았습니다.</li>
         <li><b>AI 투명 분류</b> — 채널 소개·영상 설명란 원문을 직접 확인해 🤝 AI 보조·혼합 / 🤖 전체 AI 생성 / ⏳ 미표기·검토 중으로 나눕니다. 표기가 없으면 AI라고 단정하지 않습니다.</li>
         <li><b>보류</b> — 신학·내부 논란 이력이 있는 단체·찬양팀은 보류했습니다. 특정 교회·인물을 '이단'으로 적는 명단은 다루지 않습니다.</li>
@@ -5509,7 +5557,46 @@ const TRACKS = [
     channels: ["desiringgod", "gospelinlife", "ligonier", "700club", "cbsrenew", "cgn"],
     keywords: ["부부", "가정", "자녀", "양육", "직장", "일터", "위로", "회복", "치유", "상처", "결혼", "부모", "아이", "kids", "marriage", "family", "parenting", "healing", "comfort", "관계", "쉼", "teens", "devices", "smartphones", "missionary at work", "work to give", "prayer"] }
 ];
-const state = { region: "all", tab: "설교", chip: "전체", appCat: "전체", genre: "전체", q: "", fav: false, track: "all", aiTier: "all", orderEdit: false, sermon: { open: false, kind: null, key: null } };
+/* ===== 6.3: 권별 강해설교 시리즈 (핵심 10권) — 실제 유튜브 재생목록 직접 확인(2027-01-02) ===== */
+const EXPO_PROGRESS_KEY = "bmf_series_progress";
+const EXPO_BOOK_KEY = "bmf_series_book";
+const EXPO_STATUS = { todo: "○ 시작 전", doing: "▶ 듣는 중", done: "✓ 완주" };
+const EXPO_BOOKS = [
+  { id: "gen", name: "창세기", group: "ot", mark: "창", color: "#1b4f8c" },
+  { id: "psa", name: "시편", group: "ot", mark: "시", color: "#6a3ab5" },
+  { id: "pro", name: "잠언", group: "ot", mark: "잠", color: "#0d6a63" },
+  { id: "isa", name: "이사야", group: "ot", mark: "사", color: "#a85a12" },
+  { id: "dan", name: "다니엘", group: "ot", mark: "단", color: "#8a3b4a" },
+  { id: "mat", name: "마태복음", group: "nt", mark: "마", color: "#2c6a34" },
+  { id: "jhn", name: "요한복음", group: "nt", mark: "요", color: "#1a5f8a" },
+  { id: "act", name: "사도행전", group: "nt", mark: "행", color: "#b0430f" },
+  { id: "rom", name: "로마서", group: "nt", mark: "롬", color: "#4a3b8f" },
+  { id: "eph", name: "에베소서", group: "nt", mark: "엡", color: "#0f6b5f" }
+];
+const EXPO_SERIES = [
+  {"id": "gen_samil", "bookId": "gen", "book": "창세기", "group": "ot", "title": "창세기강해", "playlistTitle": "창세기강해 / 송태근 목사", "church": "삼일교회", "pastor": "송태근 목사", "badge": "장로교 · 예장통합", "count": 61, "countNote": "", "playlistId": "PL3pUtc33amhQg3g6f09j7tV1NvQe3lqPT", "url": "https://www.youtube.com/playlist?list=PL3pUtc33amhQg3g6f09j7tV1NvQe3lqPT", "handle": "@ChurchSamil", "summary": "천지창조부터 요셉까지 창세기 1~50장 전체를 61편으로 순서대로 강해합니다."},
+  {"id": "gen_cbs", "bookId": "gen", "book": "창세기", "group": "ot", "title": "창세기", "playlistTitle": "창세기(신우인 목사)", "church": "CBS성서학당", "pastor": "신우인 목사", "badge": "공식 방송 · CBS", "count": 51, "countNote": "", "playlistId": "PLAiUZEq3wYgjqJz3SGr6GcSSvyhXGjETa", "url": "https://www.youtube.com/playlist?list=PLAiUZEq3wYgjqJz3SGr6GcSSvyhXGjETa", "handle": "@cbsbibleschool", "summary": "CBS 성서학당의 창세기 강해 51강. 1강부터 51강까지 순서대로 이어집니다."},
+  {"id": "psa_seouljeil", "bookId": "psa", "book": "시편", "group": "ot", "title": "성경강해 19 · 시편", "playlistTitle": "서울제일교회 성경강해19 [시편]", "church": "서울제일성결교회", "pastor": "", "badge": "성결 · 기성", "count": 57, "countNote": "", "playlistId": "PL3dPCpZxUWIoGkOiezCfvQnN01rmtx8k8", "url": "https://www.youtube.com/playlist?list=PL3dPCpZxUWIoGkOiezCfvQnN01rmtx8k8", "handle": "@scehc", "summary": "서울제일교회 새벽묵상 성경강해 시리즈의 시편편. 시편 1편부터 150편까지 57편."},
+  {"id": "psa_cbs", "bookId": "psa", "book": "시편", "group": "ot", "title": "시편", "playlistTitle": "시편(김기석 목사)", "church": "CBS성서학당", "pastor": "김기석 목사", "badge": "공식 방송 · CBS", "count": 112, "countNote": "", "playlistId": "PLAiUZEq3wYggwvpBXWXiA9bjMzJ3WYWbz", "url": "https://www.youtube.com/playlist?list=PLAiUZEq3wYggwvpBXWXiA9bjMzJ3WYWbz", "handle": "@cbsbibleschool", "summary": "CBS 성서학당 김기석 목사의 시편 강해 112강. 시의 세계로 들어가 시편 전체를 읽습니다."},
+  {"id": "pro_seouljeil", "bookId": "pro", "book": "잠언", "group": "ot", "title": "성경강해 20 · 잠언", "playlistTitle": "서울제일교회 성경강해20 [잠언]", "church": "서울제일성결교회", "pastor": "", "badge": "성결 · 기성", "count": 66, "countNote": "", "playlistId": "PL3dPCpZxUWIpMN_iRy0VuAQSvqDJkS_Vd", "url": "https://www.youtube.com/playlist?list=PL3dPCpZxUWIpMN_iRy0VuAQSvqDJkS_Vd", "handle": "@scehc", "summary": "서울제일교회 새벽묵상 성경강해 시리즈의 잠언편. 지혜의 근원부터 66편."},
+  {"id": "pro_kwangyeom", "bookId": "pro", "book": "잠언", "group": "ot", "title": "조현삼 목사의 잠언 강해", "playlistTitle": "조현삼 목사의 『잠언 강해』", "church": "서울광염교회", "pastor": "조현삼 목사", "badge": "장로교 · 예장합동", "count": 129, "countNote": "", "playlistId": "PLalryn0HqI1IHRcEIzNQLJXwkOQQFkXKD", "url": "https://www.youtube.com/playlist?list=PLalryn0HqI1IHRcEIzNQLJXwkOQQFkXKD", "handle": "@slschurch", "summary": "서울광염교회 조현삼 목사의 잠언 강해 전편 129편."},
+  {"id": "isa_samil", "bookId": "isa", "book": "이사야", "group": "ot", "title": "이사야 강해", "playlistTitle": "이사야 강해 | 송태근 목사", "church": "삼일교회", "pastor": "송태근 목사", "badge": "장로교 · 예장통합", "count": 16, "countNote": "재생목록 표기 17개 중 재생 확인 16편", "playlistId": "PL3pUtc33amhRHcdGfIEA2IocF2fT8Jf2s", "url": "https://www.youtube.com/playlist?list=PL3pUtc33amhRHcdGfIEA2IocF2fT8Jf2s", "handle": "@ChurchSamil", "summary": "삼일교회 송태근 목사의 이사야 강해. 1강부터 순서대로 이어지는 진행 시리즈."},
+  {"id": "isa_cts", "bookId": "isa", "book": "이사야", "group": "ot", "title": "예수로 읽는 성경 · 이사야", "playlistTitle": "예수로 읽는 성경 - 이사야", "church": "CTS기독교TV (두란노성경교실)", "pastor": "황성수 목사", "badge": "공식 방송 · CTS", "count": 9, "countNote": "재생목록 표기 10개 중 재생 확인 9편", "playlistId": "PLHl-Hd6rdhZyAioG2jwxQZ95k2Z0WCAfQ", "url": "https://www.youtube.com/playlist?list=PLHl-Hd6rdhZyAioG2jwxQZ95k2Z0WCAfQ", "handle": "@cts_tv", "summary": "CTS 두란노성경교실 '예수로 읽는 성경' 이사야편 9강. 이사야에서 예수님을 만납니다."},
+  {"id": "dan_samil", "bookId": "dan", "book": "다니엘", "group": "ot", "title": "다니엘 강해", "playlistTitle": "다니엘 강해/ 송태근 목사", "church": "삼일교회", "pastor": "송태근 목사", "badge": "장로교 · 예장통합", "count": 14, "countNote": "", "playlistId": "PL3pUtc33amhTrI2V_SFpb_dUiQf_kbqZL", "url": "https://www.youtube.com/playlist?list=PL3pUtc33amhTrI2V_SFpb_dUiQf_kbqZL", "handle": "@ChurchSamil", "summary": "삼일교회 송태근 목사의 다니엘 강해 전편 14편."},
+  {"id": "dan_seoulbap", "bookId": "dan", "book": "다니엘", "group": "ot", "title": "강해설교 · 다니엘", "playlistTitle": "강해설교 | 다니엘", "church": "서울침례교회", "pastor": "김성봉 담임목사", "badge": "침례 · 기침", "count": 10, "countNote": "", "playlistId": "PLPPb2LwRBiLyc1-QJes34ssO1QRzMlGNC", "url": "https://www.youtube.com/playlist?list=PLPPb2LwRBiLyc1-QJes34ssO1QRzMlGNC", "handle": "@smbcon", "summary": "서울침례교회 김성봉 담임목사의 다니엘 강해설교 10편."},
+  {"id": "mat_samil", "bookId": "mat", "book": "마태복음", "group": "nt", "title": "마태복음 강해", "playlistTitle": "마태복음 강해ㅣ송태근 목사", "church": "삼일교회", "pastor": "송태근 목사", "badge": "장로교 · 예장통합", "count": 90, "countNote": "", "playlistId": "PL3pUtc33amhSu7CXdYIFNdDv5bVPBF2TB", "url": "https://www.youtube.com/playlist?list=PL3pUtc33amhSu7CXdYIFNdDv5bVPBF2TB", "handle": "@ChurchSamil", "summary": "삼일교회 송태근 목사의 마태복음 강해 전편 90편."},
+  {"id": "mat_cbs", "bookId": "mat", "book": "마태복음", "group": "nt", "title": "마태복음", "playlistTitle": "마태복음(김기석 목사)", "church": "CBS성서학당", "pastor": "김기석 목사", "badge": "공식 방송 · CBS", "count": 127, "countNote": "", "playlistId": "PLAiUZEq3wYghhRbPC6Juq8wBCaxlSeHBo", "url": "https://www.youtube.com/playlist?list=PLAiUZEq3wYghhRbPC6Juq8wBCaxlSeHBo", "handle": "@cbsbibleschool", "summary": "CBS 성서학당 김기석 목사의 마태복음 강해 127강."},
+  {"id": "jhn_saemoonan", "bookId": "jhn", "book": "요한복음", "group": "nt", "title": "요한복음강해", "playlistTitle": "요한복음강해", "church": "새문안교회", "pastor": "이상학 목사", "badge": "장로교 · 예장통합", "count": 106, "countNote": "", "playlistId": "PLc8YCjDZgajGb3pEuic4JSi9-GFyFdL62", "url": "https://www.youtube.com/playlist?list=PLc8YCjDZgajGb3pEuic4JSi9-GFyFdL62", "handle": "@saemoonanchurch", "summary": "새문안교회 이상학 목사의 요한복음강해 전편 106편."},
+  {"id": "jhn_cbs", "bookId": "jhn", "book": "요한복음", "group": "nt", "title": "요한복음", "playlistTitle": "요한복음(김기석 목사)", "church": "CBS성서학당", "pastor": "김기석 목사", "badge": "공식 방송 · CBS", "count": 64, "countNote": "", "playlistId": "PLAiUZEq3wYgjChZq4hrE88t-aDfRnaIDu", "url": "https://www.youtube.com/playlist?list=PLAiUZEq3wYgjChZq4hrE88t-aDfRnaIDu", "handle": "@cbsbibleschool", "summary": "CBS 성서학당 김기석 목사의 요한복음 강해 64강."},
+  {"id": "act_fggn", "bookId": "act", "book": "사도행전", "group": "nt", "title": "사도행전 강해설교 (수요예배)", "playlistTitle": "수요예배(사도행전 강해설교)", "church": "순복음강남교회", "pastor": "이장균 담임목사", "badge": "순복음 · 기하성", "count": 246, "countNote": "", "playlistId": "PLV7zSsS3nhbrGUr8AO9XwGQOCNnqz79iv", "url": "https://www.youtube.com/playlist?list=PLV7zSsS3nhbrGUr8AO9XwGQOCNnqz79iv", "handle": "@%EC%88%9C%EB%B3%B5%EC%9D%8C%EA%B0%95%EB%82%A8%EA%B5%90%ED%9A%8C", "summary": "순복음강남교회 수요예배 사도행전 강해설교. 246편으로 이어집니다."},
+  {"id": "act_gsmch", "bookId": "act", "book": "사도행전", "group": "nt", "title": "사도행전 시리즈 (금요성령집회)", "playlistTitle": "김다위 목사 설교 (2024-2025 사도행전 시리즈 금요성령집회 설교)", "church": "선한목자교회", "pastor": "김다위 목사", "badge": "감리교 · 기감", "count": 38, "countNote": "", "playlistId": "PL3OO_TlUEmK5KAFM0aX2Wr-BnOCyQrf5i", "url": "https://www.youtube.com/playlist?list=PL3OO_TlUEmK5KAFM0aX2Wr-BnOCyQrf5i", "handle": "@gsmchmessage", "summary": "선한목자교회 금요성령집회 사도행전 시리즈 설교 38편."},
+  {"id": "rom_bsbc", "bookId": "rom", "book": "로마서", "group": "nt", "title": "로마서 강해", "playlistTitle": "박성근 담임목사 - 로마서 강해", "church": "남가주 새누리교회", "pastor": "박성근 담임목사", "badge": "해외 한인 · 미 남침례회(SBC)", "count": 49, "countNote": "", "playlistId": "PLaW5-YZ9gRlwfv95FxY-qOJtDekbpr0IN", "url": "https://www.youtube.com/playlist?list=PLaW5-YZ9gRlwfv95FxY-qOJtDekbpr0IN", "handle": "@BSBCMedia", "summary": "LA 남가주 새누리교회 박성근 담임목사의 로마서 강해 49편."},
+  {"id": "rom_samil", "bookId": "rom", "book": "로마서", "group": "nt", "title": "로마서 강해", "playlistTitle": "로마서 강해 / 송태근 목사", "church": "삼일교회", "pastor": "송태근 목사", "badge": "장로교 · 예장통합", "count": 32, "countNote": "", "playlistId": "PL3pUtc33amhQE7V--b7MoKaExJT6DCmqM", "url": "https://www.youtube.com/playlist?list=PL3pUtc33amhQE7V--b7MoKaExJT6DCmqM", "handle": "@ChurchSamil", "summary": "삼일교회 송태근 목사의 로마서 강해 전편 32편."},
+  {"id": "eph_bsbc", "bookId": "eph", "book": "에베소서", "group": "nt", "title": "에베소서 강해", "playlistTitle": "박성근 담임목사 - 에베소서 강해", "church": "남가주 새누리교회", "pastor": "박성근 담임목사", "badge": "해외 한인 · 미 남침례회(SBC)", "count": 20, "countNote": "", "playlistId": "PLaW5-YZ9gRlxlGl3CbAuIgpCm08OphtvW", "url": "https://www.youtube.com/playlist?list=PLaW5-YZ9gRlxlGl3CbAuIgpCm08OphtvW", "handle": "@BSBCMedia", "summary": "LA 남가주 새누리교회 박성근 담임목사의 에베소서 강해 20편."},
+  {"id": "eph_samil", "bookId": "eph", "book": "에베소서", "group": "nt", "title": "에베소서 강해", "playlistTitle": "에베소서 강해 | 송태근목사", "church": "삼일교회", "pastor": "송태근 목사", "badge": "장로교 · 예장통합", "count": 18, "countNote": "", "playlistId": "PL3pUtc33amhQ-JQJq9Jid5AdXbc5MPuU2", "url": "https://www.youtube.com/playlist?list=PL3pUtc33amhQ-JQJq9Jid5AdXbc5MPuU2", "handle": "@ChurchSamil", "summary": "삼일교회 송태근 목사의 에베소서 강해 전편 18편."}
+];
+let EXPO_PROG = {}; // bmf_series_progress: { seriesId: { status, upto, memo, updated } }
+const state = { region: "all", tab: "설교", chip: "전체", appCat: "전체", genre: "전체", q: "", fav: false, track: "all", aiTier: "all", orderEdit: false, expoBook: "gen", sermon: { open: false, kind: null, key: null } };
 const FAV_KEY = "bmf_favs";
 const CUSTOM_KEY = "bmf_custom_channels";
 const ORDER_KEY = "bmf_channel_order";
@@ -6064,6 +6151,7 @@ function trackPanelHTML(track) {
   const btns = TRACKS.map((t) => `<button type="button" class="track${t.id === "all" ? " track-all" : ""}" data-track="${esc(t.id)}" aria-pressed="${t.id === track.id ? "true" : "false"}"><span class="tk-name">${esc(t.name)}</span><span class="tk-desc">${esc(t.desc)}</span></button>`).join("");
   let note;
   if (track.id === "all") note = "성경 공부 채널 전체를 보여 드립니다. 위에서 6단계 중 한 과정을 고르면 그 과정에 어울리는 검증 채널과 제목 일치 최신 영상을 함께 보여 드립니다.";
+  else if (track.id === "exposition") note = `핵심 10권 강해설교 시리즈 재생목록 ${EXPO_SERIES.length}개(실제 재생목록 직접 확인)와, 이 과정에 어울리는 검증 채널 ${track.channels.length}곳, 제목 일치 최신 영상 ${trackVideoMatches(track).length}개를 아래에 모았습니다.`;
   else note = `이 과정에 어울리는 검증 채널 ${track.channels.length}곳과 제목 일치 최신 영상 ${trackVideoMatches(track).length}개를 아래에 모았습니다.`;
   return `<section class="card full trackcard" id="studyTracks" aria-label="성경 공부 6단계 과정">
     <div class="card-head">
@@ -6092,6 +6180,173 @@ function trackVideosHTML(track) {
     <p class="sp-note">최신 수집 영상(채널당 최대 15개)의 제목에서 이 과정 낱말과 일치한 영상 ${items.length}개 · 날짜 최신순</p>
     <div class="vid-list in-card">${items.map(({ v, c }) => videoItemHTML(v, c)).join("")}</div>
   </section>`;
+}
+
+/* ===== 6.3: 권별 강해설교 시리즈 책장 · 진도 · 최신 영상 권별 묶음 · 검색 ===== */
+function loadExpoProgress() {
+  try {
+    const raw = JSON.parse(safeStoreGet(EXPO_PROGRESS_KEY) || "{}");
+    EXPO_PROG = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  } catch (e) { EXPO_PROG = {}; }
+  const bk = safeStoreGet(EXPO_BOOK_KEY);
+  if (bk && EXPO_BOOKS.some((b) => b.id === bk)) state.expoBook = bk;
+}
+function saveExpoProgress() { safeStoreSet(EXPO_PROGRESS_KEY, JSON.stringify(EXPO_PROG)); }
+function expoSeriesById(id) { return EXPO_SERIES.find((s) => s.id === id) || null; }
+function expoProgOf(id) {
+  const s = expoSeriesById(id);
+  const max = s ? s.count : 0;
+  const p = (EXPO_PROG && EXPO_PROG[id] && typeof EXPO_PROG[id] === "object") ? EXPO_PROG[id] : {};
+  const st = Object.prototype.hasOwnProperty.call(EXPO_STATUS, p.status) ? p.status : "todo";
+  let upto = Number(p.upto);
+  if (!isFinite(upto) || upto < 0) upto = 0;
+  upto = Math.min(max, Math.floor(upto));
+  const memo = typeof p.memo === "string" ? p.memo.slice(0, 120) : "";
+  return { status: st, upto: upto, memo: memo };
+}
+function expoWriteProg(id, next) {
+  const s = expoSeriesById(id);
+  if (!s) return;
+  let st = Object.prototype.hasOwnProperty.call(EXPO_STATUS, next.status) ? next.status : "todo";
+  let upto = Math.max(0, Math.min(s.count, Math.floor(Number(next.upto) || 0)));
+  const memo = typeof next.memo === "string" ? next.memo.slice(0, 120) : "";
+  if (st === "todo" && upto > 0) st = "doing";
+  EXPO_PROG[id] = { status: st, upto: upto, memo: memo, updated: new Date().toISOString() };
+  saveExpoProgress();
+}
+function expoStats() {
+  let done = 0, doing = 0, started = 0;
+  EXPO_SERIES.forEach((s) => {
+    const p = expoProgOf(s.id);
+    if (p.status === "done") done++;
+    else if (p.status === "doing") doing++;
+    if (p.status !== "todo" || p.upto > 0) started++;
+  });
+  return { done: done, doing: doing, started: started, total: EXPO_SERIES.length };
+}
+function expoBookOf(id) { return EXPO_BOOKS.find((b) => b.id === id) || EXPO_BOOKS[0]; }
+function expoSeriesOfBook(bookId) { return EXPO_SERIES.filter((s) => s.bookId === bookId); }
+function expoProgressTextHTML() {
+  const st = expoStats();
+  let extra = "";
+  if (st.doing) extra += " · <span id=\"expoDoingNum\">▶ 듣는 중 " + st.doing + "</span>";
+  if (st.started) extra += " · <span class=\"ep-sub\">시작 " + st.started + "개</span>";
+  return "내 강해 진도: <b id=\"expoDoneNum\">" + st.done + "</b> / <span id=\"expoTotalNum\">" + st.total + "</span> 시리즈" + extra;
+}
+function expoBookBtnHTML(b) {
+  const n = expoSeriesOfBook(b.id).length;
+  return "<button type=\"button\" class=\"expo-book\" data-expo-book=\"" + esc(b.id) + "\" aria-pressed=\"" + (state.expoBook === b.id ? "true" : "false") + "\"><span class=\"eb-n\">" + esc(b.name) + "</span><span class=\"eb-c\">시리즈 " + n + "개</span></button>";
+}
+function expoSeriesCardHTML(s) {
+  const p = expoProgOf(s.id);
+  const b = expoBookOf(s.bookId);
+  const label = EXPO_STATUS[p.status];
+  const extra = s.countNote ? " · " + esc(s.countNote) : "";
+  return `<article class="expo-series" data-series="${esc(s.id)}" data-book="${esc(s.bookId)}" aria-label="${esc(s.book)} ${esc(s.title)} 강해 시리즈">
+    <div class="card-head">
+      <div class="ava" aria-hidden="true" style="background:${b.color}">${esc(b.mark)}</div>
+      <div class="card-title">
+        <h3>${esc(s.title)}</h3>
+        <p class="handle">📖 ${esc(s.book)} · ${esc(s.church)}${s.pastor ? " · " + esc(s.pastor) : ""}</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge expo-btag">📖 ${esc(s.book)}</span>
+      <span class="badge expo-denom">⛪ ${esc(s.badge)}</span>
+      <span class="badge expo-count">🎬 확인된 편수 ${s.count}편</span>
+    </div>
+    <p class="desc">${esc(s.summary)}</p>
+    <div class="actions">
+      <a class="btn-primary expo-open" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-playlist="${esc(s.playlistId)}">▶ 재생목록 열기 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭에서 유튜브 재생목록 열림)</span></a>
+    </div>
+    <div class="series-prog" role="group" aria-label="${esc(s.title)} 진도 기록">
+      <div class="series-prog-row">
+        <button type="button" class="prog-state" data-prog-state="${esc(s.id)}" data-state="${p.status}" aria-label="들음 상태 바꾸기 (${esc(label)})">${esc(label)}</button>
+        <span class="prog-step" role="group" aria-label="몇 강까지 들었는지">
+          <button type="button" class="prog-btn" data-prog-dec="${esc(s.id)}" aria-label="들은 강 수 1 줄이기 (−)">−</button>
+          <span class="prog-upto" id="prog-upto-${esc(s.id)}">${p.upto} / ${s.count}강</span>
+          <button type="button" class="prog-btn" data-prog-inc="${esc(s.id)}" aria-label="들은 강 수 1 늘리기 (+)">+</button>
+        </span>
+      </div>
+      <input type="text" class="prog-memo" data-prog-memo="${esc(s.id)}" value="${esc(p.memo)}" placeholder="진도 메모 (예: 3강까지 들음)" maxlength="120" aria-label="${esc(s.title)} 진도 메모">
+    </div>
+    <p class="expo-verify">🔎 2027-01-02 유튜브 재생목록 직접 확인 · 원제 “${esc(s.playlistTitle)}”${extra} · ${esc(s.handle)}</p>
+  </article>`;
+}
+function expoShelfHTML() {
+  if (!EXPO_BOOKS.some((b) => b.id === state.expoBook)) state.expoBook = "gen";
+  const ot = EXPO_BOOKS.filter((b) => b.group === "ot").map(expoBookBtnHTML).join("");
+  const nt = EXPO_BOOKS.filter((b) => b.group === "nt").map(expoBookBtnHTML).join("");
+  const cur = expoBookOf(state.expoBook);
+  return `<section class="card full expo-shelf" id="expoShelf" aria-label="권별 강해설교 시리즈 (핵심 10권)">
+    <div class="card-head">
+      <div class="ava" aria-hidden="true" style="background:#2c6a34">📚</div>
+      <div class="card-title">
+        <h3>📚 권별 강해설교 시리즈 <span class="match-count">핵심 10권</span></h3>
+        <p class="handle">구약 5권 · 신약 5권 — 실제 유튜브 재생목록 ${EXPO_SERIES.length}개를 직접 열어 확인(2027-01-02) · 교회·강사·교단·편수 표기</p>
+      </div>
+    </div>
+    <p class="expo-progress" id="expoProgress" aria-live="polite">${expoProgressTextHTML()}</p>
+    <div class="expo-shelf-grid">
+      <div class="expo-col" data-expo-group="ot">
+        <h4 class="expo-col-h">📜 구약 5권</h4>
+        <div class="expo-book-list" role="group" aria-label="구약 핵심 5권">${ot}</div>
+      </div>
+      <div class="expo-col" data-expo-group="nt">
+        <h4 class="expo-col-h">✝️ 신약 5권</h4>
+        <div class="expo-book-list" role="group" aria-label="신약 핵심 5권">${nt}</div>
+      </div>
+    </div>
+    <p class="sp-note" id="expoCurNote">아래 <b>${esc(cur.name)}</b> 시리즈 ${expoSeriesOfBook(cur.id).length}개를 보여 드립니다. 권을 누르면 그 권의 강해 시리즈가 바뀝니다. 진행 상태와 진도 메모는 이 기기에만 저장됩니다(bmf_series_progress).</p>
+  </section>`;
+}
+function expoBookHeadingHTML() {
+  const cur = expoBookOf(state.expoBook);
+  const n = expoSeriesOfBook(cur.id).length;
+  return `<h3 class="searchsec-head expo-cur-head" id="expoCurHead">📖 ${esc(cur.name)} 강해 시리즈 <span class="match-count" id="expoCurCount">${n}개</span></h3>`;
+}
+function expoGroupByBook(items) {
+  const groups = new Map();
+  items.forEach((it) => {
+    const t = cleanTitle(it.c.id, it.v.title);
+    let bid = "__other";
+    for (const b of BOOK_RE) { if (b.re.test(t)) { bid = b.id; break; } }
+    if (!groups.has(bid)) groups.set(bid, []);
+    groups.get(bid).push(it);
+  });
+  const out = [];
+  BOOKS.forEach((b) => { if (groups.has(b.id)) out.push({ id: b.id, name: b.name, items: groups.get(b.id) }); });
+  if (groups.has("__other")) out.push({ id: "__other", name: "권 미분류", items: groups.get("__other") });
+  return out;
+}
+function expoRecentHTML(track) {
+  const items = trackVideoMatches(track);
+  if (!items.length) return trackVideosHTML(track);
+  const groups = expoGroupByBook(items);
+  const head = `<div class="match-head"><h4 class="match-title">🎬 '${esc(track.name)}' 제목 일치 최신 영상</h4><span class="match-count" id="trackVideoCount">${items.length}개</span></div>`;
+  const groupHTML = groups.map((g) => `<div class="expo-bg" data-expo-group="${esc(g.id)}"><h4 class="expo-bg-h">📖 ${esc(g.name)} <span class="match-count">${g.items.length}편</span></h4><div class="vid-list in-card">${g.items.map(({ v, c }) => videoItemHTML(v, c)).join("")}</div></div>`).join("");
+  return `<section class="card full trackvideos" id="trackVideos">${head}
+    <details class="expo-recent" id="expoRecent">
+      <summary id="expoRecentSummary"><span class="er-title">📚 최신 영상 ${items.length}개 · 성경 권별로 묶어 보기</span><span class="er-arrow" aria-hidden="true">▾</span><span class="er-hint">접혀 있음 · 눌러서 펼치기</span></summary>
+      <p class="sp-note">최신 수집 영상(채널당 최대 15개)의 제목에서 '강해·설교' 또는 책명이 일치한 영상 ${items.length}개를 성경 권별로 묶었습니다. 각 묶음 안은 날짜 최신순입니다.</p>
+      <div class="expo-bookgroups">${groupHTML}</div>
+    </details>
+  </section>`;
+}
+const EXPO_SEARCH_GENERIC = ["강해", "설교", "시리즈", "재생목록", "말씀", "성경", "강해설교", "설교시리즈"];
+function expoSearchMatches(qRaw) {
+  const toks = String(qRaw || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!toks.length) return [];
+  const specific = toks.filter((t) => EXPO_SEARCH_GENERIC.indexOf(t.replace(/\s+/g, "")) < 0);
+  if (!specific.length) return [];
+  return EXPO_SERIES.filter((s) => {
+    const hay = norm([s.book, s.title, s.playlistTitle, s.church, s.pastor, s.badge].join(" "));
+    return specific.every((t) => hay.indexOf(norm(t)) >= 0);
+  });
+}
+function expoSearchSectionHTML(hits) {
+  if (!hits || !hits.length) return "";
+  return `<h3 class="searchsec-head" id="searchSeriesHead">📚 강해설교 시리즈 검색 결과 <span class="match-count" id="searchSeriesCount">${hits.length}개</span></h3>` + hits.map(expoSeriesCardHTML).join("");
 }
 
 /* ===== 추천 앱 카드 (요금·광고 배지 · 한 줄 추천 포인트 · 분류 cats) ===== */
@@ -6619,15 +6874,18 @@ function searchSectionHeadHTML(kind, n) {
   if (kind === "apps") return `<h3 class="searchsec-head" id="searchAppsHead">📱 추천 앱 검색 결과 <span class="match-count" id="searchAppCount">${n}개</span></h3>`;
   return `<h3 class="searchsec-head" id="searchChannelsHead">🎙️ 유튜브 채널 검색 결과 <span class="match-count" id="searchChannelCount">${n}곳</span></h3>`;
 }
-function renderSearchStatus(count, appCount) {
+function renderSearchStatus(count, appCount, seriesCount) {
   const el = document.getElementById("searchStatus");
   if (!el) return;
   if (!isSearching()) { el.hidden = true; el.innerHTML = ""; return; }
   const raw = state.q.trim().replace(/[<>&]/g, "");
   const nApps = appCount || 0;
-  const countTxt = nApps > 0
-    ? (count > 0 ? `${count}곳 · 추천 앱 ${nApps}개` : `추천 앱 ${nApps}개`)
-    : `${count}곳`;
+  const nSeries = seriesCount || 0;
+  const segs = [];
+  if (nSeries > 0) segs.push(`강해 시리즈 ${nSeries}개`);
+  if (count > 0) segs.push(`${count}곳`);
+  if (nApps > 0) segs.push(`추천 앱 ${nApps}개`);
+  const countTxt = segs.length ? segs.join(" · ") : "0곳";
   el.hidden = false;
   el.innerHTML = `<span class="ss-text">"<b>${esc(raw)}</b>" 검색 결과 <b id="searchCount">${countTxt}</b></span><button type="button" id="clearSearchBtn" class="ss-close" aria-label="검색 닫기">✕ 검색 닫기</button>`;
 }
@@ -6685,12 +6943,15 @@ function render() {
     const customHits = searching ? customMatches() : [];
     const favTotal = favChs.length + customHits.length;
     const appHits = searching ? filterApps() : [];
+    const seriesHits = searching ? expoSearchMatches(state.q) : [];
     const appBlock = appHits.length ? searchSectionHeadHTML("apps", appHits.length) + appHits.map(appCardHTML).join("") : "";
-    listEl.innerHTML = favFeedHTML() + customHits.map((x) => customCardHTML(x)).join("") + appBlock + ((searching && (favTotal > 0 || appHits.length > 0)) ? searchAddBarHTML() : "");
-    renderSearchStatus(favTotal, appHits.length);
+    const favHas = favTotal > 0 || appHits.length > 0 || seriesHits.length > 0;
+    listEl.innerHTML = (seriesHits.length ? expoSearchSectionHTML(seriesHits) : "") + favFeedHTML() + customHits.map((x) => customCardHTML(x)).join("") + appBlock + ((searching && favHas && (favTotal > 0 || appHits.length > 0 || seriesHits.length === 0)) ? searchAddBarHTML() : "");
+    renderSearchStatus(favTotal, appHits.length, seriesHits.length);
     const parts = [];
     parts.push(`<b>⭐ 내 관심</b> ${favChs.length}곳`);
     parts.push(`${searching ? "검색 결과" : "최신 영상"} <b>${items.length}개</b>`);
+    if (seriesHits.length) parts.push(`강해 시리즈 <b>${seriesHits.length}개</b>`);
     if (appHits.length) parts.push(`추천 앱 <b>${appHits.length}개</b>`);
     parts.push("날짜 최신순 통합 피드");
     statusEl.innerHTML = parts.join(" · ");
@@ -6706,7 +6967,9 @@ function render() {
       const rows = filterChannels();
       const customHits = customMatches();
       const chTotal = rows.length + customHits.length;
+      const seriesHits = expoSearchMatches(state.q);
       const html = [];
+      if (seriesHits.length) html.push(expoSearchSectionHTML(seriesHits));
       if (apps.length) {
         html.push(searchSectionHeadHTML("apps", apps.length));
         html.push(apps.map(appCardHTML).join(""));
@@ -6716,14 +6979,14 @@ function render() {
         html.push(customHits.map((x) => customCardHTML(x)).join(""));
         html.push(rows.map(cardHTML).join(""));
       }
-      if (!apps.length && !chTotal) html.push(emptyHTML());
-      else html.push(searchAddBarHTML());
+      if (!apps.length && !chTotal && !seriesHits.length) html.push(emptyHTML());
+      else if (apps.length || chTotal || !seriesHits.length) html.push(searchAddBarHTML());
       listEl.innerHTML = html.join("");
-      parts.push(`<b>${apps.length}개</b> 앱` + (chTotal ? ` · <b>${chTotal}곳</b> 채널` : "") + " 검색 결과");
+      parts.push(`<b>${apps.length}개</b> 앱` + (chTotal ? ` · <b>${chTotal}곳</b> 채널` : "") + (seriesHits.length ? ` · 강해 시리즈 <b>${seriesHits.length}개</b>` : "") + " 검색 결과");
       parts.push("전체 지역·전체 탭에서 찾음");
       parts.push(`검색어 "${esc(state.q.trim().replace(/[<>&]/g, ""))}"`);
       statusEl.innerHTML = parts.join(" · ");
-      renderSearchStatus(chTotal, apps.length);
+      renderSearchStatus(chTotal, apps.length, seriesHits.length);
       return;
     }
     listEl.innerHTML = apps.length ? apps.map(appCardHTML).join("") : emptyAppHTML();
@@ -6742,13 +7005,20 @@ function render() {
   const rows = filterChannels();
   const customHits = searching ? customMatches() : [];
   const appHits = searching ? filterApps() : [];
+  const seriesHits = searching ? expoSearchMatches(state.q) : [];
   const track = isStudy && !searching ? trackById(state.track) : null;
   const shownRows = track && track.id !== "all"
     ? applyUserOrder(CHANNELS.filter((c) => track.channels.includes(c.id) && (state.region === "all" || c.region === state.region)))
     : rows;
   const html = [];
+  if (searching && seriesHits.length) html.push(expoSearchSectionHTML(seriesHits));
   if (isStudy && !searching) html.push(trackPanelHTML(track));
-  if (isStudy && !searching && track.id !== "all") html.push(trackVideosHTML(track));
+  if (isStudy && !searching && track.id === "exposition") {
+    html.push(expoShelfHTML());
+    html.push(expoBookHeadingHTML());
+    expoSeriesOfBook(state.expoBook).forEach((s) => html.push(expoSeriesCardHTML(s)));
+    html.push(expoRecentHTML(track));
+  } else if (isStudy && !searching && track.id !== "all") html.push(trackVideosHTML(track));
   if (isSermon && !searching) {
     html.push(sermonFilterHTML());
     if (state.sermon.kind) html.push(sermonResultsHTML());
@@ -6763,19 +7033,20 @@ function render() {
     html.push(searchSectionHeadHTML("apps", appHits.length));
     appHits.forEach((a) => html.push(appCardHTML(a)));
   }
-  const totalHits = shownRows.length + customHits.length + appHits.length;
+  const totalHits = shownRows.length + customHits.length + appHits.length + seriesHits.length;
   if (totalHits === 0) html.push(emptyHTML());
-  else if (searching) html.push(searchAddBarHTML());
+  else if (searching && (shownRows.length + customHits.length + appHits.length > 0 || seriesHits.length === 0)) html.push(searchAddBarHTML());
   listEl.innerHTML = html.join("");
   if (isAI && !searching) mountGenreBar();
 
   // 검색 상태 바 (첫 결과 바로 위)
-  renderSearchStatus(rows.length + customHits.length, appHits.length);
+  renderSearchStatus(rows.length + customHits.length, appHits.length, seriesHits.length);
 
   // 상태 줄
   const parts = [];
   if (searching) {
     const chN = rows.length + customHits.length;
+    if (seriesHits.length) parts.push(`강해 시리즈 <b>${seriesHits.length}개</b>`);
     parts.push(`<b>${chN}곳</b>` + (appHits.length ? ` + 추천 앱 <b>${appHits.length}개</b>` : "") + " 검색 결과");
     parts.push("전체 탭·지역·내 채널" + (appHits.length ? "·추천 앱" : "") + "에서 찾음");
     parts.push(`검색어 "${esc(state.q.trim().replace(/[<>&]/g, ""))}"`);
@@ -6785,6 +7056,7 @@ function render() {
     parts.push(tabLabel(state.tab) + " 탭");
     if (isStudy) {
       parts.push("과정: " + track.name);
+      if (track.id === "exposition") parts.push("강해 시리즈 " + EXPO_SERIES.length + "개(10권)");
       if (track.id !== "all") parts.push("제목 일치 영상 " + trackVideoMatches(track).length + "개");
     } else if (isSermon) {
       if (state.sermon.kind) parts.push((state.sermon.kind === "book" ? "본문: " : state.sermon.kind === "season" ? "절기: " : "주제: ") + sermonPickLabel() + " (" + sermonMatches().length + "편)");
@@ -7024,6 +7296,67 @@ listEl.addEventListener("click", (e) => {
     render();
     return;
   }
+  const eb = e.target.closest("[data-expo-book]");
+  if (eb) {
+    const bid = eb.getAttribute("data-expo-book") || "gen";
+    if (EXPO_BOOKS.some((b) => b.id === bid)) state.expoBook = bid;
+    safeStoreSet(EXPO_BOOK_KEY, state.expoBook);
+    render();
+    const nb = document.querySelector('.expo-book[data-expo-book="' + state.expoBook + '"]');
+    if (nb) nb.focus({ preventScroll: true });
+    return;
+  }
+  const pst = e.target.closest("[data-prog-state]");
+  if (pst) {
+    const id = pst.getAttribute("data-prog-state");
+    const s = expoSeriesById(id);
+    if (s) {
+      const cur = expoProgOf(id);
+      let next;
+      if (cur.status === "todo") next = { status: "doing", upto: cur.upto, memo: cur.memo };
+      else if (cur.status === "doing") next = { status: "done", upto: s.count, memo: cur.memo };
+      else next = { status: "todo", upto: 0, memo: cur.memo };
+      expoWriteProg(id, next);
+      preserveScrollRender();
+      const nb = document.querySelector('[data-prog-state="' + id + '"]');
+      if (nb) nb.focus({ preventScroll: true });
+    }
+    return;
+  }
+  const pinc = e.target.closest("[data-prog-inc]");
+  if (pinc) {
+    const id = pinc.getAttribute("data-prog-inc");
+    const s = expoSeriesById(id);
+    if (s) {
+      const cur = expoProgOf(id);
+      const upto = Math.min(s.count, cur.upto + 1);
+      let status = cur.status;
+      if (status === "todo" && upto > 0) status = "doing";
+      if (status === "done" && upto < s.count) status = "doing";
+      expoWriteProg(id, { status: status, upto: upto, memo: cur.memo });
+      preserveScrollRender();
+      const nb = document.querySelector('[data-prog-inc="' + id + '"]');
+      if (nb) nb.focus({ preventScroll: true });
+    }
+    return;
+  }
+  const pdec = e.target.closest("[data-prog-dec]");
+  if (pdec) {
+    const id = pdec.getAttribute("data-prog-dec");
+    const s = expoSeriesById(id);
+    if (s) {
+      const cur = expoProgOf(id);
+      const upto = Math.max(0, cur.upto - 1);
+      let status = cur.status;
+      if (status === "done") status = "doing";
+      if (status === "doing" && upto === 0) status = "todo";
+      expoWriteProg(id, { status: status, upto: upto, memo: cur.memo });
+      preserveScrollRender();
+      const nb = document.querySelector('[data-prog-dec="' + id + '"]');
+      if (nb) nb.focus({ preventScroll: true });
+    }
+    return;
+  }
   const tb = e.target.closest(".track");
   if (tb) {
     state.track = tb.dataset.track;
@@ -7074,6 +7407,16 @@ listEl.addEventListener("click", (e) => {
     $$(".region button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.region === "all" ? "true" : "false"));
     render();
   }
+});
+
+listEl.addEventListener("input", (e) => {
+  const m = e.target.closest("[data-prog-memo]");
+  if (!m) return;
+  const id = m.getAttribute("data-prog-memo");
+  const s = expoSeriesById(id);
+  if (!s) return;
+  const cur = expoProgOf(id);
+  expoWriteProg(id, { status: cur.status, upto: cur.upto, memo: m.value.slice(0, 120) });
 });
 
 /* ===== 최신 영상 목록 모달 ===== */
@@ -7268,6 +7611,7 @@ $("#themeBtn").addEventListener("click", () => {
   loadFavs();
   loadCustom();
   loadUserOrder();
+  loadExpoProgress();
   applyTabLabels();
   autoGrowSearch();
   renderAutoStatus();
