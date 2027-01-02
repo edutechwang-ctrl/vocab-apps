@@ -103,8 +103,9 @@ html[data-theme="dark"] .btn-outline{background:#eaf2fc;color:#123356}
 /* ===== 조작부 ===== */
 .controls{margin-top:.9rem;display:flex;flex-direction:column;gap:.65rem}
 .region-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem}
-.region{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;background:var(--seg-bg);padding:.25rem;border-radius:.85rem;flex:1 1 15rem;max-width:26rem;min-width:0}
-.region button{border:0;background:transparent;border-radius:.62rem;padding:.4rem .25rem;font-weight:800;font-size:.88rem;color:var(--muted);cursor:pointer;min-height:2.5rem;white-space:nowrap;word-break:keep-all}
+/* 6.7: ‘전체’ 제거 → 🇰🇷 국내 · 🌍 해외 2개 토글(둘 다 꺼짐 = 국내·해외 모두 보기). 큰 글씨에서도 ⭐ 내 관심과 한 줄 유지되도록 flex-basis 축소 */
+.region{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;background:var(--seg-bg);padding:.25rem;border-radius:.85rem;flex:1 1 8rem;max-width:26rem;min-width:0}
+.region button{border:0;background:transparent;border-radius:.62rem;padding:.4rem .25rem;font-weight:800;font-size:.88rem;color:var(--text2);cursor:pointer;min-height:2.5rem;white-space:nowrap;word-break:keep-all}
 .region button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
 .favbtn{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:2.5rem;padding:.35rem .85rem;border-radius:.85rem;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-weight:800;font-size:.88rem;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .favbtn:hover{border-color:var(--fav-line)}
@@ -658,10 +659,9 @@ html[data-theme="dark"] .searchbar[data-mode="link"] .search-field .search-go:ho
 <main class="wrap">
   <section class="controls" aria-label="지역과 항목 선택">
     <div class="region-row">
-      <div class="region" role="group" aria-label="지역 선택">
-        <button type="button" data-region="all" aria-pressed="true">전체</button>
-        <button type="button" data-region="kr" aria-pressed="false">🇰🇷 국내</button>
-        <button type="button" data-region="global" aria-pressed="false">🌍 해외</button>
+      <div class="region" role="group" aria-label="지역 선택 (다시 누르면 해제)">
+        <button type="button" data-region="kr" aria-pressed="false" aria-label="국내만 보기 — 다시 누르면 국내·해외 모두 보기" title="국내만 보기 · 다시 누르면 국내·해외 모두 표시">🇰🇷 국내</button>
+        <button type="button" data-region="global" aria-pressed="false" aria-label="해외만 보기 — 다시 누르면 국내·해외 모두 보기" title="해외만 보기 · 다시 누르면 국내·해외 모두 표시">🌍 해외</button>
       </div>
       <button type="button" id="favBtn" class="favbtn" aria-pressed="false" aria-label="내 관심 채널 최신 영상 보기">⭐ 내 관심 <span class="fc" id="favCount">0</span></button>
     </div>
@@ -8708,17 +8708,17 @@ document.addEventListener("click", (e) => {
   if (t) toggleDesc("guideBox");
 });
 
-/* ===== 이벤트: 지역 ===== */
+/* ===== 이벤트: 지역 (6.7: 🇰🇷 국내 · 🌍 해외 2개 토글 — 활성 버튼을 다시 누르면 해제되어 둘 다 보기) ===== */
 $$(".region button").forEach((b) => {
   b.addEventListener("click", () => {
     clearSearch();
     state.fav = false;
-    state.region = b.dataset.region;
+    state.region = state.region === b.dataset.region ? "all" : b.dataset.region;
     state.chip = "전체";
     state.appCat = "전체";
     NS_SHOWN = NS_DEFAULT;
     ensureGenre();
-    $$(".region button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    $$(".region button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.region === state.region ? "true" : "false"));
     render();
   });
 });
@@ -9195,7 +9195,7 @@ listEl.addEventListener("click", (e) => {
   }
   if (e.target.closest("#resetFilters")) {
     state.q = ""; qEl.value = ""; state.region = "all"; state.chip = "전체"; state.appCat = "전체"; state.genre = "전체"; state.aiTier = "all"; state.fav = false;
-    $$(".region button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.region === "all" ? "true" : "false"));
+    $$(".region button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.region === state.region ? "true" : "false"));
     render();
   }
 });
