@@ -6983,7 +6983,7 @@ function aiTierPanelHTML() {
 function humanNoticeHTML() {
   const n = CHANNELS.filter((c) => c.cat === "실제 찬양" && (state.region === "all" || c.region === state.region)) .length;
   const body = `<b>라이브·실명·소속·직접 연주 확인 완료</b> — ${WORSHIP_TAB_LABEL} 탭에는 🧑 실제 제작(human) 채널 ${n}곳만 모았습니다. 채널 소개·영상 설명란에서 직접 연주·실명·라이브를 확인한 곳이며, AI 보조·전체 AI·미표기 채널은 <b>AI 찬양 탭</b>에 따로 모아 두었습니다. 위의 <b>장르 칩</b>(찬송가·CCM·워십·예배실황·연주·피아노·기도·묵상)으로 골라 보실 수 있습니다.`;
-  return `<div class="card full tabnote dc-box" id="worshipNotice"><div class="dc-head"><span class="tn-ico" aria-hidden="true">🎵</span><span class="dc-sum">🎵 실제 제작 ${n}곳만</span>${dcToggleBtn("worshipNotice")}</div><div class="dc-body" id="worshipNoticeBody"${dcHidden("worshipNotice")}>${body}</div></div>`;
+  return `<div class="card full tabnote dc-box" id="worshipNotice"><div class="dc-head"><span class="tn-ico" aria-hidden="true">🎵</span><span class="dc-sum">실제 제작 ${n}곳만</span>${dcToggleBtn("worshipNotice")}</div><div class="dc-body" id="worshipNoticeBody"${dcHidden("worshipNotice")}>${body}</div></div>`;
 }
 function genreBarHTML() {
   return `<section class="card full chipcard" id="genreBar" aria-label="AI 찬양 장르 필터">
