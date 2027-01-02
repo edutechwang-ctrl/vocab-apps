@@ -4,10 +4,14 @@
 바른말씀 필터 — 최신 영상 수집 스크립트 (YouTube 공개 RSS, API 키 없음)
 
 - Python 표준 라이브러리만 사용 (urllib, xml.etree.ElementTree, json)
-- 등록된 32개 채널의 https://www.youtube.com/feeds/videos.xml?channel_id=<UC...> 를
+- 등록된 70개 채널의 https://www.youtube.com/feeds/videos.xml?channel_id=<UC...> 를
   순차 조회해 채널당 최대 15개 최신 영상을 videos.json 에 저장합니다.
 - 영상 설명란에 AI/Suno/Udio 등 AI 자기표기가 있는지 감지해 ai_suspect 로 표시합니다.
+- 4단계 자동 스캔: 각 영상 제목·설명란에서 AI/실제 제작 키워드(suno, udio, ai, 인공지능,
+  ai의 도움, ai 보컬, ai 음악, created with ai, ai-generated, 직접 연주, 라이브, 예배 실황 등)를
+  찾아 채널별 ai_signals 배열에 기록합니다. (자동 참고 신호일 뿐, ai_level 을 덮어쓰지 않습니다.)
 - 일부 채널이 실패해도 기존 videos.json 의 해당 채널 데이터를 유지하고 실패 목록을 기록합니다.
+- 기존 videos.json 구조와 100% 하위 호환 (기존 3x/day 예약 작업에서 수정 없이 실행 가능).
 
 사용법:
     python3 clean-christian/fetch_videos.py
@@ -24,7 +28,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
-# index.html 의 CHANNELS 와 같은 32개 채널 (id, 이름, YouTube 채널 ID)
+# index.html 의 CHANNELS 와 같은 70개 채널 (id, 이름, YouTube 채널 ID)
 CHANNELS = [
     ("onnuri", "온누리교회", "UC-JbwIkZI1f3Bings3VO3Sg"),
     ("sarang", "사랑의교회", "UCceXHeKTEwpcA7MmDvScXNQ"),
@@ -58,6 +62,47 @@ CHANNELS = [
     ("woki", "WoKi Worship", "UCR1wUm2WEWupnX-knjxo2cg"),
     ("gina", "Gina", "UCXrHUng3QOT9g0JnIYUT7AQ"),
     ("jini", "지니워십 JINI WORSHIP", "UC_HFBiec7NCc9EZTpipOByg"),
+    # --- 4단계: 캡처 8곳 ---
+    ("jubaragi", "주바라기", "UCEVne9mSXwMTdsJSOl7n7BA"),
+    ("hymnalways", "주님곁에", "UC4P5kNxYV1gSPri5y4-m9CA"),
+    ("tuneswithheart", "Tunes With Heart - Hymns & Timeless Music", "UCLWs9svrvsxZTCxdSNR1tDw"),
+    ("yeramworship", "예람워십 YERAM WORSHIP", "UCWgyCh92781HaX_ue0r8Vng"),
+    ("taekpiano", "택피아노 | TAEK PIANO", "UCxg0moz5sPXoREVDuML2VVg"),
+    ("saeachim", "새아침찬양", "UCDHEUFQFdWoZKZ3Zwwa6BBg"),
+    ("echoesoflight", "Echoes of Light - Old Hymns", "UCQaiKKys-JZc0ysi6IgPnFg"),
+    ("eunhyewachanyang", "은혜와 찬양 Grace Hymn", "UC7D8mwUevwZHzfiIwkCvxTg"),
+    # --- 4단계: 신규 국내 20곳 ---
+    ("sonkyungmin", "손경민 김정희 Son Kyungmin Official", "UCIyvPLWipoYrkutcssIoJnA"),
+    ("fiaworship", "피아워십 F.I.A", "UCmDCtLeqOzF7_uf_UXoNiYA"),
+    ("welove", "WELOVE CREATIVE TEAM", "UCP7ZxuXP4w6TODC_np5Q_IA"),
+    ("abbapraise", "abbapraise Christian Music 아바프레이즈", "UC9KvOEKRFnCuF7gIggEsb7w"),
+    ("i6tyone", "아이자야씩스티원 Isaiah6tyOne", "UCCJMY5J7tSmopE6kuRNs1Zw"),
+    ("briankim", "BrianKimWorship 브라이언킴 TV", "UCef6FpB7jL5OZVOJxN9EHjQ"),
+    ("maeumgwa", "마음과마음의 은혜로운찬송가", "UC6gnVjSCrHZ9v3NKIT6VoKg"),
+    ("beeontheccm", "BEE on the CCM 비온더씨씨엠", "UCy4MSBF36QxEG5qDG_9qf5w"),
+    ("gifted", "GIFTED", "UCBtSfm_011VjeiUg0EBlpaQ"),
+    ("yesu_n_saenggak", "Worship Channel 예수님생각 [Thinking of Jesus]", "UCq26zB2WIViSRQT8oKC_yUg"),
+    ("biblemelody", "바이블멜로디", "UC6dR7V5tNzoShE477KCutIw"),
+    ("golbang", "골방 찬양", "UCtv57fvdciMTPr1QVaiqUiw"),
+    ("sonael", "소나엘 SONAEL", "UCF3vmglgPmZgsN2ZENusnbw"),
+    ("onmaum", "온마음 찬양 | 기타찬양 & CCM", "UCxdXikqE0hDgy_Jut8osPnQ"),
+    ("saengmyeongtime", "생명타임", "UCclYPbS6v5KYYEjvIYsIHVQ"),
+    ("ai_tina", "AI_티나", "UC3deXY65eC5afjR0IoRkEWw"),
+    ("dasinaeil", "다시내일", "UC8syENXMUdHq3pvyIfG8O8g"),
+    ("ai_christian_music", "AI 크리스천 뮤직", "UCrSmIZTFRUAQxUHx_bqr3sA"),
+    ("holynote", "HOLY NOTE", "UCrqDh8D9rddAsO3Q6xGwmsw"),
+    ("calmhymnflow", "말씀찬양 Calm Hymn Flow", "UCgqZaWV0S4VgLO7IxejECGQ"),
+    # --- 4단계: 신규 해외 10곳 ---
+    ("elevation", "Elevation Worship", "UCSf-NCzjwcnXErUBW_qeFvA"),
+    ("hillsongworship", "Hillsong Worship", "UC4q12NoPNySbVqwpw4iO5Vg"),
+    ("bethelmusic", "Bethel Music", "UCbertc-gMbkkHuSmg0qwnxw"),
+    ("rosemarysiemens", "Rosemary Siemens", "UCg-bp5lbxZEOESbM6tIg4Mg"),
+    ("evermorehymns", "Evermore Hymns", "UCHft2O3J4VThaeFZ-TGUoAg"),
+    ("christianviking", "Christian Viking Music", "UCB6-MdQvTZyf7gkIWTHcMPw"),
+    ("ai_worship", "A.I. Worship", "UCb84H70UjL1iClqqU5HnefQ"),
+    ("worship_ai", "Worship A.I.", "UCi5fj9aPk2VcEZXuP6UHO5A"),
+    ("specialselection", "Special selection of hymns", "UChscOjjRfPVcmeMhBQQZVYw"),
+    ("timelesshymns", "Timeless Hymns", "UC7q1gqhC89CEr69B44ihImg"),
 ]
 
 RSS_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
@@ -85,7 +130,28 @@ AI_PATTERNS = [
     ("made with AI", re.compile(r"(?:made|created|generated)\s+with\s+A\.?I", re.I)),
     ("AI 보컬/음성", re.compile(r"\bA\.?I\.?\s*(?:보컬|보이스|목소리|노래|음성|music|song)", re.I)),
     ("가사·보컬 AI", re.compile(r"(?:보컬|노래|음성|작곡|편곡)\s*(?:은|는|을|를)?\s*A\.?I", re.I)),
+    ("AI-assisted", re.compile(r"AI[\s-]?assisted", re.I)),
 ]
+
+# 4단계 자동 스캔 키워드 — 영상 제목·설명란에서 찾아 채널별 ai_signals 로 기록 (참고 신호 전용)
+# 우선순위 순서대로 검사하며, 키워드마다 채널당 최대 2건·채널당 최대 12건만 기록합니다.
+SIGNAL_PATTERNS = [
+    ("suno", re.compile(r"suno", re.I)),
+    ("udio", re.compile(r"\budio\b", re.I)),
+    ("ai의 도움", re.compile(r"(?:a\.?i\.?|ai)\s*의\s*도움", re.I)),
+    ("ai 보컬", re.compile(r"(?:a\.?i\.?|ai)\s*보컬", re.I)),
+    ("ai 음악", re.compile(r"(?:a\.?i\.?|ai)\s*음악", re.I)),
+    ("created with ai", re.compile(r"(?:created|made|generated)\s+with\s+a\.?i", re.I)),
+    ("ai-generated", re.compile(r"ai[\s-]?generated", re.I)),
+    ("ai-assisted", re.compile(r"ai[\s-]?assisted", re.I)),
+    ("인공지능", re.compile(r"인공지능")),
+    ("AI", re.compile(r"(?<![A-Za-z])[Aa]\.?[Ii]\.?(?![A-Za-z])")),
+    ("직접 연주", re.compile(r"직접\s*연주")),
+    ("라이브", re.compile(r"라이브")),
+    ("예배 실황", re.compile(r"예배\s*실황")),
+]
+MAX_SIGNALS_PER_CHANNEL = 12
+MAX_SIGNALS_PER_KEYWORD = 2
 
 
 def now_kst():
@@ -101,6 +167,32 @@ def detect_ai(text):
         if pat.search(text) and label not in hits:
             hits.append(label)
     return (len(hits) > 0), hits
+
+
+def detect_signals(videos):
+    """영상 제목·설명란에서 4단계 자동 스캔 키워드를 찾아 ai_signals 배열 생성."""
+    found = []
+    seen = set()
+    per_kw = {}
+    for label, pat in SIGNAL_PATTERNS:
+        for v in videos:
+            if per_kw.get(label, 0) >= MAX_SIGNALS_PER_KEYWORD:
+                break
+            text = (v.get("title") or "") + "\n" + (v.get("_desc") or v.get("desc") or "")
+            if pat.search(text):
+                key = (label, v.get("id", ""))
+                if key in seen:
+                    continue
+                seen.add(key)
+                per_kw[label] = per_kw.get(label, 0) + 1
+                found.append({
+                    "keyword": label,
+                    "video_id": v.get("id", ""),
+                    "title": (v.get("title") or "")[:120],
+                })
+                if len(found) >= MAX_SIGNALS_PER_CHANNEL:
+                    return found
+    return found
 
 
 def fetch_feed(channel_id, timeout=20):
@@ -151,6 +243,7 @@ def parse_feed(raw, limit=MAX_VIDEOS):
             "url": "https://www.youtube.com/watch?v={}".format(vid),
             "ai_suspect": ai_suspect,
             "ai_hits": ai_hits,
+            "_desc": desc,
         })
     return feed_title, videos
 
@@ -191,6 +284,7 @@ def main():
     failed = []
     ok_count = 0
     total_videos = 0
+    total_signals = 0
 
     for idx, (cid_key, name, uid) in enumerate(CHANNELS):
         if only and cid_key not in only:
@@ -203,6 +297,7 @@ def main():
             "feed_url": RSS_URL.format(cid=uid),
             "ok": False,
             "fetched_at_kst": now_kst(),
+            "ai_signals": [],
             "videos": [],
         }
         try:
@@ -210,11 +305,16 @@ def main():
             feed_title, videos = parse_feed(raw)
             if not videos:
                 raise ValueError("RSS 응답에 영상이 없습니다")
+            signals = detect_signals(videos)
+            for v in videos:
+                v.pop("_desc", None)
             entry["ok"] = True
             entry["feed_title"] = feed_title
+            entry["ai_signals"] = signals
             entry["videos"] = videos
             ok_count += 1
             total_videos += len(videos)
+            total_signals += len(signals)
         except Exception as e:  # noqa: BLE001 - 어떤 실패든 기록하고 계속
             msg = "{}: {}".format(type(e).__name__, str(e)[:160])
             entry["error"] = msg
@@ -222,6 +322,7 @@ def main():
             if prev and prev.get("videos"):
                 # 실패한 채널은 기존 데이터를 유지하고 표시만 남깁니다.
                 entry["videos"] = prev["videos"]
+                entry["ai_signals"] = prev.get("ai_signals", [])
                 entry["stale"] = True
                 entry["last_ok_kst"] = prev.get("fetched_at_kst", "")
                 entry["name"] = prev.get("name", name)
@@ -244,13 +345,14 @@ def main():
             "channel_count": len(CHANNELS),
             "ok_count": ok_count,
             "video_count": total_videos,
+            "signal_count": total_signals,
             "failed": failed,
             "channels": channels,
         }
     save_atomic(args.out, data)
     print(
-        "[fetch_videos] {} 저장 · 성공 {}/{}채널 · 영상 {}개 · 실패 {}개".format(
-            args.out, ok_count, len(CHANNELS) if not only else len(only), total_videos, len(failed)
+        "[fetch_videos] {} 저장 · 성공 {}/{}채널 · 영상 {}개 · 자동 감지 신호 {}건 · 실패 {}개".format(
+            args.out, ok_count, len(CHANNELS) if not only else len(only), total_videos, total_signals, len(failed)
         )
     )
     for f in failed:
