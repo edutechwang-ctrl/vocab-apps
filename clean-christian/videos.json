@@ -1,11 +1,11 @@
 {
- "updated_at_kst": "2027-01-02 19:04",
+ "updated_at_kst": "2027-01-02 22:26",
  "timezone": "Asia/Seoul",
  "source": "YouTube 공개 RSS (videos.xml) · API 키 없음",
  "schedule_kst": "07:00 · 13:00 · 19:00",
- "channel_count": 150,
- "ok_count": 150,
- "video_count": 2235,
+ "channel_count": 151,
+ "ok_count": 151,
+ "video_count": 2250,
  "signal_count": 132,
  "html_fallback_count": 0,
  "failed": [],
@@ -15,7 +15,7 @@
    "channel_id": "UC-JbwIkZI1f3Bings3VO3Sg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-JbwIkZI1f3Bings3VO3Sg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -161,7 +161,7 @@
    "channel_id": "UCceXHeKTEwpcA7MmDvScXNQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCceXHeKTEwpcA7MmDvScXNQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -307,7 +307,7 @@
    "channel_id": "UCBh3Qv-rKu6ZDxEcrio70Hw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBh3Qv-rKu6ZDxEcrio70Hw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -453,7 +453,7 @@
    "channel_id": "UCa-36V2wccHkTQ0SUziSn0A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCa-36V2wccHkTQ0SUziSn0A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -599,7 +599,7 @@
    "channel_id": "UCV1aWMg0Q5sXmpLiK4Rih6A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCV1aWMg0Q5sXmpLiK4Rih6A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -756,7 +756,7 @@
    "channel_id": "UC4UDZpvJ1ZwRoT-YpaBx2jA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4UDZpvJ1ZwRoT-YpaBx2jA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -902,7 +902,7 @@
    "channel_id": "UCk9nXMCHaKKjEV3waM5327g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCk9nXMCHaKKjEV3waM5327g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -1048,7 +1048,7 @@
    "channel_id": "UCTwQ9iAIojmsw_mFlYj54SA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTwQ9iAIojmsw_mFlYj54SA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -1194,7 +1194,7 @@
    "channel_id": "UCrnxDS-QclED-ej-MFxr8tA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrnxDS-QclED-ej-MFxr8tA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -1351,7 +1351,7 @@
    "channel_id": "UCvD9bnpjlzv2gVA_cQ1ESNg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvD9bnpjlzv2gVA_cQ1ESNg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -1497,7 +1497,7 @@
    "channel_id": "UCqZ6R9Js2HG-6ZNP71soeUg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqZ6R9Js2HG-6ZNP71soeUg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -1643,7 +1643,7 @@
    "channel_id": "UCqCqf21juyyL_8peGs2CWGg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqCqf21juyyL_8peGs2CWGg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -1800,7 +1800,7 @@
    "channel_id": "UCB8GtWm-5xKmIeh9ssIDyBA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCB8GtWm-5xKmIeh9ssIDyBA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -1946,7 +1946,7 @@
    "channel_id": "UCjpIl-p9sFNPXfcuoU2KS-g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjpIl-p9sFNPXfcuoU2KS-g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -2092,7 +2092,7 @@
    "channel_id": "UCvLBLb1EobX94kP4ohDWjKg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvLBLb1EobX94kP4ohDWjKg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -2238,7 +2238,7 @@
    "channel_id": "UCVfwlh9XpX2Y_tQfjeln9QA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVfwlh9XpX2Y_tQfjeln9QA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -2384,7 +2384,7 @@
    "channel_id": "UC93gi1C2rJ3D0skGh5A856A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC93gi1C2rJ3D0skGh5A856A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -2530,7 +2530,7 @@
    "channel_id": "UCQMwm-DeHyFK5VPp6KySR5Q",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQMwm-DeHyFK5VPp6KySR5Q",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -2676,9 +2676,36 @@
    "channel_id": "UCnrFlpro0xfYjz6s5Xa8WWw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnrFlpro0xfYjz6s5Xa8WWw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "PpRBf8vC1TI",
+     "title": "You Were Made for More | John Piper’s New Book on Happiness",
+     "published": "2027-01-02T12:00:27+00:00",
+     "thumb": "https://i1.ytimg.com/vi/PpRBf8vC1TI/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=PpRBf8vC1TI",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "UTmA55WX1JI",
+     "title": "What Is Jesus Doing Right Now?",
+     "published": "2027-01-02T10:45:32+00:00",
+     "thumb": "https://i2.ytimg.com/vi/UTmA55WX1JI/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=UTmA55WX1JI",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "eNYziyuXS6E",
+     "title": "We Will Be Judged for More Than Deeds or Doctrines: 1 Corinthians 4:1–5, Part 3",
+     "published": "2027-01-02T10:45:14+00:00",
+     "thumb": "https://i2.ytimg.com/vi/eNYziyuXS6E/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=eNYziyuXS6E",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "_BFl9BuqDpI",
      "title": "God Does What Delights Him",
@@ -2786,33 +2813,6 @@
      "url": "https://www.youtube.com/watch?v=bRvNRAv3__0",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "67gft_x_bsg",
-     "title": "What Jesus Did to Death – Solid Joys Daily Devotional, January 2",
-     "published": "2026-12-28T10:45:20+00:00",
-     "thumb": "https://i3.ytimg.com/vi/67gft_x_bsg/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=67gft_x_bsg",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "2OBULemi2Kw",
-     "title": "The Smallest Faith – Solid Joys Daily Devotional, January 3",
-     "published": "2026-12-28T10:45:19+00:00",
-     "thumb": "https://i3.ytimg.com/vi/2OBULemi2Kw/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=2OBULemi2Kw",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "xsbAvuSs40k",
-     "title": "Glory Is the Goal – Solid Joys Daily Devotional, December 28",
-     "published": "2026-12-28T10:45:05+00:00",
-     "thumb": "https://i1.ytimg.com/vi/xsbAvuSs40k/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=xsbAvuSs40k",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "Desiring God"
@@ -2822,9 +2822,18 @@
    "channel_id": "UCut8939DdQsJI3Gw1ziAc4w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCut8939DdQsJI3Gw1ziAc4w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "iN71wcRdDiU",
+     "title": "How Do I Help the Dying and Grieving?: Facing the Last Enemy with Guy Waters",
+     "published": "2027-01-02T13:00:27+00:00",
+     "thumb": "https://i2.ytimg.com/vi/iN71wcRdDiU/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=iN71wcRdDiU",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "USHBtZ1A94U",
      "title": "We Long for Paradise",
@@ -2950,15 +2959,6 @@
      "url": "https://www.youtube.com/watch?v=M0OWpMWkp80",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "8cz353A5bb0",
-     "title": "Michael Reeves: The Golden Chain of Redemption",
-     "published": "2026-12-23T12:59:57+00:00",
-     "thumb": "https://i1.ytimg.com/vi/8cz353A5bb0/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=8cz353A5bb0",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "Ligonier Ministries"
@@ -2968,7 +2968,7 @@
    "channel_id": "UCneKpMu9SFGlt2usTdAI75A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCneKpMu9SFGlt2usTdAI75A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -3114,7 +3114,7 @@
    "channel_id": "UCQmUmqrMGfnesNpdL7T282Q",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQmUmqrMGfnesNpdL7T282Q",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -3260,7 +3260,7 @@
    "channel_id": "UC2kwFwxgMvSdlbu8Scg6m-w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2kwFwxgMvSdlbu8Scg6m-w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -3406,7 +3406,7 @@
    "channel_id": "UCVxDKSuzQnPZ4Z-0wPYTiwg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVxDKSuzQnPZ4Z-0wPYTiwg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -3552,7 +3552,7 @@
    "channel_id": "UCWedmLj4m7CugZuyJRdqY7w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWedmLj4m7CugZuyJRdqY7w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -3704,7 +3704,7 @@
    "channel_id": "UCj-Mjn68ap6Hgj6sxp2rpRA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCj-Mjn68ap6Hgj6sxp2rpRA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -3850,7 +3850,7 @@
    "channel_id": "UCOf44SbIqNNtaY3VTvogDlw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOf44SbIqNNtaY3VTvogDlw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -4072,7 +4072,7 @@
    "channel_id": "UCLliPYDSkKMPk3NZX3tPRpw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLliPYDSkKMPk3NZX3tPRpw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -4284,7 +4284,7 @@
    "channel_id": "UCP1RHe9rDMMw-RshRzg0lOQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP1RHe9rDMMw-RshRzg0lOQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -4430,7 +4430,7 @@
    "channel_id": "UCR1wUm2WEWupnX-knjxo2cg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCR1wUm2WEWupnX-knjxo2cg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -4576,7 +4576,7 @@
    "channel_id": "UCXrHUng3QOT9g0JnIYUT7AQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXrHUng3QOT9g0JnIYUT7AQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -4722,7 +4722,7 @@
    "channel_id": "UC_HFBiec7NCc9EZTpipOByg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_HFBiec7NCc9EZTpipOByg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "ai 음악",
@@ -4889,7 +4889,7 @@
    "channel_id": "UCEVne9mSXwMTdsJSOl7n7BA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEVne9mSXwMTdsJSOl7n7BA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -5035,7 +5035,7 @@
    "channel_id": "UC4P5kNxYV1gSPri5y4-m9CA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4P5kNxYV1gSPri5y4-m9CA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -5181,7 +5181,7 @@
    "channel_id": "UCLWs9svrvsxZTCxdSNR1tDw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLWs9svrvsxZTCxdSNR1tDw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -5275,7 +5275,7 @@
    "channel_id": "UCWgyCh92781HaX_ue0r8Vng",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWgyCh92781HaX_ue0r8Vng",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -5421,7 +5421,7 @@
    "channel_id": "UCxg0moz5sPXoREVDuML2VVg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxg0moz5sPXoREVDuML2VVg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "직접 연주",
@@ -5578,7 +5578,7 @@
    "channel_id": "UCDHEUFQFdWoZKZ3Zwwa6BBg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCDHEUFQFdWoZKZ3Zwwa6BBg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -5724,9 +5724,18 @@
    "channel_id": "UCQaiKKys-JZc0ysi6IgPnFg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQaiKKys-JZc0ysi6IgPnFg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "QdbjnWXz0Uc",
+     "title": "MORNING HYMNS 🌅 Old Hymns to Start Your Day with God | Peaceful Morning Worship LIVE 24/7",
+     "published": "2027-01-02T10:26:57+00:00",
+     "thumb": "https://i2.ytimg.com/vi/QdbjnWXz0Uc/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=QdbjnWXz0Uc",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "zr0eLK2vV94",
      "title": "Old Hymns to End the Year with God 🙏 Nearer My God to Thee, What A Friend & More (with Lyrics)",
@@ -5751,15 +5760,6 @@
      "published": "2026-12-27T23:00:31+00:00",
      "thumb": "https://i1.ytimg.com/vi/4xyC_52AiR0/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=4xyC_52AiR0",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "GYJHilpH37Q",
-     "title": "MORNING HYMNS 🌅 Old Hymns to Start Your Day with God | Peaceful Morning Worship LIVE 24/7",
-     "published": "2025-10-27T21:45:39+00:00",
-     "thumb": "https://i4.ytimg.com/vi/GYJHilpH37Q/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=GYJHilpH37Q",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -5870,7 +5870,7 @@
    "channel_id": "UC7D8mwUevwZHzfiIwkCvxTg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7D8mwUevwZHzfiIwkCvxTg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -6016,7 +6016,7 @@
    "channel_id": "UCIyvPLWipoYrkutcssIoJnA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIyvPLWipoYrkutcssIoJnA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -6168,7 +6168,7 @@
    "channel_id": "UCmDCtLeqOzF7_uf_UXoNiYA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmDCtLeqOzF7_uf_UXoNiYA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -6325,7 +6325,7 @@
    "channel_id": "UCP7ZxuXP4w6TODC_np5Q_IA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7ZxuXP4w6TODC_np5Q_IA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -6471,7 +6471,7 @@
    "channel_id": "UC9KvOEKRFnCuF7gIggEsb7w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9KvOEKRFnCuF7gIggEsb7w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -6617,7 +6617,7 @@
    "channel_id": "UCCJMY5J7tSmopE6kuRNs1Zw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCJMY5J7tSmopE6kuRNs1Zw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -6763,7 +6763,7 @@
    "channel_id": "UCef6FpB7jL5OZVOJxN9EHjQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCef6FpB7jL5OZVOJxN9EHjQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -6915,7 +6915,7 @@
    "channel_id": "UC6gnVjSCrHZ9v3NKIT6VoKg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6gnVjSCrHZ9v3NKIT6VoKg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -7061,7 +7061,7 @@
    "channel_id": "UCy4MSBF36QxEG5qDG_9qf5w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCy4MSBF36QxEG5qDG_9qf5w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -7218,7 +7218,7 @@
    "channel_id": "UCBtSfm_011VjeiUg0EBlpaQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBtSfm_011VjeiUg0EBlpaQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -7370,7 +7370,7 @@
    "channel_id": "UCq26zB2WIViSRQT8oKC_yUg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCq26zB2WIViSRQT8oKC_yUg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -7516,7 +7516,7 @@
    "channel_id": "UC6dR7V5tNzoShE477KCutIw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6dR7V5tNzoShE477KCutIw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -7673,7 +7673,7 @@
    "channel_id": "UCtv57fvdciMTPr1QVaiqUiw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCtv57fvdciMTPr1QVaiqUiw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [],
    "videos": [
     {
@@ -7819,7 +7819,7 @@
    "channel_id": "UCF3vmglgPmZgsN2ZENusnbw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCF3vmglgPmZgsN2ZENusnbw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:24",
    "ai_signals": [
     {
      "keyword": "ai의 도움",
@@ -8038,7 +8038,7 @@
    "channel_id": "UCxdXikqE0hDgy_Jut8osPnQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxdXikqE0hDgy_Jut8osPnQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -8240,7 +8240,7 @@
    "channel_id": "UCclYPbS6v5KYYEjvIYsIHVQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCclYPbS6v5KYYEjvIYsIHVQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "ai 음악",
@@ -8407,7 +8407,7 @@
    "channel_id": "UC3deXY65eC5afjR0IoRkEWw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3deXY65eC5afjR0IoRkEWw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -8594,7 +8594,7 @@
    "channel_id": "UC8syENXMUdHq3pvyIfG8O8g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8syENXMUdHq3pvyIfG8O8g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "ai 음악",
@@ -8770,7 +8770,7 @@
    "channel_id": "UCrSmIZTFRUAQxUHx_bqr3sA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrSmIZTFRUAQxUHx_bqr3sA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -8964,7 +8964,7 @@
    "channel_id": "UCrqDh8D9rddAsO3Q6xGwmsw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrqDh8D9rddAsO3Q6xGwmsw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -9110,7 +9110,7 @@
    "channel_id": "UCgqZaWV0S4VgLO7IxejECGQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgqZaWV0S4VgLO7IxejECGQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -9256,7 +9256,7 @@
    "channel_id": "UCSf-NCzjwcnXErUBW_qeFvA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSf-NCzjwcnXErUBW_qeFvA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -9402,7 +9402,7 @@
    "channel_id": "UC4q12NoPNySbVqwpw4iO5Vg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4q12NoPNySbVqwpw4iO5Vg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -9548,7 +9548,7 @@
    "channel_id": "UCbertc-gMbkkHuSmg0qwnxw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbertc-gMbkkHuSmg0qwnxw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -9694,7 +9694,7 @@
    "channel_id": "UCg-bp5lbxZEOESbM6tIg4Mg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCg-bp5lbxZEOESbM6tIg4Mg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -9840,7 +9840,7 @@
    "channel_id": "UCHft2O3J4VThaeFZ-TGUoAg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHft2O3J4VThaeFZ-TGUoAg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -9997,7 +9997,7 @@
    "channel_id": "UCB6-MdQvTZyf7gkIWTHcMPw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCB6-MdQvTZyf7gkIWTHcMPw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "ai-assisted",
@@ -10156,7 +10156,7 @@
    "channel_id": "UCb84H70UjL1iClqqU5HnefQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCb84H70UjL1iClqqU5HnefQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -10313,7 +10313,7 @@
    "channel_id": "UCi5fj9aPk2VcEZXuP6UHO5A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCi5fj9aPk2VcEZXuP6UHO5A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "ai-generated",
@@ -10484,7 +10484,7 @@
    "channel_id": "UChscOjjRfPVcmeMhBQQZVYw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChscOjjRfPVcmeMhBQQZVYw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -10630,7 +10630,7 @@
    "channel_id": "UC7q1gqhC89CEr69B44ihImg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7q1gqhC89CEr69B44ihImg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -10776,7 +10776,7 @@
    "channel_id": "UCkG3dMNPigwCGVpz6ejrmkg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkG3dMNPigwCGVpz6ejrmkg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:03",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -10922,7 +10922,7 @@
    "channel_id": "UCi3qVjDpJZyQfBdwbx1l0nw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCi3qVjDpJZyQfBdwbx1l0nw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -11099,7 +11099,7 @@
    "channel_id": "UCvUxz44l4_Nbgelw9I0XuBA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvUxz44l4_Nbgelw9I0XuBA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -11245,7 +11245,7 @@
    "channel_id": "UCj5sIUGKMlWxbzORwLuzCBg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCj5sIUGKMlWxbzORwLuzCBg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "ai 음악",
@@ -11262,7 +11262,7 @@
     {
      "id": "e1VXvTS8xxU",
      "title": "그러므로, 이제는 | 하나님의 자녀답게 살아가리 | 은혜에 응답하는 순종과 헌신의 찬양 | 감동 CCM 워십",
-     "published": "2027-01-02T03:21:33+00:00",
+     "published": "2027-01-02T11:15:09+00:00",
      "thumb": "https://i2.ytimg.com/vi/e1VXvTS8xxU/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=e1VXvTS8xxU",
      "ai_suspect": false,
@@ -11402,7 +11402,7 @@
    "channel_id": "UCMkN1AGlXIMHxZKWVJgZqww",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMkN1AGlXIMHxZKWVJgZqww",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -11614,7 +11614,7 @@
    "channel_id": "UCke2tBiZKouAYJQk1OONyaA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCke2tBiZKouAYJQk1OONyaA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -11801,20 +11801,42 @@
    "channel_id": "UCi3FAT-k888BqoOci1sTq7w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCi3FAT-k888BqoOci1sTq7w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
-     "video_id": "S7poDPSX15s",
-     "title": "출애굽기 8장 클래식 | 주와같은 이가 없는 줄을 알리이다! 🎵 AI구약찬양"
+     "video_id": "S6HFESvl7r8",
+     "title": "출애굽기 9장 클래식 | 불과 우박이 애굽 땅을 치니라! 🎵 AI구약찬양"
     },
     {
      "keyword": "AI",
-     "video_id": "g0F_pleI5KU",
-     "title": "출애굽기 8장 클래식 | 주와같은 이가 없는 줄을 알리이다! 🎵 AI구약찬양"
+     "video_id": "NHWlmD7Fh0E",
+     "title": "출애굽기 9장 클래식 | 불과 우박이 애굽 땅을 치니라! 🎵 AI구약찬양"
     }
    ],
    "videos": [
+    {
+     "id": "S6HFESvl7r8",
+     "title": "출애굽기 9장 클래식 | 불과 우박이 애굽 땅을 치니라! 🎵 AI구약찬양",
+     "published": "2027-01-02T13:13:20+00:00",
+     "thumb": "https://i4.ytimg.com/vi/S6HFESvl7r8/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=S6HFESvl7r8",
+     "ai_suspect": true,
+     "ai_hits": [
+      "AI 보컬/음성"
+     ]
+    },
+    {
+     "id": "NHWlmD7Fh0E",
+     "title": "출애굽기 9장 클래식 | 불과 우박이 애굽 땅을 치니라! 🎵 AI구약찬양",
+     "published": "2027-01-02T10:45:06+00:00",
+     "thumb": "https://i3.ytimg.com/vi/NHWlmD7Fh0E/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=NHWlmD7Fh0E",
+     "ai_suspect": true,
+     "ai_hits": [
+      "AI 보컬/음성"
+     ]
+    },
     {
      "id": "S7poDPSX15s",
      "title": "출애굽기 8장 클래식 | 주와같은 이가 없는 줄을 알리이다! 🎵 AI구약찬양",
@@ -11957,28 +11979,6 @@
      "ai_hits": [
       "AI 보컬/음성"
      ]
-    },
-    {
-     "id": "sFM493vgkmo",
-     "title": "출애굽기 2장 클래식 | 내가 그를 물에서 건져냈도다! 🎵 I Ai 구약찬양",
-     "published": "2026-12-19T10:45:27+00:00",
-     "thumb": "https://i4.ytimg.com/vi/sFM493vgkmo/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=sFM493vgkmo",
-     "ai_suspect": true,
-     "ai_hits": [
-      "AI 보컬/음성"
-     ]
-    },
-    {
-     "id": "lyne6i32woI",
-     "title": "출애굽기 1장 클래식 | 이스라엘을 억합할 수 없도다! 🎵I Ai 구약찬양",
-     "published": "2026-12-17T10:45:26+00:00",
-     "thumb": "https://i1.ytimg.com/vi/lyne6i32woI/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=lyne6i32woI",
-     "ai_suspect": true,
-     "ai_hits": [
-      "AI 보컬/음성"
-     ]
     }
    ],
    "feed_title": "AI 구약찬양"
@@ -11988,7 +11988,7 @@
    "channel_id": "UCwgKft1PCm1B_IugrY_rXsg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwgKft1PCm1B_IugrY_rXsg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -12179,7 +12179,7 @@
    "channel_id": "UCsJ9fbyoI86fiDe2DcnNS2g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsJ9fbyoI86fiDe2DcnNS2g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -12336,9 +12336,18 @@
    "channel_id": "UCgRd-bNer1aCv4ENWetEBIw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgRd-bNer1aCv4ENWetEBIw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "hPr9Oa8K3K4",
+     "title": "자녀의 흔들리지 않는 믿음을 구하는 어머니기도 | 기도와 찬양 Prayer Station #자녀기도 #어머니기도",
+     "published": "2027-01-02T11:37:26+00:00",
+     "thumb": "https://i1.ytimg.com/vi/hPr9Oa8K3K4/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=hPr9Oa8K3K4",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "ISHsPJWsxRE",
      "title": "자녀의 흔들리지 않는 믿음을 구하는 어머니기도 | 기도와 찬양 Prayer Station #자녀기도 #어머니기도",
@@ -12464,15 +12473,6 @@
      "url": "https://www.youtube.com/watch?v=cIM7jCDKVQA",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "V7YatkS1gUQ",
-     "title": "모든 감사와 영광 오직 주님께(한해감사찬양) | 기도와 찬양 Prayer Station #ccm #찬양 #감사찬양",
-     "published": "2026-12-28T21:05:10+00:00",
-     "thumb": "https://i3.ytimg.com/vi/V7YatkS1gUQ/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=V7YatkS1gUQ",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "기도와 찬양 Prayer Station"
@@ -12482,7 +12482,7 @@
    "channel_id": "UC5WE2gdJfYbKVLy24p7CC7Q",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5WE2gdJfYbKVLy24p7CC7Q",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -12667,7 +12667,7 @@
    "channel_id": "UC5NpM_CuQFZSmQZqgxOMBog",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5NpM_CuQFZSmQZqgxOMBog",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -12813,7 +12813,7 @@
    "channel_id": "UCrtouIlwflucAMGJTRJUaIg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrtouIlwflucAMGJTRJUaIg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "ai-assisted",
@@ -13020,7 +13020,7 @@
    "channel_id": "UCLNb7Hca71YHFevFht2RD4g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLNb7Hca71YHFevFht2RD4g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -13166,7 +13166,7 @@
    "channel_id": "UCWJRuPhp3VJ2sftcr0r-X9A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWJRuPhp3VJ2sftcr0r-X9A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -13293,7 +13293,7 @@
    "channel_id": "UC737Hk4OmzjPuVgmAlw5r1g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC737Hk4OmzjPuVgmAlw5r1g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -13450,7 +13450,7 @@
    "channel_id": "UC3iwxXzYEbjJE-BgXJj3y8A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3iwxXzYEbjJE-BgXJj3y8A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -13607,7 +13607,7 @@
    "channel_id": "UCTeYgKa2I85mmkmvn_kBPkA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTeYgKa2I85mmkmvn_kBPkA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "created with ai",
@@ -13802,7 +13802,7 @@
    "channel_id": "UCPyJ-QVNTEWCYeU_PnkAfmQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPyJ-QVNTEWCYeU_PnkAfmQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -13975,7 +13975,7 @@
    "channel_id": "UCLOdvToS1wYEvZqnkq0Jaxg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLOdvToS1wYEvZqnkq0Jaxg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "suno",
@@ -14134,12 +14134,158 @@
    ],
    "feed_title": "AI Worship Music"
   },
+  "lilyhymns": {
+   "name": "Lily Hymns",
+   "channel_id": "UCCVy4Vn7wzCBPut7C6Xm1mQ",
+   "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCVy4Vn7wzCBPut7C6Xm1mQ",
+   "ok": true,
+   "fetched_at_kst": "2027-01-02 22:25",
+   "ai_signals": [],
+   "videos": [
+    {
+     "id": "eKrF4Q5pXDs",
+     "title": "New Year Blessings with Amazing Grace 🌅 | 27 Old Hymns of Hope & Faith for 2027 (with Lyrics)",
+     "published": "2027-01-02T02:00:18+00:00",
+     "thumb": "https://i2.ytimg.com/vi/eKrF4Q5pXDs/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=eKrF4Q5pXDs",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "ZyFxRZ7iXtE",
+     "title": "27 Peaceful Morning Old Hymns of Gratitude & Hope 🌿 | It Is Well with My Soul (With Lyrics)",
+     "published": "2026-12-28T10:00:25+00:00",
+     "thumb": "https://i3.ytimg.com/vi/ZyFxRZ7iXtE/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=ZyFxRZ7iXtE",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "w0AHXvbz3h8",
+     "title": "We Wish You a Merry Christmas (Warm Classic Carol) 🎄 | Peaceful Holiday Lyrics #shorts #christmas",
+     "published": "2026-12-25T13:00:08+00:00",
+     "thumb": "https://i4.ytimg.com/vi/w0AHXvbz3h8/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=w0AHXvbz3h8",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "hfQiryUTa8A",
+     "title": "Go, Tell It on the Mountain (Christmas Hymn) 🕯️ | Classic Worship with Lyrics #shorts #christmas",
+     "published": "2026-12-25T01:00:07+00:00",
+     "thumb": "https://i1.ytimg.com/vi/hfQiryUTa8A/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=hfQiryUTa8A",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "CpZMzPxClQI",
+     "title": "Jingle Bells (Cozy Classic Christmas Carol) 🔔 | Warm Holiday Music with Lyrics #shorts #christmas",
+     "published": "2026-12-24T13:00:00+00:00",
+     "thumb": "https://i4.ytimg.com/vi/CpZMzPxClQI/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=CpZMzPxClQI",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "xwxv1itgHSk",
+     "title": "Joy to the World (Quiet Christmas Hymn) 🕯️ | Peaceful Worship with Lyrics #shorts #christmas #hymns",
+     "published": "2026-12-24T01:00:33+00:00",
+     "thumb": "https://i1.ytimg.com/vi/xwxv1itgHSk/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=xwxv1itgHSk",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "DQ9cb2RasrI",
+     "title": "It Came Upon the Midnight Clear — Peaceful Christmas Carol ❄️ #Hymns #Shorts #OLDhymns  #christmas",
+     "published": "2026-12-23T13:00:35+00:00",
+     "thumb": "https://i1.ytimg.com/vi/DQ9cb2RasrI/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=DQ9cb2RasrI",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "8v9X7wqO5IY",
+     "title": "The First Noel — Quiet Christmas Hymn for Peace 🕯️ #ChristmasHymns #Shorts #jesus #hymns",
+     "published": "2026-12-23T00:30:24+00:00",
+     "thumb": "https://i1.ytimg.com/vi/8v9X7wqO5IY/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=8v9X7wqO5IY",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "8267U_OJgfA",
+     "title": "20 Quiet Christmas Hymns & Carols with Lyrics 🕯️ | Peaceful Worship & Rest in Christ",
+     "published": "2026-12-22T02:00:12+00:00",
+     "thumb": "https://i1.ytimg.com/vi/8267U_OJgfA/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=8267U_OJgfA",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "2ufiDL5tHjA",
+     "title": "25 Old Hymns to Remind You That Jesus Loves You 💛 | Jesus Loves Me & More with Lyrics",
+     "published": "2026-12-19T11:00:32+00:00",
+     "thumb": "https://i3.ytimg.com/vi/2ufiDL5tHjA/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=2ufiDL5tHjA",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "8W53cQFUAg8",
+     "title": "27 Old Hymns with Lyrics 🌅 | The Old Rugged Cross & More – Morning Sing-Along with the Lord",
+     "published": "2026-12-13T10:30:28+00:00",
+     "thumb": "https://i1.ytimg.com/vi/8W53cQFUAg8/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=8W53cQFUAg8",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "fTB0bdh5Z-Q",
+     "title": "Greatest Old Hymns 🙏 31 Most Beloved Hymns with Lyrics | Blessed Assurance, Amazing Grace & More",
+     "published": "2026-12-04T10:30:05+00:00",
+     "thumb": "https://i3.ytimg.com/vi/fTB0bdh5Z-Q/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=fTB0bdh5Z-Q",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "Z-5Lv9ex75k",
+     "title": "Start Your Morning with Old Hymns 🌅 | 25 Beloved Hymns for Prayer & Gratitude with Lyrics",
+     "published": "2026-11-25T12:37:00+00:00",
+     "thumb": "https://i3.ytimg.com/vi/Z-5Lv9ex75k/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=Z-5Lv9ex75k",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "ukXJNNeu_44",
+     "title": "🎄 20 Joyful Christmas Hymns with Lyrics | Silent Night, O Holy Night, The First Noel & More",
+     "published": "2026-11-21T11:00:32+00:00",
+     "thumb": "https://i2.ytimg.com/vi/ukXJNNeu_44/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=ukXJNNeu_44",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "5RL7Km9Z_kU",
+     "title": "Joyful, Joyful, We Adore Thee ☀️ A Bright Old Hymn to Lift Your Day #hymns #lilyhymns #gospelmusic",
+     "published": "2026-11-15T02:00:30+00:00",
+     "thumb": "https://i2.ytimg.com/vi/5RL7Km9Z_kU/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=5RL7Km9Z_kU",
+     "ai_suspect": false,
+     "ai_hits": []
+    }
+   ],
+   "feed_title": "Lily Hymns"
+  },
   "myeongseong": {
    "name": "명성교회",
    "channel_id": "UCnCvSPesoxJJgVtWxHuVEPQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnCvSPesoxJJgVtWxHuVEPQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -14285,7 +14431,7 @@
    "channel_id": "UCIItIEnZPjKo0eqvq9qIJAg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIItIEnZPjKo0eqvq9qIJAg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -14431,18 +14577,9 @@
    "channel_id": "UCRCxmthIPRHNXxa07_4jaNg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRCxmthIPRHNXxa07_4jaNg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
-    {
-     "id": "GZSmGCoDmVw",
-     "title": "영락교회 신년기도회 생방송",
-     "published": "2027-01-02T04:46:06+00:00",
-     "thumb": "https://i4.ytimg.com/vi/GZSmGCoDmVw/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=GZSmGCoDmVw",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
     {
      "id": "zZcmIizuwq4",
      "title": "2027년 1월 3일(주일)-김운성 목사와 함께하는 말씀산책",
@@ -14568,6 +14705,15 @@
      "url": "https://www.youtube.com/watch?v=mWnDHLERmN0",
      "ai_suspect": false,
      "ai_hits": []
+    },
+    {
+     "id": "6smZnmOYOuQ",
+     "title": "2026년 12월 31일 새벽기도회",
+     "published": "2026-12-30T21:00:51+00:00",
+     "thumb": "https://i3.ytimg.com/vi/6smZnmOYOuQ/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=6smZnmOYOuQ",
+     "ai_suspect": false,
+     "ai_hits": []
     }
    ],
    "feed_title": "영락교회"
@@ -14577,7 +14723,7 @@
    "channel_id": "UCfJqjGzxG09kzLNDkYJJegA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfJqjGzxG09kzLNDkYJJegA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -14734,7 +14880,7 @@
    "channel_id": "UCdUkQwI7Ozo5KnTGMPhzuhw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdUkQwI7Ozo5KnTGMPhzuhw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -14880,24 +15026,24 @@
    "channel_id": "UCctXsTmxLVtoGCe6yuMehVw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCctXsTmxLVtoGCe6yuMehVw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "m3WQUXFrXSA",
+     "title": "새벽기도회 | 시편 143:7~12 | 권혁근 목사 | 20270102",
+     "published": "2027-01-02T10:25:28+00:00",
+     "thumb": "https://i2.ytimg.com/vi/m3WQUXFrXSA/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=m3WQUXFrXSA",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "h7LqrnmqQ04",
      "title": "충현교회 실시간",
      "published": "2027-01-02T04:28:47+00:00",
      "thumb": "https://i1.ytimg.com/vi/h7LqrnmqQ04/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=h7LqrnmqQ04",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "m3WQUXFrXSA",
-     "title": "새벽기도회 | 시편 143:7~12 | 권혁근 목사 | 20270102",
-     "published": "2027-01-01T02:57:54+00:00",
-     "thumb": "https://i2.ytimg.com/vi/m3WQUXFrXSA/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=m3WQUXFrXSA",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -15026,7 +15172,7 @@
    "channel_id": "UCM1lj8Gqmiw_aqTKqYNXcSQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCM1lj8Gqmiw_aqTKqYNXcSQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -15035,6 +15181,15 @@
     }
    ],
    "videos": [
+    {
+     "id": "C_Mdwt0fZh0",
+     "title": "2027년 1월 2일 (토) / 이른아침예배 / 김종인 목사",
+     "published": "2027-01-02T10:24:44+00:00",
+     "thumb": "https://i4.ytimg.com/vi/C_Mdwt0fZh0/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=C_Mdwt0fZh0",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "fNKhSz9hrk0",
      "title": "[새문안교회 이상학목사 설교] 헤어질 결심, 일어설 결심 (이사야 43:16~21)",
@@ -15050,15 +15205,6 @@
      "published": "2027-01-01T22:01:35+00:00",
      "thumb": "https://i3.ytimg.com/vi/R4P_WiDkOMk/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=R4P_WiDkOMk",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "C_Mdwt0fZh0",
-     "title": "2027년 1월 2일 (토) / 이른아침예배 / 김종인 목사",
-     "published": "2027-01-01T03:12:39+00:00",
-     "thumb": "https://i4.ytimg.com/vi/C_Mdwt0fZh0/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=C_Mdwt0fZh0",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -15178,7 +15324,7 @@
    "channel_id": "UCg8O_btGQIK-C7xZgmM6u8A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCg8O_btGQIK-C7xZgmM6u8A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -15324,7 +15470,7 @@
    "channel_id": "UCkoI24hotsNceF6houQj__Q",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkoI24hotsNceF6houQj__Q",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -15470,7 +15616,7 @@
    "channel_id": "UCN00h-iuCithcXb8AxITs3g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCN00h-iuCithcXb8AxITs3g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -15484,7 +15630,7 @@
     },
     {
      "id": "7bD83iPjh4g",
-     "title": "2027. 1. 2.(토) 제주영락교회 새벽기도회ㅣ이광재 담임목사",
+     "title": "2027. 1. 3.(주일) 제주영락교회 1부예배ㅣ이광재 담임목사",
      "published": "2027-01-01T20:30:20+00:00",
      "thumb": "https://i4.ytimg.com/vi/7bD83iPjh4g/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=7bD83iPjh4g",
@@ -15616,7 +15762,7 @@
    "channel_id": "UCCUiwnIMfFpig9Ui0u4y3Rg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCUiwnIMfFpig9Ui0u4y3Rg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -15762,7 +15908,7 @@
    "channel_id": "UCetdj5X51mI_RLGXd0UQW3w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCetdj5X51mI_RLGXd0UQW3w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -15908,7 +16054,7 @@
    "channel_id": "UCSzxIvfnVwcvnytUK7NemfA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSzxIvfnVwcvnytUK7NemfA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -16054,7 +16200,7 @@
    "channel_id": "UCCATFGVyXoa361VN6lELz3w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCATFGVyXoa361VN6lELz3w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -16200,18 +16346,9 @@
    "channel_id": "UCapBxZyEfCAjx0udd3DWsgQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCapBxZyEfCAjx0udd3DWsgQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
-    {
-     "id": "hS9GK2SuqsI",
-     "title": "[LIVE] 말씀, 야곱 총회의 기업 1ㅣ소강석 목사 설교 l 신년축복성회 \"돌계단의 이름 새기기\" (1/2)",
-     "published": "2027-01-02T09:45:32+00:00",
-     "thumb": "https://i1.ytimg.com/vi/hS9GK2SuqsI/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=hS9GK2SuqsI",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
     {
      "id": "kh_I4xXc9y4",
      "title": "소강석 목사 주일설교『먼저 돌계단의 꿈을 꾸라』#소강석 #소강석목사 #새에덴교회",
@@ -16337,6 +16474,15 @@
      "url": "https://www.youtube.com/watch?v=JWnxRInE4p0",
      "ai_suspect": false,
      "ai_hits": []
+    },
+    {
+     "id": "v4olwNvktns",
+     "title": "소강석 목사┃삶의 겨울이 오기 전에 #소강석 #소강석목사 #새에덴교회",
+     "published": "2026-11-29T08:05:06+00:00",
+     "thumb": "https://i3.ytimg.com/vi/v4olwNvktns/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=v4olwNvktns",
+     "ai_suspect": false,
+     "ai_hits": []
     }
    ],
    "feed_title": "새에덴교회"
@@ -16346,7 +16492,7 @@
    "channel_id": "UCMeDaRRVSsnJzbjFN4gNfqg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMeDaRRVSsnJzbjFN4gNfqg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -16492,9 +16638,18 @@
    "channel_id": "UCiTVak4zXwou9IDXacjFl7w",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiTVak4zXwou9IDXacjFl7w",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "TSsEZj6mfIY",
+     "title": "27.01.03 (주) 아는 만큼 보입니다ㅣ시편 89:45~51ㅣ이슬기 목사 [새로남교회]",
+     "published": "2027-01-02T12:33:53+00:00",
+     "thumb": "https://i1.ytimg.com/vi/TSsEZj6mfIY/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=TSsEZj6mfIY",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "ofbKizScHS0",
      "title": "2027 새해, 은혜로 새롭게 일어납시다!",
@@ -16620,15 +16775,6 @@
      "url": "https://www.youtube.com/watch?v=SIXtH-7spFE",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "nkfXgz7tgVU",
-     "title": "시온성과 같은 교회ㅣ수료생 대표 감사찬양ㅣ26.12.30 (수)",
-     "published": "2026-12-30T21:20:55+00:00",
-     "thumb": "https://i3.ytimg.com/vi/nkfXgz7tgVU/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=nkfXgz7tgVU",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "새로남교회"
@@ -16638,24 +16784,24 @@
    "channel_id": "UCuWebi6hqVRFsvb6UmWr9Qg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuWebi6hqVRFsvb6UmWr9Qg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "vd8ladAHBtw",
+     "title": "2027-01-02 (토)ㅣ대구동신교회 새벽기도회ㅣ마태복음 1:18-25ㅣ한진석 전도사",
+     "published": "2027-01-02T10:36:55+00:00",
+     "thumb": "https://i3.ytimg.com/vi/vd8ladAHBtw/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=vd8ladAHBtw",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "W3mdMa6fvgc",
      "title": "2027-01-02 (토)ㅣ대구동신교회 새벽기도회ㅣ마태복음 1:18-25ㅣ한진석 전도사",
      "published": "2027-01-01T22:01:03+00:00",
      "thumb": "https://i4.ytimg.com/vi/W3mdMa6fvgc/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=W3mdMa6fvgc",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "vd8ladAHBtw",
-     "title": "2027-01-02 (토)ㅣ대구동신교회 새벽기도회ㅣ마태복음 1:18-25ㅣ한진석 전도사",
-     "published": "2026-12-31T12:42:59+00:00",
-     "thumb": "https://i3.ytimg.com/vi/vd8ladAHBtw/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=vd8ladAHBtw",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -16784,7 +16930,7 @@
    "channel_id": "UCjXgp4gK0WN75zaDhfXOgdA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjXgp4gK0WN75zaDhfXOgdA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -16930,7 +17076,7 @@
    "channel_id": "UCj4KAzxrIbyPZuBSLdzjoEQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCj4KAzxrIbyPZuBSLdzjoEQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -17076,7 +17222,7 @@
    "channel_id": "UCr1nMkVgUEUqFEqei1VvF3Q",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCr1nMkVgUEUqFEqei1VvF3Q",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -17177,7 +17323,7 @@
    "channel_id": "UCFJrKLtMEjhibI6gJav6F3g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFJrKLtMEjhibI6gJav6F3g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -17323,7 +17469,7 @@
    "channel_id": "UCdyL69IH7WHJHOGhtejC8bQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdyL69IH7WHJHOGhtejC8bQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -17469,7 +17615,7 @@
    "channel_id": "UC6ySGVEgX_j-WGsHfhgK8EQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ySGVEgX_j-WGsHfhgK8EQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -17615,7 +17761,7 @@
    "channel_id": "UCmC-2K5RBkfOfxuLw7bHgDA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmC-2K5RBkfOfxuLw7bHgDA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -17761,7 +17907,7 @@
    "channel_id": "UCOSm6GMCn6cHUWrI_NMnJWg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOSm6GMCn6cHUWrI_NMnJWg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -17907,7 +18053,7 @@
    "channel_id": "UCRB69CTifmGJoZcL6RWKaHg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRB69CTifmGJoZcL6RWKaHg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -18053,7 +18199,7 @@
    "channel_id": "UCZXCfvbM7C0WYqdovGMg5Xg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZXCfvbM7C0WYqdovGMg5Xg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -18199,7 +18345,7 @@
    "channel_id": "UCv5AjWWZOQb0gmnNVf9Qv8g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCv5AjWWZOQb0gmnNVf9Qv8g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -18345,7 +18491,7 @@
    "channel_id": "UC7xGYPwsiujG1kJlUYslAaA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7xGYPwsiujG1kJlUYslAaA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -18491,9 +18637,18 @@
    "channel_id": "UCXqhBHxis-hT7XCl1RWwStw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXqhBHxis-hT7XCl1RWwStw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "Nb43Rb9Y8t8",
+     "title": "1월 1일(금) 신년 특별 밤기도회(셋째 날) \"주의 이름을 부르라\", 로마서 10장 13절, 설교자 : 고한율 목사, 은곡교회",
+     "published": "2027-01-02T11:54:45+00:00",
+     "thumb": "https://i3.ytimg.com/vi/Nb43Rb9Y8t8/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=Nb43Rb9Y8t8",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "Xid-zaIGbM4",
      "title": "1월 1일(금) 신년 특별 밤기도회(셋째 날) \"주의 이름을 부르라\", 로마서 10장 13절, 설교자 : 고한율 목사, 은곡교회",
@@ -18619,15 +18774,6 @@
      "url": "https://www.youtube.com/watch?v=w_gAlZNIkeg",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "j8ChCE9RUdw",
-     "title": "12월 25일 성탄절 감사예배, \"마리아의 찬송 (2)\", 누가복음 1장 51~55절, 고한율 목사",
-     "published": "2026-12-25T02:52:34+00:00",
-     "thumb": "https://i3.ytimg.com/vi/j8ChCE9RUdw/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=j8ChCE9RUdw",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "은곡교회_합신"
@@ -18637,7 +18783,7 @@
    "channel_id": "UCBeizurb4hkZ82USXzXD3ZA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBeizurb4hkZ82USXzXD3ZA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -18783,7 +18929,7 @@
    "channel_id": "UCtkcO6T6C6E2w_POQ0UqQiA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCtkcO6T6C6E2w_POQ0UqQiA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -18929,7 +19075,7 @@
    "channel_id": "UC9jzYT9SrrNwVOBqsPfKqYw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9jzYT9SrrNwVOBqsPfKqYw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -19075,7 +19221,7 @@
    "channel_id": "UCEHLHJ91LIAgAmxp2b8EVnw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEHLHJ91LIAgAmxp2b8EVnw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -19221,7 +19367,7 @@
    "channel_id": "UCjXMsndMsc538jppd4zqnCg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjXMsndMsc538jppd4zqnCg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -19367,7 +19513,7 @@
    "channel_id": "UC8XsX2FEj61FL20MlTDjV8g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8XsX2FEj61FL20MlTDjV8g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -19513,7 +19659,7 @@
    "channel_id": "UCnCnOn2Lihq9PCF2BqB9Tog",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnCnOn2Lihq9PCF2BqB9Tog",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "AI",
@@ -19676,9 +19822,18 @@
    "channel_id": "UCknJsyw7oW7j3xco2hIkSgw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCknJsyw7oW7j3xco2hIkSgw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "mIFJp_XSZXY",
+     "title": "2027년 1월 2일(토) [새벽예배] 설교 : 김재덕 목사",
+     "published": "2027-01-02T10:40:08+00:00",
+     "thumb": "https://i2.ytimg.com/vi/mIFJp_XSZXY/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=mIFJp_XSZXY",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "uMdGt3N10g4",
      "title": "영적인 결핍 순복음강남교회 이장균 목사님 설교말씀 중",
@@ -19703,15 +19858,6 @@
      "published": "2027-01-01T22:00:09+00:00",
      "thumb": "https://i3.ytimg.com/vi/rCypIrfjR04/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=rCypIrfjR04",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "mIFJp_XSZXY",
-     "title": "2027년 1월 2일(토) [새벽예배] 설교 : 김재덕 목사",
-     "published": "2027-01-01T12:48:12+00:00",
-     "thumb": "https://i2.ytimg.com/vi/mIFJp_XSZXY/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=mIFJp_XSZXY",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -19822,24 +19968,24 @@
    "channel_id": "UCSqJs1BACYJs7oyiLxOu8SQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSqJs1BACYJs7oyiLxOu8SQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "8rEIPvwWcxw",
+     "title": "2027.1.2(토) 3대 온 가족 신년축복 토요예배",
+     "published": "2027-01-02T11:38:44+00:00",
+     "thumb": "https://i1.ytimg.com/vi/8rEIPvwWcxw/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=8rEIPvwWcxw",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "r07fuWOBpOo",
      "title": "🔴 2027.1.3(주일) 여의도순복음분당교회 주일예배 Live",
      "published": "2027-01-01T23:10:48+00:00",
      "thumb": "https://i3.ytimg.com/vi/r07fuWOBpOo/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=r07fuWOBpOo",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "8rEIPvwWcxw",
-     "title": "2027.1.2(토) 3대 온 가족 신년축복 토요예배",
-     "published": "2027-01-01T02:54:14+00:00",
-     "thumb": "https://i1.ytimg.com/vi/8rEIPvwWcxw/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=8rEIPvwWcxw",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -19968,7 +20114,7 @@
    "channel_id": "UCWc2bf2SabfFF9UelS03gTQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWc2bf2SabfFF9UelS03gTQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -20114,7 +20260,7 @@
    "channel_id": "UC_E4t3o1-W9pjtinYhIfK3A",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_E4t3o1-W9pjtinYhIfK3A",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "예배 실황",
@@ -20129,11 +20275,11 @@
    ],
    "videos": [
     {
-     "id": "9Pm8TS94w3E",
-     "title": "270101 열두광주리 신년축복성회 실황",
-     "published": "2027-01-02T01:24:19+00:00",
-     "thumb": "https://i2.ytimg.com/vi/9Pm8TS94w3E/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=9Pm8TS94w3E",
+     "id": "KYv3PUDNc7s",
+     "title": "270102 열두광주리 신년축복성회 실황",
+     "published": "2027-01-02T12:58:13+00:00",
+     "thumb": "https://i4.ytimg.com/vi/KYv3PUDNc7s/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=KYv3PUDNc7s",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -20143,6 +20289,24 @@
      "published": "2027-01-01T13:05:10+00:00",
      "thumb": "https://i1.ytimg.com/vi/De3c-33O1Vo/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=De3c-33O1Vo",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "9GUUw6A2Fp8",
+     "title": "[광주순복음교회] 열두광주리 신년축복성회 2027년 1월 2일 너희가 먹을 것을 주라 - 한상인 담임목사 [마가복음 6:41-44]",
+     "published": "2027-01-02T12:56:19+00:00",
+     "thumb": "https://i2.ytimg.com/vi/9GUUw6A2Fp8/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=9GUUw6A2Fp8",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "9Pm8TS94w3E",
+     "title": "270101 열두광주리 신년축복성회 실황",
+     "published": "2027-01-02T01:24:19+00:00",
+     "thumb": "https://i2.ytimg.com/vi/9Pm8TS94w3E/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=9Pm8TS94w3E",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -20244,24 +20408,6 @@
      "url": "https://www.youtube.com/watch?v=rYO4iErOhTY",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "-80HW3pNK64",
-     "title": "261227 주일1부예배 실황",
-     "published": "2026-12-27T15:54:41+00:00",
-     "thumb": "https://i2.ytimg.com/vi/-80HW3pNK64/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=-80HW3pNK64",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "N2xwpXi6NsA",
-     "title": "[광주순복음교회] 주일예배 2026년 12월 27일 만유의 통치와 하나님 나라의 완성 - 한상인 담임목사 [고린도전서 15:22-28]",
-     "published": "2026-12-27T04:09:14+00:00",
-     "thumb": "https://i3.ytimg.com/vi/N2xwpXi6NsA/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=N2xwpXi6NsA",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "광주순복음교회"
@@ -20271,7 +20417,7 @@
    "channel_id": "UC51A8N_ma6BpLhGFEllhAPw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC51A8N_ma6BpLhGFEllhAPw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -20417,7 +20563,7 @@
    "channel_id": "UC8Ocm22qdmr_7n1XWvGpQAQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8Ocm22qdmr_7n1XWvGpQAQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -20563,7 +20709,7 @@
    "channel_id": "UC9Cgz6g3LILuCKZYhr70BOw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9Cgz6g3LILuCKZYhr70BOw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -20709,7 +20855,7 @@
    "channel_id": "UCaehqzSQB0qgIv1tb7d_s1Q",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaehqzSQB0qgIv1tb7d_s1Q",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -20855,7 +21001,7 @@
    "channel_id": "UCpqP-UCM2s5wBFso8Athi3g",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpqP-UCM2s5wBFso8Athi3g",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -21001,7 +21147,7 @@
    "channel_id": "UC4QS9PLkmDuF2kD3PAnJLvw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4QS9PLkmDuF2kD3PAnJLvw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -21147,7 +21293,7 @@
    "channel_id": "UCQbdtg1BYYpTfypCvvOeAEg",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQbdtg1BYYpTfypCvvOeAEg",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -21293,7 +21439,7 @@
    "channel_id": "UCAe_HMozDuiwRjKy31U4cgA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCAe_HMozDuiwRjKy31U4cgA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -21439,7 +21585,7 @@
    "channel_id": "UCMXGpmuKXu8hSyCtudle2aA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMXGpmuKXu8hSyCtudle2aA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -21585,9 +21731,18 @@
    "channel_id": "UCPW8BF7ub-1BtxPU11MrtYw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPW8BF7ub-1BtxPU11MrtYw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "DoU_7E-Y8vc",
+     "title": "예배는 언제 시작될까?",
+     "published": "2027-01-02T10:00:09+00:00",
+     "thumb": "https://i1.ytimg.com/vi/DoU_7E-Y8vc/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=DoU_7E-Y8vc",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "HOgswgGMoIw",
      "title": "얼어붙은 돌을 찬 아이",
@@ -21713,15 +21868,6 @@
      "url": "https://www.youtube.com/watch?v=fm54U2rrCoE",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "2IMgNDKK9Ho",
-     "title": "천사를 만나면 반가울까요?",
-     "published": "2026-12-27T04:00:34+00:00",
-     "thumb": "https://i3.ytimg.com/vi/2IMgNDKK9Ho/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=2IMgNDKK9Ho",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "대전반석침례교회"
@@ -21731,12 +21877,12 @@
    "channel_id": "UCgXJmlu2LWSP8oeGWVMEjLw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgXJmlu2LWSP8oeGWVMEjLw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
      "id": "ArXEpCR5RwA",
-     "title": "2027-01-02 (주) 2027년, 하나님과 함께 갑시다 | 김성봉 목사 | 서울침례교회 주일예배 |",
+     "title": "2027-01-03 (주) 2027년, 하나님과 함께 갑시다 | 김성봉 목사 | 서울침례교회 주일예배 |",
      "published": "2027-01-02T10:02:36+00:00",
      "thumb": "https://i2.ytimg.com/vi/ArXEpCR5RwA/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=ArXEpCR5RwA",
@@ -21877,20 +22023,38 @@
    "channel_id": "UCEokLLpJyWyQmahem50qoOA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEokLLpJyWyQmahem50qoOA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
+    {
+     "keyword": "예배 실황",
+     "video_id": "skIM1cSnpRw",
+     "title": "말씀과 사랑으로 세워지는 공동체 (1) (디모데후서 3:16~17, 요한일서 4:11) | 김종성 목사 | 2027년 1월 3일 부산침례교회 주일2부 예배 실황"
+    },
     {
      "keyword": "예배 실황",
      "video_id": "YN_FTD30ntQ",
      "title": "산을 만나면 길을 내면 됩니다 (이사야 43:1) | 김종성 목사 | 2026년 12월 31일 부산침례교회 송구영신예배 실황"
-    },
-    {
-     "keyword": "예배 실황",
-     "video_id": "MidhvK2efUA",
-     "title": "예수님은 헌신을 기억하십니다 (마태복음 26:6~13) | 김종성 목사 | 2026년 12월 27일 부산침례교회 주일2부 예배 실황"
     }
    ],
    "videos": [
+    {
+     "id": "G_d6GtN31UU",
+     "title": "말씀과 사랑으로 세워지는 공동체 (2) (디모데후서 3:16~17, 요한일서 4:11) | 김종성 목사 | 부산침례교회 주일 오후 예배  27년 1월 3일",
+     "published": "2027-01-02T13:17:09+00:00",
+     "thumb": "https://i4.ytimg.com/vi/G_d6GtN31UU/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=G_d6GtN31UU",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "skIM1cSnpRw",
+     "title": "말씀과 사랑으로 세워지는 공동체 (1) (디모데후서 3:16~17, 요한일서 4:11) | 김종성 목사 | 2027년 1월 3일 부산침례교회 주일2부 예배 실황",
+     "published": "2027-01-02T13:13:46+00:00",
+     "thumb": "https://i4.ytimg.com/vi/skIM1cSnpRw/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=skIM1cSnpRw",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "YN_FTD30ntQ",
      "title": "산을 만나면 길을 내면 됩니다 (이사야 43:1) | 김종성 목사 | 2026년 12월 31일 부산침례교회 송구영신예배 실황",
@@ -22007,24 +22171,6 @@
      "url": "https://www.youtube.com/watch?v=3MvyqP7LC0c",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "3jaGyiI1Cdo",
-     "title": "인생의 풍랑에도 주님이 함께 하십니다 (마태복음 14:22~33) | 김종성 목사 | 2026년 11월 22일 부산침례교회 주일2부 예배",
-     "published": "2026-11-22T08:06:28+00:00",
-     "thumb": "https://i4.ytimg.com/vi/3jaGyiI1Cdo/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=3jaGyiI1Cdo",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "UP-RA5yXPfg",
-     "title": "사랑하는 아버지가 기다리십니다 (누가복음 15:11~24) | 김종성 목사 | 2026년 11월 15일 부산침례교회 주일2부 예배 실황",
-     "published": "2026-11-15T17:22:18+00:00",
-     "thumb": "https://i2.ytimg.com/vi/UP-RA5yXPfg/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=UP-RA5yXPfg",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "기독교한국침례회 부산교회"
@@ -22034,7 +22180,7 @@
    "channel_id": "UCJ7QzSNSN3GuupB0Za3Xhgw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJ7QzSNSN3GuupB0Za3Xhgw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "라이브",
@@ -22191,7 +22337,7 @@
    "channel_id": "UCN0jjLjtmHMQan6jHDEf1yw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCN0jjLjtmHMQan6jHDEf1yw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [],
    "videos": [
     {
@@ -22337,7 +22483,7 @@
    "channel_id": "UCfcJaftnme7lJE8bHvOlvHw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfcJaftnme7lJE8bHvOlvHw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:25",
    "ai_signals": [
     {
      "keyword": "예배 실황",
@@ -22494,7 +22640,7 @@
    "channel_id": "UC-7TPIee1r0cotOPTM5LCYA",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-7TPIee1r0cotOPTM5LCYA",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:26",
    "ai_signals": [],
    "videos": [
     {
@@ -22530,6 +22676,15 @@
      "published": "2027-01-01T01:59:09+00:00",
      "thumb": "https://i4.ytimg.com/vi/g6JdJqMu5BM/hqdefault.jpg",
      "url": "https://www.youtube.com/watch?v=g6JdJqMu5BM",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "kRIgXNHLAUg",
+     "title": "270102 CHANGE 시리즈 I. \"예수님 안에서, SHIFT(전환)\" 박은성 담임목사",
+     "published": "2027-01-01T01:12:20+00:00",
+     "thumb": "https://i4.ytimg.com/vi/kRIgXNHLAUg/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=kRIgXNHLAUg",
      "ai_suspect": false,
      "ai_hits": []
     },
@@ -22622,15 +22777,6 @@
      "url": "https://www.youtube.com/watch?v=kZCQ8kvjMv0",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "gQ_iw8ouryo",
-     "title": "26123Morning with Bible | 요한복음 1장 | 손인원 목사",
-     "published": "2026-12-24T02:02:31+00:00",
-     "thumb": "https://i4.ytimg.com/vi/gQ_iw8ouryo/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=gQ_iw8ouryo",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "LA 영락교회 (YNC)"
@@ -22640,9 +22786,27 @@
    "channel_id": "UChHYs_H_lWNlQNexf_m3YFQ",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChHYs_H_lWNlQNexf_m3YFQ",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:26",
    "ai_signals": [],
    "videos": [
+    {
+     "id": "TsvJNYLCJCQ",
+     "title": "[2027.1.2] 새해맞이 특별새벽기도회 | 성령을 통한 기쁨 (행2:25-33) - 전대혁 목사",
+     "published": "2027-01-02T13:02:04+00:00",
+     "thumb": "https://i1.ytimg.com/vi/TsvJNYLCJCQ/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=TsvJNYLCJCQ",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
+    {
+     "id": "lKZmxEdSQuA",
+     "title": "[2027.1.2] 새해맞이 특별새벽기도회 | 성령을 통한 기쁨 (행2:25-33) - 전대혁 목사",
+     "published": "2027-01-02T10:49:01+00:00",
+     "thumb": "https://i1.ytimg.com/vi/lKZmxEdSQuA/hqdefault.jpg",
+     "url": "https://www.youtube.com/watch?v=lKZmxEdSQuA",
+     "ai_suspect": false,
+     "ai_hits": []
+    },
     {
      "id": "2Od_lg8v_Xk",
      "title": "[2026.12.31] 토론토영락교회 송구영신예배 (11pm)",
@@ -22759,24 +22923,6 @@
      "url": "https://www.youtube.com/watch?v=WsMsCXdcJpU",
      "ai_suspect": false,
      "ai_hits": []
-    },
-    {
-     "id": "gqmLK8kmQsU",
-     "title": "[2026.12.25] 새벽기도회 (역대하 30장) - 심홍섭 목사",
-     "published": "2026-12-25T23:42:30+00:00",
-     "thumb": "https://i4.ytimg.com/vi/gqmLK8kmQsU/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=gqmLK8kmQsU",
-     "ai_suspect": false,
-     "ai_hits": []
-    },
-    {
-     "id": "Fmu8ahE-T7s",
-     "title": "[2026.12.23] 예수님, 여기 빈 방 있어요 (누가복음 2장 4-7절) - 김승헌 목사",
-     "published": "2026-12-25T12:20:12+00:00",
-     "thumb": "https://i3.ytimg.com/vi/Fmu8ahE-T7s/hqdefault.jpg",
-     "url": "https://www.youtube.com/watch?v=Fmu8ahE-T7s",
-     "ai_suspect": false,
-     "ai_hits": []
     }
    ],
    "feed_title": "토론토영락교회 Young Nak Church of Toronto"
@@ -22786,7 +22932,7 @@
    "channel_id": "UCcNAi0Cztgxw3fWgbfTdwrw",
    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCcNAi0Cztgxw3fWgbfTdwrw",
    "ok": true,
-   "fetched_at_kst": "2027-01-02 19:04",
+   "fetched_at_kst": "2027-01-02 22:26",
    "ai_signals": [],
    "videos": [
     {
