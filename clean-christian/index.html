@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="바른말씀 필터 — 건전한 기독교 유튜브 채널 32곳을 모아 보여 주는 무료·비영리 2단계 샘플. 설교·실제 찬양·AI 찬양·간증·성경 공부·추천 앱 9개, 최신 영상 목록, ⭐ 내 관심 통합 피드.">
+<meta name="description" content="바른말씀 필터 — 건전한 기독교 유튜브 채널 32곳을 모아 보여 주는 무료·비영리 3단계 샘플. 설교·실제 찬양·AI 찬양·간증·성경 공부·추천 앱 9개, 최신 영상 목록, ⭐ 내 관심 통합 피드, 필터링 기준, 성경 공부 6단계 과정, 설교 본문 66권·절기·주제 필터.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#163a63">
-<title>바른말씀 필터 · 2단계 (채널 32 · 최신 영상 · 추천 앱 9)</title>
+<title>바른말씀 필터 · 3단계 (채널 32 · 최신 영상 · 성경 공부 6과정 · 설교 본문·절기·주제)</title>
 <style>
 /* ===== 기본 변수 (라이트) ===== */
 :root{
@@ -75,11 +75,18 @@ button{font:inherit;color:inherit}
 .tool[aria-pressed="true"]{background:#fff;color:#163a63;border-color:#fff}
 .lead{margin:.55rem 0 .6rem;font-size:.86rem;color:var(--hero-sub);line-height:1.5}
 .lead b{color:#fff}
-.searchbar{display:flex;gap:.45rem;align-items:stretch}
-.hints{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin-top:.45rem;font-size:.76rem;color:var(--hero-sub)}
-.hint{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:.12rem .6rem;font-size:.78rem;font-weight:700;cursor:pointer;min-height:1.9rem}
-.hint:hover{background:rgba(255,255,255,.22)}
-.search-field{flex:1;min-width:0;display:flex;align-items:center;gap:.4rem;background:#fff;border-radius:.8rem;padding:0 .7rem;border:2px solid transparent}
+.searchbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:stretch}
+.search-actions{display:flex;gap:.45rem;flex:1 1 100%;min-width:0}
+.search-actions>button{flex:1 1 0;justify-content:center}
+.btn-criteria{background:#ffd98a;color:#3c2900;border:0;border-radius:.8rem;padding:.35rem .8rem;font-weight:900;font-size:.86rem;cursor:pointer;white-space:nowrap;min-height:2.6rem;display:inline-flex;align-items:center;gap:.25rem}
+.btn-criteria:hover{filter:brightness(.96)}
+.search-field{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:.4rem;background:#fff;border-radius:.8rem;padding:0 .7rem;border:2px solid transparent}
+@media (min-width:720px){
+  .searchbar{flex-wrap:nowrap}
+  .search-field{flex:1 1 auto}
+  .search-actions{flex:0 0 auto}
+  .search-actions>button{flex:0 0 auto}
+}
 .search-field:focus-within{border-color:#ffd98a}
 .search-field>span{font-size:1rem;line-height:1;flex:0 0 auto}
 .search-field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#14212f;font-size:1rem;font-weight:700;padding:.55rem 0;min-height:2.6rem;font-family:inherit}
@@ -232,6 +239,63 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
 .btn-store.alt:hover{border-color:var(--primary-2)}
 .app-verify{margin:0;font-size:.78rem;color:var(--muted);line-height:1.5;border-top:1px dashed var(--line);padding-top:.5rem}
 
+/* ===== 3단계: 필터링 기준 모달 ===== */
+.crit-lead{margin:.35rem 0 .6rem !important;font-size:.95rem !important;color:var(--text2) !important;line-height:1.6}
+.crit-list{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.5rem}
+.crit-list li{background:var(--bg);border:1px solid var(--line);border-radius:.8rem;padding:.6rem .7rem;font-size:.95rem;line-height:1.65;color:var(--text2)}
+.crit-list li .crit-h{display:block;color:var(--text);font-size:1rem;font-weight:900;margin-bottom:.15rem;line-height:1.4}
+.crit-list li b{color:var(--text);font-weight:800}
+.crit-list code{font-family:inherit;background:var(--primary-soft);color:var(--chip-on-ink);border-radius:.4rem;padding:.02rem .35rem;font-weight:800;font-size:.9em;white-space:nowrap}
+
+/* ===== 3단계: 공통 전체폭 카드 ===== */
+.card.full{grid-column:1 / -1}
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.track{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:.8rem;padding:.48rem .58rem;cursor:pointer;min-height:3.7rem;color:var(--text);min-width:0}
+.track:hover{border-color:var(--primary-2)}
+.track .tk-name{font-weight:900;font-size:.95rem;line-height:1.3;word-break:keep-all}
+.track .tk-desc{font-size:.76rem;color:var(--muted);line-height:1.4;word-break:keep-all}
+.track[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-line);color:var(--chip-on-ink)}
+.track[aria-pressed="true"] .tk-desc{color:var(--chip-on-ink)}
+.track.track-all{grid-column:1 / -1;flex-direction:row;align-items:center;gap:.5rem;min-height:2.9rem}
+.track.track-all .tk-name{flex:0 0 auto}
+.track.track-all .tk-desc{margin-left:auto;text-align:right}
+.match-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.match-title{margin:0;font-size:1rem;font-weight:900;line-height:1.35;color:var(--text)}
+.match-count{display:inline-flex;align-items:center;border-radius:999px;background:var(--primary-soft);color:var(--chip-on-ink);font-weight:900;font-size:.8rem;padding:.08rem .55rem;white-space:nowrap}
+.vid-list.in-card{margin-top:.5rem}
+.sermon-toggle{width:100%;display:flex;align-items:center;gap:.6rem;border:0;background:transparent;color:var(--text);text-align:left;padding:.1rem 0;cursor:pointer;min-height:2.8rem}
+.sermon-toggle .st-ico{font-size:1.3rem;line-height:1;flex:0 0 auto}
+.sermon-toggle .st-text{display:flex;flex-direction:column;gap:.1rem;min-width:0;flex:1}
+.sermon-toggle .st-text b{font-size:1.02rem;font-weight:900;line-height:1.3}
+.sermon-toggle .st-sub{font-size:.78rem;color:var(--muted);line-height:1.4}
+.sermon-toggle .st-arrow{flex:0 0 auto;font-size:1rem;line-height:1}
+.sermon-toggle[aria-expanded="true"] .st-arrow{transform:rotate(180deg)}
+.sermon-panel{margin-top:.45rem;border-top:1px dashed var(--line);padding-top:.5rem}
+.sp-h{margin:.7rem 0 .35rem;font-size:.9rem;font-weight:900;color:var(--text)}
+.sermon-panel .sp-h:first-child{margin-top:.1rem}
+.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+.tag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:.2rem;border:1.5px solid var(--line);background:var(--bg);border-radius:.65rem;padding:.28rem .38rem;min-height:2.6rem;cursor:pointer;font-weight:800;font-size:.82rem;color:var(--text);min-width:0;text-align:left;line-height:1.25}
+.pick:hover{border-color:var(--primary-2)}
+.book-grid .pick{flex-direction:column;align-items:flex-start;justify-content:center;gap:.02rem}
+.pick .pk-name{min-width:0;font-size:.79rem;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.pick .pk-cnt{flex:0 0 auto;font-size:.7rem;font-weight:900;color:var(--primary-2);white-space:nowrap}
+.pick.zero{opacity:.55}
+.pick.zero .pk-cnt{color:var(--muted)}
+.pick[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-line);color:var(--chip-on-ink);opacity:1}
+.pick[aria-pressed="true"] .pk-cnt{color:var(--chip-on-ink)}
+.sp-note{margin:.55rem 0 0;font-size:.79rem;color:var(--muted);line-height:1.5}
+.match-label{display:inline-block;font-size:.74rem;font-weight:900;color:var(--primary-2);margin-left:.2rem}
+.chan-search{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.chan-search a{display:inline-flex;align-items:center;min-height:2.2rem;padding:.15rem .5rem;border:1px solid var(--line);border-radius:.55rem;font-size:.76rem;font-weight:800;text-decoration:none;color:var(--text);background:var(--card);white-space:nowrap}
+.chan-search a:hover{border-color:var(--primary-2)}
+.result .btn-primary{margin-top:.5rem}
+.result .btn-primary.short{flex:0 0 auto;display:inline-flex;padding:.45rem .9rem}
+@media (min-width:720px){
+  .track-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .book-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tag-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media (max-width:520px){
   .wrap{padding:0 .8rem}
   .hero{padding:.7rem 0 .85rem}
@@ -254,7 +318,7 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
         <span class="logo" aria-hidden="true">✝️</span>
         <div class="brand-text">
           <h1>바른말씀 필터</h1>
-          <span class="pill-sample">2단계 무료 샘플</span>
+          <span class="pill-sample">3단계 무료 샘플</span>
         </div>
       </div>
       <div class="tools" role="group" aria-label="화면 설정">
@@ -268,16 +332,10 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
         <span aria-hidden="true">🔍</span>
         <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="채널 검색" aria-controls="list" placeholder="채널명·교단·주제 검색">
       </div>
-      <button type="button" id="openLinkBtn" class="btn-outline">🔎 링크 점검</button>
-    </div>
-    <div class="hints" aria-label="검색 예시">
-      <span>검색 예:</span>
-      <button type="button" class="hint" data-q="장로교">장로교</button>
-      <button type="button" class="hint" data-q="CBS">CBS</button>
-      <button type="button" class="hint" data-q="성경통독">성경통독</button>
-      <button type="button" class="hint" data-q="찬양">찬양</button>
-      <button type="button" class="hint" data-q="간증">간증</button>
-      <button type="button" class="hint" data-q="개인 사역">개인 사역</button>
+      <div class="search-actions">
+        <button type="button" id="criteriaBtn" class="btn-criteria" aria-haspopup="dialog" aria-controls="criteriaModal">🛡 필터링 기준</button>
+        <button type="button" id="openLinkBtn" class="btn-outline">🔎 링크 점검</button>
+      </div>
     </div>
   </div>
 </header>
@@ -325,6 +383,8 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
         <li>채널마다 <b>최신 영상</b>을 유튜브 공개 목록에서 하루 3번 자동으로 모아 보여 드립니다.</li>
         <li>관심 있는 채널을 <b>⭐ 내 관심</b>으로 담아 최신 영상을 날짜순 한 화면에 모아 봅니다.</li>
         <li>공식 홈페이지·스토어에서 직접 확인한 <b>무료 추천 앱 9개</b>를 용도·광고 여부와 함께 안내합니다.</li>
+        <li>성경 공부 탭은 <b>6단계 과정</b>별로, 설교 탭은 <b>본문 66권·절기·주제</b>로 최신 설교를 찾아 드립니다.</li>
+        <li>상단 <b>🛡 필터링 기준</b> 버튼에서 채널을 싣는 기준을 언제든 확인하실 수 있습니다.</li>
         <li>모르는 링크는 등록 채널과 대조하고, 스스로 확인하는 점검표를 드립니다.</li>
         <li>어르신도 편하게 보시도록 <b>큰 글씨</b>와 라이트·다크 화면을 지원합니다.</li>
       </ul>
@@ -333,7 +393,7 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
       <h2>✖ 이 앱이 하지 않는 일</h2>
       <ul>
         <li>특정 교회·인물을 '이단'으로 낙인찍는 명단을 만들지 않습니다.</li>
-        <li>실시간 서버 AI 분석은 아직 연결하지 않았습니다(2단계 샘플).</li>
+        <li>실시간 서버 AI 분석은 아직 연결하지 않았습니다(3단계 샘플).</li>
         <li>후원·결제·광고·회원가입·개인정보 수집이 없습니다.</li>
         <li>추천 앱과 이 앱은 어떤 후원·제휴 관계도 없습니다. 앱 안의 광고·결제는 해당 앱의 정책을 따릅니다.</li>
         <li>입력한 검색어·관심 표시·링크는 이 기기 안에서만 쓰입니다.</li>
@@ -355,7 +415,7 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
 
 <footer class="foot wrap">
   <p class="disclaimer">본 서비스는 무료·비영리 참고용 큐레이션 샘플이며, 주요 교단 및 공식 기관의 공개 정보를 바탕으로 구성되었습니다. 모든 영상의 저작권은 각 채널에 있으며 유튜브로 연결됩니다. 최신 영상 목록은 유튜브 공개 RSS로 수집하며, 추천 앱의 요금·광고는 각 스토어 표시를 따릅니다. 신학적·최종 판단은 소속 교회 목회자와 상의하시기 바랍니다.</p>
-  <p class="footmark">바른말씀 필터 · 2단계 샘플 (2027-01-02)</p>
+  <p class="footmark">바른말씀 필터 · 3단계 샘플 (2027-01-02)</p>
 </footer>
 
 <!-- 모달: 모르는 유튜브 링크 점검 -->
@@ -385,7 +445,7 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
       <label class="check"><input type="checkbox" data-check><span><b>⑥ 목회자에게 먼저 묻기</b> — 조금이라도 의심스러우면 영상을 퍼뜨리지 않고 소속 교회 목회자에게 먼저 물어본다.</span></label>
     </div>
     <div id="checkSummary" aria-live="polite">확인한 항목: 0 / 6</div>
-    <p class="note">⚠️ <b>2단계 샘플은 실시간 서버 AI 분석을 아직 연결하지 않았습니다.</b> 이 화면은 등록 채널 명단과의 대조와 자가 점검표만 제공합니다. 등록되지 않았다고 해서 문제가 있는 채널이라는 뜻은 아니며, 최종 판단은 소속 교회 목회자와 상의하시기 바랍니다.</p>
+    <p class="note">⚠️ <b>3단계 샘플은 실시간 서버 AI 분석을 아직 연결하지 않았습니다.</b> 이 화면은 등록 채널 명단과의 대조와 자가 점검표만 제공합니다. 등록되지 않았다고 해서 문제가 있는 채널이라는 뜻은 아니며, 최종 판단은 소속 교회 목회자와 상의하시기 바랍니다.</p>
   </div>
 </div>
 
@@ -411,7 +471,7 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
       <button type="button" class="btn-line" data-close>닫기</button>
       <span id="copyOk" class="copy-ok" aria-live="polite"></span>
     </div>
-    <p class="note">🔒 <b>서버 전송 없음</b> — 2단계 샘플은 서버가 없어 여기에 입력한 내용을 <b>전송하거나 저장하지 않습니다.</b> 복사한 문구를 앱을 만든 분이나 소속 교회 담당자에게 직접 보내 주세요. 이름·전화번호 같은 개인정보는 적지 마세요.</p>
+    <p class="note">🔒 <b>서버 전송 없음</b> — 3단계 샘플은 서버가 없어 여기에 입력한 내용을 <b>전송하거나 저장하지 않습니다.</b> 복사한 문구를 앱을 만든 분이나 소속 교회 담당자에게 직접 보내 주세요. 이름·전화번호 같은 개인정보는 적지 마세요.</p>
   </div>
 </div>
 
@@ -427,6 +487,28 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
     </div>
     <div id="videosBody" class="vid-list"></div>
     <p class="note info" id="videosNote">최신 영상은 유튜브 공개 RSS에서 하루 3번(07:00·13:00·19:00 KST) 자동으로 모은 목록이며, 연주를 누르면 새 탭에서 유튜브로 재생됩니다.</p>
+  </div>
+</div>
+
+<!-- 모달: 필터링 기준 -->
+<div class="backdrop" id="criteriaModal" hidden>
+  <div class="modal wide crit-modal" role="dialog" aria-modal="true" aria-labelledby="criteriaTitle">
+    <div class="modal-head">
+      <h2 id="criteriaTitle">🛡 필터링 기준</h2>
+      <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="crit-lead">바른말씀 필터가 <b>어떤 채널을 싣고, 어떤 기준으로 분류하는지</b> 여섯 가지로 정리했습니다.</p>
+    <ol class="crit-list">
+      <li><strong class="crit-h">① 화이트리스트 원칙 (등록 기준)</strong>대한예수교장로회(통합·합동·고신 등), 기독교대한감리회, 기독교대한성결교회, 기독교한국침례회, 기독교대한하나님의성회(순복음) 등 <b>한국 주요 교단 소속 교회·공식 방송·검증된 사역 단체/개인 사역</b> 및 해외 건전 복음주의·개혁주의 기관만 수록합니다. 블랙리스트가 아니라 검증된 채널만 모으는 화이트리스트 방식입니다.</li>
+      <li><strong class="crit-h">② 특정 단체 낙인 배제 (법적 안전)</strong>특정 인물·단체를 '이단'으로 규정하거나 블랙리스트를 게시하지 않습니다. 검증된 채널만 모으는 객관적 표기(<code>소속 확인됨</code> / <code>검토 중</code> / <code>외부 확인 참고</code>)만 사용합니다.</li>
+      <li><strong class="crit-h">③ AI 투명 분리 원칙</strong>AI 찬양·AI 제작 음원은 배제하지 않고 <b><code>AI 찬양</code> 탭</b>에 따로 모아 선택의 자유를 보장합니다. 기계가 100% 판별하기 어렵기 때문에 <code>🧑 실제 제작</code>(교차 확인 완료) / <code>🤖 AI 제작</code>(자기 표기 등) / <code>⏳ 검토 중</code> 배지를 정직하게 표시합니다.</li>
+      <li><strong class="crit-h">④ 무료·비영리·저작권 준수</strong>광고·결제·유료 구독이 없습니다. 유튜브 공개 RSS와 공식 링크만 연결해 원작자 채널로 바로 이동합니다.</li>
+      <li><strong class="crit-h">⑤ 신학적 참고 메모</strong>교단별로 강조점이 다를 수 있는 채널(예: BibleProject 등)은 <code>검증 근거 보기</code> 안에 객관적 참고 메모를 병기합니다.</li>
+      <li><strong class="crit-h">⑥ 제보 및 재검토 절차</strong>AI 의심·소속 변동·오류가 보이면 각 채널 카드의 <code>AI 의심/수정 제보</code> 버튼으로 알려 주세요. 확인 후 다시 검토합니다.</li>
+    </ol>
+    <div class="btn-row">
+      <button type="button" class="btn-solid" data-close>확인 · 닫기</button>
+    </div>
   </div>
 </div>
 
@@ -903,7 +985,125 @@ const CAT_COLOR = {
   "간증": "#a85a12",
   "성경 공부": "#2c6a34"
 };
-const state = { region: "all", tab: "설교", chip: "전체", q: "", fav: false };
+const BOOKS = [
+  {"id": "gen", "name": "창세기", "group": "ot", "pat": "창세기|(?:^|[^가-힣A-Za-z])창\\s*\\d|(?<![A-Za-z])Genesis\\s*\\d"},
+  {"id": "exo", "name": "출애굽기", "group": "ot", "pat": "출애굽기|(?:^|[^가-힣A-Za-z])출\\s*\\d|(?<![A-Za-z])Exodus\\s*\\d"},
+  {"id": "lev", "name": "레위기", "group": "ot", "pat": "레위기|(?:^|[^가-힣A-Za-z])레\\s*\\d|(?<![A-Za-z])Leviticus\\s*\\d"},
+  {"id": "num", "name": "민수기", "group": "ot", "pat": "민수기|(?:^|[^가-힣A-Za-z])민\\s*\\d|(?<![A-Za-z])Numbers\\s*\\d"},
+  {"id": "deu", "name": "신명기", "group": "ot", "pat": "신명기|(?:^|[^가-힣A-Za-z])신\\s*\\d|(?<![A-Za-z])Deuteronomy\\s*\\d"},
+  {"id": "jos", "name": "여호수아", "group": "ot", "pat": "여호수아|(?:^|[^가-힣A-Za-z])수\\s*\\d|(?<![A-Za-z])Joshua\\s*\\d"},
+  {"id": "jdg", "name": "사사기", "group": "ot", "pat": "사사기|(?:^|[^가-힣A-Za-z])삿\\s*\\d|(?<![A-Za-z])Judges\\s*\\d"},
+  {"id": "rut", "name": "룻기", "group": "ot", "pat": "룻기|(?:^|[^가-힣A-Za-z])룻\\s*\\d|(?<![A-Za-z])Ruth\\s*\\d"},
+  {"id": "1sa", "name": "사무엘상", "group": "ot", "pat": "사무엘상|(?:^|[^가-힣A-Za-z])삼상\\s*\\d|(?<![A-Za-z])1\\ Samuel\\s*\\d|(?<![A-Za-z])1Samuel\\s*\\d"},
+  {"id": "2sa", "name": "사무엘하", "group": "ot", "pat": "사무엘하|(?:^|[^가-힣A-Za-z])삼하\\s*\\d|(?<![A-Za-z])2\\ Samuel\\s*\\d|(?<![A-Za-z])2Samuel\\s*\\d"},
+  {"id": "1ki", "name": "열왕기상", "group": "ot", "pat": "열왕기상|(?:^|[^가-힣A-Za-z])왕상\\s*\\d|(?<![A-Za-z])1\\ Kings\\s*\\d|(?<![A-Za-z])1Kings\\s*\\d"},
+  {"id": "2ki", "name": "열왕기하", "group": "ot", "pat": "열왕기하|(?:^|[^가-힣A-Za-z])왕하\\s*\\d|(?<![A-Za-z])2\\ Kings\\s*\\d|(?<![A-Za-z])2Kings\\s*\\d"},
+  {"id": "1ch", "name": "역대상", "group": "ot", "pat": "역대상|(?:^|[^가-힣A-Za-z])대상\\s*\\d|(?<![A-Za-z])1\\ Chronicles\\s*\\d|(?<![A-Za-z])1Chronicles\\s*\\d"},
+  {"id": "2ch", "name": "역대하", "group": "ot", "pat": "역대하|(?:^|[^가-힣A-Za-z])대하\\s*\\d|(?<![A-Za-z])2\\ Chronicles\\s*\\d|(?<![A-Za-z])2Chronicles\\s*\\d"},
+  {"id": "ezr", "name": "에스라", "group": "ot", "pat": "에스라|(?:^|[^가-힣A-Za-z])스라\\s*\\d|(?<![A-Za-z])Ezra\\s*\\d"},
+  {"id": "neh", "name": "느헤미야", "group": "ot", "pat": "느헤미야|(?:^|[^가-힣A-Za-z])느\\s*\\d|(?<![A-Za-z])Nehemiah\\s*\\d"},
+  {"id": "est", "name": "에스더", "group": "ot", "pat": "에스더|(?:^|[^가-힣A-Za-z])에\\s*\\d|(?<![A-Za-z])Esther\\s*\\d"},
+  {"id": "job", "name": "욥기", "group": "ot", "pat": "욥기|(?:^|[^가-힣A-Za-z])욥\\s*\\d|(?<![A-Za-z])Job\\s*\\d"},
+  {"id": "psa", "name": "시편", "group": "ot", "pat": "시편|(?:^|[^가-힣A-Za-z])시\\s*\\d|(?<![A-Za-z])Psalms\\s*\\d|(?<![A-Za-z])Psalm\\s*\\d"},
+  {"id": "pro", "name": "잠언", "group": "ot", "pat": "잠언|(?:^|[^가-힣A-Za-z])잠\\s*\\d|(?<![A-Za-z])Proverbs\\s*\\d"},
+  {"id": "ecc", "name": "전도서", "group": "ot", "pat": "전도서|(?:^|[^가-힣A-Za-z])전\\s*\\d|(?<![A-Za-z])Ecclesiastes\\s*\\d"},
+  {"id": "sng", "name": "아가", "group": "ot", "pat": "아가|(?<![A-Za-z])Song\\ of\\ Songs\\s*\\d|(?<![A-Za-z])Song\\ of\\ Solomon\\s*\\d"},
+  {"id": "isa", "name": "이사야", "group": "ot", "pat": "이사야|(?:^|[^가-힣A-Za-z])사\\s*\\d|(?<![A-Za-z])Isaiah\\s*\\d"},
+  {"id": "jer", "name": "예레미야", "group": "ot", "pat": "예레미야|(?:^|[^가-힣A-Za-z])렘\\s*\\d|(?<![A-Za-z])Jeremiah\\s*\\d"},
+  {"id": "lam", "name": "예레미야애가", "group": "ot", "pat": "예레미야애가|(?:^|[^가-힣A-Za-z])애\\s*\\d|(?<![A-Za-z])Lamentations\\s*\\d"},
+  {"id": "ezk", "name": "에스겔", "group": "ot", "pat": "에스겔|(?:^|[^가-힣A-Za-z])겔\\s*\\d|(?<![A-Za-z])Ezekiel\\s*\\d"},
+  {"id": "dan", "name": "다니엘", "group": "ot", "pat": "다니엘|(?:^|[^가-힣A-Za-z])단\\s*\\d|(?<![A-Za-z])Daniel\\s*\\d"},
+  {"id": "hos", "name": "호세아", "group": "ot", "pat": "호세아|(?:^|[^가-힣A-Za-z])호\\s*\\d|(?<![A-Za-z])Hosea\\s*\\d"},
+  {"id": "jol", "name": "요엘", "group": "ot", "pat": "요엘|(?:^|[^가-힣A-Za-z])욜\\s*\\d|(?<![A-Za-z])Joel\\s*\\d"},
+  {"id": "amo", "name": "아모스", "group": "ot", "pat": "아모스|(?:^|[^가-힣A-Za-z])암\\s*\\d|(?<![A-Za-z])Amos\\s*\\d"},
+  {"id": "oba", "name": "오바댜", "group": "ot", "pat": "오바댜|(?:^|[^가-힣A-Za-z])옵\\s*\\d|(?<![A-Za-z])Obadiah\\s*\\d"},
+  {"id": "jon", "name": "요나", "group": "ot", "pat": "요나|(?:^|[^가-힣A-Za-z])욘\\s*\\d|(?<![A-Za-z])Jonah\\s*\\d"},
+  {"id": "mic", "name": "미가", "group": "ot", "pat": "미가|(?:^|[^가-힣A-Za-z])미\\s*\\d|(?<![A-Za-z])Micah\\s*\\d"},
+  {"id": "nam", "name": "나훔", "group": "ot", "pat": "나훔|(?:^|[^가-힣A-Za-z])나\\s*\\d|(?<![A-Za-z])Nahum\\s*\\d"},
+  {"id": "hab", "name": "하박국", "group": "ot", "pat": "하박국|(?:^|[^가-힣A-Za-z])합\\s*\\d|(?<![A-Za-z])Habakkuk\\s*\\d"},
+  {"id": "zep", "name": "스바냐", "group": "ot", "pat": "스바냐|(?:^|[^가-힣A-Za-z])습\\s*\\d|(?<![A-Za-z])Zephaniah\\s*\\d"},
+  {"id": "hag", "name": "학개", "group": "ot", "pat": "학개|(?:^|[^가-힣A-Za-z])학\\s*\\d|(?<![A-Za-z])Haggai\\s*\\d"},
+  {"id": "zec", "name": "스가랴", "group": "ot", "pat": "스가랴|(?:^|[^가-힣A-Za-z])슥\\s*\\d|(?<![A-Za-z])Zechariah\\s*\\d"},
+  {"id": "mal", "name": "말라기", "group": "ot", "pat": "말라기|(?:^|[^가-힣A-Za-z])말\\s*\\d|(?<![A-Za-z])Malachi\\s*\\d"},
+  {"id": "mat", "name": "마태복음", "group": "nt", "pat": "마태복음|(?:^|[^가-힣A-Za-z])마\\s*\\d|(?<![A-Za-z])Matthew\\s*\\d"},
+  {"id": "mrk", "name": "마가복음", "group": "nt", "pat": "마가복음|(?:^|[^가-힣A-Za-z])막\\s*\\d|(?<![A-Za-z])Mark\\s*\\d"},
+  {"id": "luk", "name": "누가복음", "group": "nt", "pat": "누가복음|(?:^|[^가-힣A-Za-z])눅\\s*\\d|(?<![A-Za-z])Luke\\s*\\d"},
+  {"id": "jhn", "name": "요한복음", "group": "nt", "pat": "요한복음|(?:^|[^가-힣A-Za-z])요\\s*\\d|(?<![A-Za-z])John\\s*\\d"},
+  {"id": "act", "name": "사도행전", "group": "nt", "pat": "사도행전|(?:^|[^가-힣A-Za-z])행\\s*\\d|(?<![A-Za-z])Acts\\s*\\d"},
+  {"id": "rom", "name": "로마서", "group": "nt", "pat": "로마서|(?:^|[^가-힣A-Za-z])롬\\s*\\d|(?<![A-Za-z])Romans\\s*\\d"},
+  {"id": "1co", "name": "고린도전서", "group": "nt", "pat": "고린도전서|(?:^|[^가-힣A-Za-z])고전\\s*\\d|(?<![A-Za-z])1\\ Corinthians\\s*\\d|(?<![A-Za-z])1Corinthians\\s*\\d"},
+  {"id": "2co", "name": "고린도후서", "group": "nt", "pat": "고린도후서|(?:^|[^가-힣A-Za-z])고후\\s*\\d|(?<![A-Za-z])2\\ Corinthians\\s*\\d|(?<![A-Za-z])2Corinthians\\s*\\d"},
+  {"id": "gal", "name": "갈라디아서", "group": "nt", "pat": "갈라디아서|(?:^|[^가-힣A-Za-z])갈\\s*\\d|(?<![A-Za-z])Galatians\\s*\\d"},
+  {"id": "eph", "name": "에베소서", "group": "nt", "pat": "에베소서|(?:^|[^가-힣A-Za-z])엡\\s*\\d|(?<![A-Za-z])Ephesians\\s*\\d"},
+  {"id": "php", "name": "빌립보서", "group": "nt", "pat": "빌립보서|(?:^|[^가-힣A-Za-z])빌\\s*\\d|(?<![A-Za-z])Philippians\\s*\\d"},
+  {"id": "col", "name": "골로새서", "group": "nt", "pat": "골로새서|(?:^|[^가-힣A-Za-z])골\\s*\\d|(?<![A-Za-z])Colossians\\s*\\d"},
+  {"id": "1th", "name": "데살로니가전서", "group": "nt", "pat": "데살로니가전서|(?:^|[^가-힣A-Za-z])살전\\s*\\d|(?<![A-Za-z])1\\ Thessalonians\\s*\\d|(?<![A-Za-z])1Thessalonians\\s*\\d"},
+  {"id": "2th", "name": "데살로니가후서", "group": "nt", "pat": "데살로니가후서|(?:^|[^가-힣A-Za-z])살후\\s*\\d|(?<![A-Za-z])2\\ Thessalonians\\s*\\d|(?<![A-Za-z])2Thessalonians\\s*\\d"},
+  {"id": "1ti", "name": "디모데전서", "group": "nt", "pat": "디모데전서|(?:^|[^가-힣A-Za-z])딤전\\s*\\d|(?<![A-Za-z])1\\ Timothy\\s*\\d|(?<![A-Za-z])1Timothy\\s*\\d"},
+  {"id": "2ti", "name": "디모데후서", "group": "nt", "pat": "디모데후서|(?:^|[^가-힣A-Za-z])딤후\\s*\\d|(?<![A-Za-z])2\\ Timothy\\s*\\d|(?<![A-Za-z])2Timothy\\s*\\d"},
+  {"id": "tit", "name": "디도서", "group": "nt", "pat": "디도서|(?:^|[^가-힣A-Za-z])딛\\s*\\d|(?<![A-Za-z])Titus\\s*\\d"},
+  {"id": "phm", "name": "빌레몬서", "group": "nt", "pat": "빌레몬서|(?:^|[^가-힣A-Za-z])몬\\s*\\d|(?<![A-Za-z])Philemon\\s*\\d"},
+  {"id": "heb", "name": "히브리서", "group": "nt", "pat": "히브리서|(?:^|[^가-힣A-Za-z])히\\s*\\d|(?<![A-Za-z])Hebrews\\s*\\d"},
+  {"id": "jas", "name": "야고보서", "group": "nt", "pat": "야고보서|(?:^|[^가-힣A-Za-z])약\\s*\\d|(?<![A-Za-z])James\\s*\\d"},
+  {"id": "1pe", "name": "베드로전서", "group": "nt", "pat": "베드로전서|(?:^|[^가-힣A-Za-z])벧전\\s*\\d|(?<![A-Za-z])1\\ Peter\\s*\\d|(?<![A-Za-z])1Peter\\s*\\d"},
+  {"id": "2pe", "name": "베드로후서", "group": "nt", "pat": "베드로후서|(?:^|[^가-힣A-Za-z])벧후\\s*\\d|(?<![A-Za-z])2\\ Peter\\s*\\d|(?<![A-Za-z])2Peter\\s*\\d"},
+  {"id": "1jn", "name": "요한일서", "group": "nt", "pat": "요한일서|(?:^|[^가-힣A-Za-z])요일\\s*\\d|(?<![A-Za-z])1\\ John\\s*\\d|(?<![A-Za-z])1John\\s*\\d"},
+  {"id": "2jn", "name": "요한이서", "group": "nt", "pat": "요한이서|(?:^|[^가-힣A-Za-z])요이\\s*\\d|(?<![A-Za-z])2\\ John\\s*\\d|(?<![A-Za-z])2John\\s*\\d"},
+  {"id": "3jn", "name": "요한삼서", "group": "nt", "pat": "요한삼서|(?:^|[^가-힣A-Za-z])요삼\\s*\\d|(?<![A-Za-z])3\\ John\\s*\\d|(?<![A-Za-z])3John\\s*\\d"},
+  {"id": "jud", "name": "유다서", "group": "nt", "pat": "유다서|(?:^|[^가-힣A-Za-z])유\\s*\\d|(?<![A-Za-z])Jude\\s*\\d"},
+  {"id": "rev", "name": "요한계시록", "group": "nt", "pat": "요한계시록|(?:^|[^가-힣A-Za-z])계\\s*\\d|(?<![A-Za-z])Revelation\\s*\\d"}
+];
+
+const SEASONS = [
+  { id: "newyear", name: "신년·송구영신", kw: ["신년", "송구영신", "새해"] },
+  { id: "lent", name: "사순절·고난주간", kw: ["사순절", "고난주간", "종려주일", "성금요일"] },
+  { id: "easter", name: "부활절", kw: ["부활절", "부활"] },
+  { id: "pentecost", name: "성령강림절", kw: ["성령강림", "오순절"] },
+  { id: "maekchu", name: "맥추감사절", kw: ["맥추"] },
+  { id: "thanksgiving", name: "추수감사절", kw: ["추수감사", "감사절", "추수"] },
+  { id: "advent", name: "대림절", kw: ["대림절", "대강절", "대림"] },
+  { id: "christmas", name: "성탄절", kw: ["성탄", "크리스마스"] }
+];
+const TOPICS = [
+  { id: "faith", name: "믿음", kw: ["믿음"] },
+  { id: "grace", name: "은혜", kw: ["은혜"] },
+  { id: "love", name: "사랑", kw: ["사랑"] },
+  { id: "prayer", name: "기도", kw: ["기도"] },
+  { id: "gratitude", name: "감사", kw: ["감사"] },
+  { id: "word", name: "말씀", kw: ["말씀"] },
+  { id: "spirit", name: "성령", kw: ["성령"] },
+  { id: "salvation", name: "구원·십자가", kw: ["구원", "십자가", "속죄", "대속"] },
+  { id: "repent", name: "회개·용서", kw: ["회개", "용서"] },
+  { id: "hope", name: "소망·위로", kw: ["소망", "위로"] },
+  { id: "suffer", name: "고난·인내", kw: ["고난", "인내", "시련"] },
+  { id: "peace", name: "평안", kw: ["평안", "평화"] },
+  { id: "disciple", name: "제자도", kw: ["제자", "사명"] },
+  { id: "family", name: "가정·자녀", kw: ["가정", "자녀", "부부", "결혼", "부모"] },
+  { id: "mission", name: "전도·선교", kw: ["전도", "선교"] },
+  { id: "church", name: "교회·공동체", kw: ["교회", "공동체", "성도"] }
+];
+const TRACKS = [
+  { id: "all", name: "전체 과정", desc: "6단계 전체 · 성경 공부 채널 모두", channels: [], keywords: [] },
+  { id: "basic", name: "신앙 기본 과정", desc: "복음·구원·기도·예배·QT 입문 · 새신자/기초",
+    channels: ["febc", "cgn", "gracetoyou", "bibleproject_ko"],
+    keywords: ["복음", "구원", "새신자", "qt", "큐티", "영접", "거듭남", "십자가", "신앙의 본질", "기초", "경건", "how should you read your bible", "grow spiritually", "how do you grow", "gospel", "salvation", "new birth", "pray this prayer", "can a christian lose"] },
+  { id: "overview", name: "성경 개관 · 통독", desc: "구약·신약 한눈에 보기 · 통독·배경 이해",
+    channels: ["cgnbible", "onnuri", "sarang", "bibleproject", "bibleproject_ko"],
+    keywords: ["통독", "성경읽기", "성경 읽기", "개관", "구약", "신약", "read with us", "일차", "회차", "1독", "overview", "advent visual"] },
+  { id: "exposition", name: "권별 강해설교", desc: "로마서·요한복음·시편·사도행전 등 책별 연속 강해",
+    channels: ["onnuri", "sarang", "bundang", "yoido", "kwanglim", "shingil", "jiguchon", "gracetoyou", "gospelinlife"],
+    books: true, exclude: ["성경읽기", "통독"], keywords: ["강해", "sermon"] },
+  { id: "doctrine", name: "교리 · 조직신학", desc: "사도신경·하나님의 성품·구원론·개혁주의 등",
+    channels: ["tgc", "desiringgod", "ligonier", "gracetoyou", "cgn"],
+    keywords: ["교리", "신학", "사도신경", "개혁주의", "삼위일체", "예정", "칭의", "성화", "종말", "신론", "기독론", "doctrine", "theology", "nicene", "catechism", "westminster", "sproul", "new birth", "reformed", "trinity", "imago dei", "glory of god", "kingdom"] },
+  { id: "original", name: "원어 · 깊은 연구", desc: "히브리어·헬라어 단어 해설 · 문학 구조·성경 지리",
+    channels: ["bibleproject_ko", "bibleproject", "ligonier", "desiringgod"],
+    keywords: ["히브리어", "헬라어", "원어", "basileia", "teleios", "gehenna", "mammon", "torah", "바실레이아", "텔레이오스", "게헨나", "토라", "greek", "hebrew", "word study", "지리", "문학 구조", "hike the bible", "rock collector"] },
+  { id: "life", name: "삶의 적용 · 가정", desc: "부부·자녀 양육·직장 신앙·위로와 회복",
+    channels: ["desiringgod", "gospelinlife", "ligonier", "700club", "cbsrenew", "cgn"],
+    keywords: ["부부", "가정", "자녀", "양육", "직장", "일터", "위로", "회복", "치유", "상처", "결혼", "부모", "아이", "kids", "marriage", "family", "parenting", "healing", "comfort", "관계", "쉼", "teens", "devices", "smartphones", "missionary at work", "work to give", "prayer"] }
+];
+const state = { region: "all", tab: "설교", chip: "전체", q: "", fav: false, track: "all", sermon: { open: false, kind: null, key: null } };
 const FAV_KEY = "bmf_favs";
 let VIDEO_DATA = null;   // videos.json (또는 대체 스냅샷)
 let VIDEO_SRC = "";      // "live" | "fallback" | ""
@@ -960,6 +1160,7 @@ function applyVideos(data, src) {
     const vids = Array.isArray(ch) ? ch : (ch && ch.videos) || [];
     vidIndex[id] = vids.slice().sort((a, b) => String(b.published || "").localeCompare(String(a.published || "")));
   });
+  matchReset();
   renderAutoStatus();
   return true;
 }
@@ -1010,7 +1211,8 @@ function applyBig(on) {
 function renderChips() {
   const isAI = state.tab === "AI 찬양";
   const isApps = state.tab === "추천 앱";
-  chipsEl.hidden = isAI || isApps || state.fav;
+  const isStudy = state.tab === "성경 공부";
+  chipsEl.hidden = isAI || isApps || isStudy || state.fav;
   if (chipsEl.hidden) return;
   const list = CHIPS[state.region];
   if (!list.includes(state.chip)) state.chip = "전체";
@@ -1034,7 +1236,7 @@ function filterChannels() {
       if (c.cat !== "AI 찬양") return false;
     } else {
       if (c.cat !== state.tab) return false;
-      if (state.chip !== "전체" && c.chip !== state.chip) return false;
+      if (state.tab !== "성경 공부" && state.chip !== "전체" && c.chip !== state.chip) return false;
     }
     return true;
   });
@@ -1099,6 +1301,165 @@ function videoItemHTML(v, c) {
       <p class="vid-meta">${c ? `<span class="vid-chan">${esc(c.name)}</span> · ` : ""}<span>${esc(fmtDateKST(v.published))}</span> ${ai}</p>
     </div>
   </a>`;
+}
+
+/* ===== 3단계: 제목 매칭 도우미 (설교 본문·절기·주제 / 성경 공부 6단계 과정) ===== */
+const BRAND_STRIP = { sarang: ["사랑공동체"], onnuri: ["공동체 성경읽기"] };
+const BOOK_RE = BOOKS.map((b) => ({ id: b.id, re: new RegExp(b.pat, "i") }));
+function cleanTitle(cid, title) {
+  const c = CHANNELS.find((x) => x.id === cid);
+  let t = String(title || "");
+  if (c) t = t.split(c.name).join(" ");
+  (BRAND_STRIP[cid] || []).forEach((x) => { t = t.split(x).join(" "); });
+  return t.toLowerCase().replace(/\s+/g, " ").trim();
+}
+let MATCH = null;
+let TRACK_VID = {};
+function matchReset() { MATCH = null; TRACK_VID = {}; }
+function sermonVideos() {
+  const out = [];
+  CHANNELS.forEach((c) => { if (c.cat === "설교") videosOf(c.id).forEach((v) => out.push({ v, c })); });
+  return out;
+}
+function ensureMatch() {
+  if (MATCH) return MATCH;
+  const sv = sermonVideos();
+  const byNewest = (a, b) => String(b.v.published || "").localeCompare(String(a.v.published || ""));
+  const pickList = (fn) => sv.filter(({ v, c }) => fn(cleanTitle(c.id, v.title))).sort(byNewest);
+  const books = {}, seasons = {}, topics = {};
+  BOOKS.forEach((b) => { const re = new RegExp(b.pat, "i"); books[b.id] = pickList((t) => re.test(t)); });
+  SEASONS.forEach((x) => { const kw = x.kw.map((k) => k.toLowerCase()); seasons[x.id] = pickList((t) => kw.some((k) => t.includes(k))); });
+  TOPICS.forEach((x) => { const kw = x.kw.map((k) => k.toLowerCase()); topics[x.id] = pickList((t) => kw.some((k) => t.includes(k))); });
+  MATCH = { total: sv.length, books, seasons, topics };
+  return MATCH;
+}
+function trackVideoMatches(track) {
+  if (!track || track.id === "all") return [];
+  if (TRACK_VID[track.id]) return TRACK_VID[track.id];
+  const kw = (track.keywords || []).map((k) => k.toLowerCase());
+  const out = [];
+  (track.channels || []).forEach((cid) => {
+    const c = CHANNELS.find((x) => x.id === cid);
+    if (!c) return;
+    videosOf(cid).forEach((v) => {
+      const raw = String(v.title || "");
+      if (track.exclude && track.exclude.some((x) => raw.includes(x))) return;
+      const t = cleanTitle(cid, raw);
+      const hitKw = kw.some((k) => t.includes(k));
+      const hitBook = !!track.books && BOOK_RE.some((b) => b.re.test(t));
+      if (hitKw || hitBook) out.push({ v, c });
+    });
+  });
+  out.sort((a, b) => String(b.v.published || "").localeCompare(String(a.v.published || "")));
+  TRACK_VID[track.id] = out;
+  return out;
+}
+function trackById(id) { return TRACKS.find((t) => t.id === id) || TRACKS[0]; }
+function sermonPickLabel() {
+  const s = state.sermon;
+  if (!s.kind) return "";
+  if (s.kind === "book") { const b = BOOKS.find((x) => x.id === s.key); return b ? b.name : ""; }
+  if (s.kind === "season") { const b = SEASONS.find((x) => x.id === s.key); return b ? b.name : ""; }
+  const b = TOPICS.find((x) => x.id === s.key); return b ? b.name : "";
+}
+function sermonMatches() {
+  const m = ensureMatch(); const s = state.sermon;
+  if (s.kind === "book") return m.books[s.key] || [];
+  if (s.kind === "season") return m.seasons[s.key] || [];
+  if (s.kind === "topic") return m.topics[s.key] || [];
+  return [];
+}
+function pickHTML(kind, id, name, n, active) {
+  return `<button type="button" class="pick${n ? "" : " zero"}" data-kind="${kind}" data-key="${esc(id)}" aria-pressed="${active ? "true" : "false"}"><span class="pk-name">${esc(name)}</span><span class="pk-cnt">${n}편</span></button>`;
+}
+function sermonFilterHTML() {
+  const m = ensureMatch(); const s = state.sermon;
+  const isB = (id) => s.kind === "book" && s.key === id;
+  const ot = BOOKS.filter((b) => b.group === "ot").map((b) => pickHTML("book", b.id, b.name, (m.books[b.id] || []).length, isB(b.id))).join("");
+  const nt = BOOKS.filter((b) => b.group === "nt").map((b) => pickHTML("book", b.id, b.name, (m.books[b.id] || []).length, isB(b.id))).join("");
+  const se = SEASONS.map((x) => pickHTML("season", x.id, x.name, (m.seasons[x.id] || []).length, s.kind === "season" && s.key === x.id)).join("");
+  const to = TOPICS.map((x) => pickHTML("topic", x.id, x.name, (m.topics[x.id] || []).length, s.kind === "topic" && s.key === x.id)).join("");
+  return `<section class="card full sermoncard" id="sermonFilter" aria-label="본문·절기·주제로 설교 찾기">
+    <button type="button" class="sermon-toggle" id="sermonToggle" aria-expanded="${s.open ? "true" : "false"}" aria-controls="sermonPanel">
+      <span class="st-ico" aria-hidden="true">📖</span>
+      <span class="st-text"><b>본문·절기·주제로 설교 찾기</b><span class="st-sub">구약 39권 · 신약 27권 · 절기 8 · 주제 16 — 설교 채널 최신 영상 ${m.total}편 제목에서 찾아 드립니다</span></span>
+      <span class="st-arrow" aria-hidden="true">${s.open ? "▴" : "▾"}</span>
+    </button>
+    <div id="sermonPanel" class="sermon-panel"${s.open ? "" : " hidden"}>
+      <h4 class="sp-h">📚 본문 — 구약 39권</h4>
+      <div class="book-grid" role="group" aria-label="구약 39권">${ot}</div>
+      <h4 class="sp-h">📚 본문 — 신약 27권</h4>
+      <div class="book-grid" role="group" aria-label="신약 27권">${nt}</div>
+      <h4 class="sp-h">🎉 절기 (8)</h4>
+      <div class="tag-grid" role="group" aria-label="절기">${se}</div>
+      <h4 class="sp-h">💡 주제 (16)</h4>
+      <div class="tag-grid" role="group" aria-label="주제">${to}</div>
+      <p class="sp-note">(N편)은 지금 수집된 설교 채널 최신 영상 ${m.total}편의 <b>제목</b>에서 해당 책명·절기·주제 낱말을 찾은 실제 개수입니다. 0편인 항목은 흐리게 표시되고, 누르면 유튜브에서 직접 검색하는 링크를 보여 드립니다.</p>
+    </div>
+  </section>`;
+}
+function sermonResultsHTML() {
+  const m = ensureMatch();
+  const label = sermonPickLabel();
+  const kindLabel = state.sermon.kind === "book" ? "본문" : state.sermon.kind === "season" ? "절기" : "주제";
+  const items = sermonMatches();
+  const searchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(label + " 설교");
+  const chLinks = CHANNELS.filter((c) => c.cat === "설교").map((c) => `<a href="https://www.youtube.com/@${esc(c.handle)}/search?query=${encodeURIComponent(label)}" target="_blank" rel="noopener noreferrer">${esc(c.name)} ↗</a>`).join("");
+  const head = `<div class="card-head">
+      <div class="ava" aria-hidden="true" style="background:#1b4f8c">📖</div>
+      <div class="card-title">
+        <h3>${esc(kindLabel)} · ${esc(label)} — 설교 <span id="sermonMatchCount">${items.length}</span>편</h3>
+        <p class="handle">설교 채널 10곳 · 최신 영상 ${m.total}편 제목에서 '${esc(label)}' 일치 · 날짜 최신순</p>
+      </div>
+      <button type="button" class="btn-ghost" id="clearSermonPick" style="flex:0 0 auto">선택 해제</button>
+    </div>`;
+  if (!items.length) {
+    return `<section class="card full resultcard" id="sermonResults" aria-live="polite">${head}
+      <div class="result warn" id="sermonEmpty">
+        <span class="res-title">현재 수집된 설교 영상 ${m.total}편 중 '${esc(label)}'과(와) 일치하는 제목이 없습니다</span>
+        최신 영상은 하루 3번(07:00·13:00·19:00 KST) 새로 수집되므로 다음 수집 뒤에 다시 확인해 보세요. 지금은 유튜브에서 직접 검색해 보실 수 있습니다.
+        <a class="btn-primary short" id="sermonSearchLink" href="${esc(searchUrl)}" target="_blank" rel="noopener noreferrer">🔎 해당 채널 유튜브에서 직접 검색하기 ↗</a>
+        <p class="sp-note">채널별 검색 바로가기</p>
+        <div class="chan-search">${chLinks}</div>
+      </div>
+    </section>`;
+  }
+  return `<section class="card full resultcard" id="sermonResults" aria-live="polite">${head}
+    <div class="vid-list in-card">${items.map(({ v, c }) => videoItemHTML(v, c)).join("")}</div>
+  </section>`;
+}
+function trackPanelHTML(track) {
+  const btns = TRACKS.map((t) => `<button type="button" class="track${t.id === "all" ? " track-all" : ""}" data-track="${esc(t.id)}" aria-pressed="${t.id === track.id ? "true" : "false"}"><span class="tk-name">${esc(t.name)}</span><span class="tk-desc">${esc(t.desc)}</span></button>`).join("");
+  let note;
+  if (track.id === "all") note = "성경 공부 채널 전체를 보여 드립니다. 위에서 6단계 중 한 과정을 고르면 그 과정에 어울리는 검증 채널과 제목 일치 최신 영상을 함께 보여 드립니다.";
+  else note = `이 과정에 어울리는 검증 채널 ${track.channels.length}곳과 제목 일치 최신 영상 ${trackVideoMatches(track).length}개를 아래에 모았습니다.`;
+  return `<section class="card full trackcard" id="studyTracks" aria-label="성경 공부 6단계 과정">
+    <div class="card-head">
+      <div class="ava" aria-hidden="true" style="background:#2c6a34">📖</div>
+      <div class="card-title">
+        <h3>성경 공부 6단계 과정</h3>
+        <p class="handle">과정을 고르면 어울리는 검증 채널과 최신 영상이 모입니다</p>
+      </div>
+    </div>
+    <div class="track-grid" role="group" aria-label="성경 공부 과정 선택">${btns}</div>
+    <p class="sp-note" id="trackNote">${esc(note)}</p>
+  </section>`;
+}
+function trackVideosHTML(track) {
+  const items = trackVideoMatches(track);
+  const head = `<div class="match-head"><h4 class="match-title">🎬 '${esc(track.name)}' 제목 일치 최신 영상</h4><span class="match-count" id="trackVideoCount">${items.length}개</span></div>`;
+  if (!items.length) {
+    return `<section class="card full trackvideos" id="trackVideos">${head}
+      <div class="result warn" style="margin-top:.5rem" id="trackNoMatch">
+        <span class="res-title">현재 수집된 최신 영상 중 일치 항목 없음 · 채널 열기에서 전체 재생목록 보기</span>
+        최신 영상은 하루 3번(07:00·13:00·19:00 KST) 새로 수집됩니다. 위 채널 카드의 <b>유튜브 채널 열기</b>나 <b>▶ 최신 영상 보기</b>에서 전체 목록을 보실 수 있습니다.
+      </div>
+    </section>`;
+  }
+  return `<section class="card full trackvideos" id="trackVideos">${head}
+    <p class="sp-note">최신 수집 영상(채널당 최대 15개)의 제목에서 이 과정 낱말과 일치한 영상 ${items.length}개 · 날짜 최신순</p>
+    <div class="vid-list in-card">${items.map(({ v, c }) => videoItemHTML(v, c)).join("")}</div>
+  </section>`;
 }
 
 /* ===== 추천 앱 카드 ===== */
@@ -1204,7 +1565,7 @@ function principleHTML() {
       <div class="principle-item"><b>① 분리 원칙</b>AI 제작 찬양은 '실제 찬양' 탭에 섞지 않고 오직 이 'AI 찬양' 탭에서만 보여 드립니다. 듣고 싶은 분만 고르시면 됩니다.</div>
       <div class="principle-item"><b>② 등록 기준</b>채널 소개나 영상 설명란에 AI·Suno·Udio·가상보컬 등 AI 제작을 스스로 밝힌 기독교 찬양 채널 중, 공개 채널 페이지를 직접 확인한 곳만 올립니다.</div>
       <div class="principle-item"><b>③ 검토 중</b>AI 여부가 확인되지 않은 채널은 목록에 올리지 않고 '⏳ 검토 중'으로 둡니다. 추측으로 분류하지 않습니다.</div>
-      <div class="principle-item"><b>④ 제보 안내</b>AI 표기가 없는데 AI로 의심되거나 표기가 바뀐 경우, 각 카드의 'AI 의심/수정 제보' 버튼으로 알려 주세요. 2단계 샘플은 서버 전송 없이 안내 문구만 보여 드립니다.</div>
+      <div class="principle-item"><b>④ 제보 안내</b>AI 표기가 없는데 AI로 의심되거나 표기가 바뀐 경우, 각 카드의 'AI 의심/수정 제보' 버튼으로 알려 주세요. 3단계 샘플은 서버 전송 없이 안내 문구만 보여 드립니다.</div>
     </div>
     <p class="principle-foot">AI를 쓰는 것 자체를 나쁘게 말하려는 것이 아닙니다. 다만 듣는 분이 <b>알고 선택</b>하실 수 있도록 투명하게 표시합니다.</p>
   </article>`;
@@ -1216,6 +1577,8 @@ function emptyHTML() {
   if (isSearching()) {
     title = "검색어와 맞는 채널이 없습니다.";
     hint = "다른 검색어로 찾아보세요. 예: 장로교, CBS, 성경, 찬양, 간증";
+  } else if (state.tab === "성경 공부" && state.track !== "all") {
+    hint = "지역을 '전체'로 바꾸거나 다른 과정을 골라 보세요.";
   } else if (state.tab === "실제 찬양" && state.region === "kr" && state.chip !== "전체") {
     hint = "국내 찬양팀은 특정 교단으로 나누지 않습니다. 분류를 '전체'로 골라 보세요.";
   } else if (state.chip !== "전체" && state.tab === "간증" && state.chip !== "공식 방송") {
@@ -1277,11 +1640,23 @@ function render() {
     return;
   }
 
+  const isStudy = state.tab === "성경 공부";
+  const isSermon = state.tab === "설교";
   const rows = filterChannels();
+  const track = isStudy && !searching ? trackById(state.track) : null;
+  const shownRows = track && track.id !== "all"
+    ? CHANNELS.filter((c) => track.channels.includes(c.id) && (state.region === "all" || c.region === state.region))
+    : rows;
   const html = [];
+  if (isStudy && !searching) html.push(trackPanelHTML(track));
+  if (isStudy && !searching && track.id !== "all") html.push(trackVideosHTML(track));
+  if (isSermon && !searching) {
+    html.push(sermonFilterHTML());
+    if (state.sermon.kind) html.push(sermonResultsHTML());
+  }
   if (isAI && !searching) html.push(principleHTML());
-  rows.forEach((c) => html.push(cardHTML(c)));
-  if (rows.length === 0) html.push(emptyHTML());
+  shownRows.forEach((c) => html.push(cardHTML(c)));
+  if (shownRows.length === 0) html.push(emptyHTML());
   listEl.innerHTML = html.join("");
 
   // 상태 줄
@@ -1293,10 +1668,17 @@ function render() {
     parts.push(`검색어 "${esc(raw)}"`);
     parts.push("검색어를 지우면 고른 탭으로 돌아갑니다");
   } else {
-    parts.push(`<b>${rows.length}곳</b> 표시 중`);
+    parts.push(`<b>${shownRows.length}곳</b> 표시 중`);
     parts.push(REGION_LABEL[state.region] + " 지역");
     parts.push(state.tab + " 탭");
-    if (!isAI && state.chip !== "전체") parts.push("분류: " + state.chip);
+    if (isStudy) {
+      parts.push("과정: " + track.name);
+      if (track.id !== "all") parts.push("제목 일치 영상 " + trackVideoMatches(track).length + "개");
+    } else if (isSermon) {
+      if (state.sermon.kind) parts.push((state.sermon.kind === "book" ? "본문: " : state.sermon.kind === "season" ? "절기: " : "주제: ") + sermonPickLabel() + " (" + sermonMatches().length + "편)");
+    } else if (!isAI && state.chip !== "전체") {
+      parts.push("분류: " + state.chip);
+    }
     if (isAI) parts.push("교단 필터 없음");
   }
   statusEl.innerHTML = parts.join(" · ");
@@ -1327,7 +1709,9 @@ tabsEl.addEventListener("click", (e) => {
   clearSearch();
   state.fav = false;
   state.tab = t.dataset.tab;
-  if (state.tab !== "AI 찬양" && !CHIPS[state.region].includes(state.chip)) state.chip = "전체";
+  state.track = "all";
+  state.sermon = { open: false, kind: null, key: null };
+  if ((state.tab === "AI 찬양" || state.tab === "성경 공부") || !CHIPS[state.region].includes(state.chip)) state.chip = "전체";
   render();
 });
 tabsEl.addEventListener("keydown", (e) => {
@@ -1345,6 +1729,9 @@ tabsEl.addEventListener("keydown", (e) => {
     clearSearch();
     state.fav = false;
     state.tab = tabs[j].dataset.tab;
+    state.track = "all";
+    state.sermon = { open: false, kind: null, key: null };
+    if (state.tab === "AI 찬양" || state.tab === "성경 공부") state.chip = "전체";
     render();
   }
 });
@@ -1363,16 +1750,39 @@ qEl.addEventListener("input", () => {
   state.q = qEl.value;
   render();
 });
-$$(".hint").forEach((b) => {
-  b.addEventListener("click", () => {
-    qEl.value = b.dataset.q;
-    state.q = b.dataset.q;
-    render();
-  });
-});
-
 /* ===== 이벤트: 목록 안 토글·제보·리셋 ===== */
 listEl.addEventListener("click", (e) => {
+  if (e.target.closest("#sermonToggle")) {
+    state.sermon.open = !state.sermon.open;
+    render();
+    const tg = $("#sermonToggle");
+    if (tg) tg.focus();
+    return;
+  }
+  const pk = e.target.closest(".pick");
+  if (pk) {
+    state.sermon.kind = pk.dataset.kind;
+    state.sermon.key = pk.dataset.key;
+    state.sermon.open = true;
+    render();
+    const res = $("#sermonResults");
+    if (res && res.scrollIntoView) res.scrollIntoView({ block: "start", behavior: "smooth" });
+    return;
+  }
+  if (e.target.closest("#clearSermonPick")) {
+    state.sermon.kind = null;
+    state.sermon.key = null;
+    render();
+    return;
+  }
+  const tb = e.target.closest(".track");
+  if (tb) {
+    state.track = tb.dataset.track;
+    render();
+    const sel = document.querySelector(".track[aria-pressed='true']");
+    if (sel) sel.focus();
+    return;
+  }
   const fb = e.target.closest(".fav-btn");
   if (fb) {
     const id = fb.dataset.fav;
@@ -1510,7 +1920,7 @@ function runLinkCheck() {
     return;
   }
   if (n.type === "video") {
-    showLinkResult("warn", `<span class="res-title">영상 링크입니다</span>2단계 샘플은 영상의 채널 정보를 실시간으로 불러오지 않습니다. <b>채널 링크(@핸들 또는 /channel/…)</b>를 붙여 넣으면 등록 채널인지 바로 대조해 드립니다. 아래 자가 점검표도 함께 확인해 보세요.`);
+    showLinkResult("warn", `<span class="res-title">영상 링크입니다</span>3단계 샘플은 영상의 채널 정보를 실시간으로 불러오지 않습니다. <b>채널 링크(@핸들 또는 /channel/…)</b>를 붙여 넣으면 등록 채널인지 바로 대조해 드립니다. 아래 자가 점검표도 함께 확인해 보세요.`);
     return;
   }
   if (n.type === "legacy") {
@@ -1529,12 +1939,12 @@ function runLinkCheck() {
       showLinkResult("warn", `<span class="res-title">채널명이 여러 곳과 겹칩니다</span>찾으시는 채널: ${hits.map((c) => `<b>${esc(c.name)}</b> (@${esc(c.handle)})`).join(", ")}. 채널 링크나 @핸들을 붙여 넣으면 정확히 대조해 드립니다.`);
       return;
     }
-    showLinkResult("warn", `<span class="res-title">등록 목록에서 찾지 못했습니다</span>이 이름은 2단계 샘플의 등록 목록(검증 채널 28곳 + AI 찬양 4곳)에 없습니다. <b>2단계 샘플은 실시간 서버 AI 분석을 아직 연결하지 않았습니다.</b> 미등록이라고 해서 문제가 있는 채널이라는 뜻은 아닙니다. 아래 자가 점검표로 직접 확인해 보세요.`);
+    showLinkResult("warn", `<span class="res-title">등록 목록에서 찾지 못했습니다</span>이 이름은 3단계 샘플의 등록 목록(검증 채널 28곳 + AI 찬양 4곳)에 없습니다. <b>3단계 샘플은 실시간 서버 AI 분석을 아직 연결하지 않았습니다.</b> 미등록이라고 해서 문제가 있는 채널이라는 뜻은 아닙니다. 아래 자가 점검표로 직접 확인해 보세요.`);
     return;
   }
   const c = findChannel(n);
   if (c) { return matchResult(c); }
-  showLinkResult("warn", `<span class="res-title">등록되지 않은 채널입니다</span>이 링크는 2단계 샘플의 등록 목록(검증 채널 28곳 + AI 찬양 4곳)에 없습니다. <b>2단계 샘플은 실시간 서버 AI 분석을 아직 연결하지 않았습니다.</b> 등록되지 않았다고 해서 문제가 있는 채널이라는 뜻은 아닙니다 — 아래 자가 점검표로 직접 확인해 보세요.`);
+  showLinkResult("warn", `<span class="res-title">등록되지 않은 채널입니다</span>이 링크는 3단계 샘플의 등록 목록(검증 채널 28곳 + AI 찬양 4곳)에 없습니다. <b>3단계 샘플은 실시간 서버 AI 분석을 아직 연결하지 않았습니다.</b> 등록되지 않았다고 해서 문제가 있는 채널이라는 뜻은 아닙니다 — 아래 자가 점검표로 직접 확인해 보세요.`);
 }
 
 function matchResult(c) {
@@ -1544,6 +1954,9 @@ function matchResult(c) {
 
 $("#openLinkBtn").addEventListener("click", () => {
   openModal(linkModal);
+});
+$("#criteriaBtn").addEventListener("click", () => {
+  openModal($("#criteriaModal"));
 });
 $("#linkCheckRun").addEventListener("click", runLinkCheck);
 linkInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runLinkCheck(); } });
