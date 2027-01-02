@@ -360,7 +360,7 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
     </div>
     <div id="chips" class="chips" role="group" aria-label="교단·분류 필터"></div>
     <div class="legend" aria-label="배지 안내">
-      <span><b>✅ 검증 통과</b> 공식 채널·소속 확인</span>
+      <span><b>✅ 소속 확인됨</b> 공식 채널·교단·기관 확인</span>
       <span><b>🧑 실제 제작</b> 사람이 직접 제작</span>
       <span><b>🤖 AI 제작</b> AI 찬양 탭에만 표시</span>
       <span><b>▶ 최신 영상 보기</b> 유튜브 공개 목록 최근 15개</span>
@@ -1253,7 +1253,7 @@ function cardHTML(c) {
   const vids = videosOf(c.id);
   const vidLabel = vids.length ? `최신 영상 보기 (${vids.length}개)` : "최신 영상 보기";
   const refRow = c.refNote
-    ? `<div><dt>신학적 참고 포인트</dt><dd>${esc(c.refNote)}</dd></div>`
+    ? `<div><dt>외부 확인 참고 · 신학적 참고 포인트</dt><dd>${esc(c.refNote)}</dd></div>`
     : "";
   return `<article class="card" data-id="${esc(c.id)}" data-cat="${esc(c.cat)}" data-region="${esc(c.region)}">
     <div class="card-head">
@@ -1265,7 +1265,7 @@ function cardHTML(c) {
       <button type="button" class="fav-btn" data-fav="${esc(c.id)}" aria-pressed="${isFav ? "true" : "false"}" aria-label="${esc(c.name)} 관심 ${isFav ? "해제" : "추가"}">${isFav ? "⭐ 관심 중" : "☆ 관심"}</button>
     </div>
     <div class="badges">
-      <span class="badge ok">✅ 검증 통과</span>
+      <span class="badge ok">✅ 소속 확인됨</span>
       ${prodBadge}
       <span class="badge org">${esc(c.orgBadge)}</span>
       ${subBadge}
