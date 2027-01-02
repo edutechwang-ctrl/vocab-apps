@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="바른말씀 필터 — 검증한 기독교 유튜브 채널 70곳을 모아 보여 주는 무료·비영리 4단계 샘플. AI 제작 여부를 🧑 실제 제작 / 🤝 AI 보조·혼합 / 🤖 전체 AI 생성 / ⏳ 미표기·검토 중 4단계로 투명하게 분류. 설교·실제 찬양·AI 찬양·간증·성경 공부·추천 앱 9개, 최신 영상 목록, ⭐ 내 관심 통합 피드, 필터링 기준, 성경 공부 6단계 과정, 설교 본문 66권·절기·주제 필터.">
+<meta name="description" content="바른말씀 필터 — 검증한 기독교 유튜브 채널 70곳을 모아 보여 주는 무료·비영리 5단계 샘플. AI 제작 여부를 🧑 실제 제작 / 🤝 AI 보조·혼합 / 🤖 전체 AI 생성 / ⏳ 미표기·검토 중 4단계로 투명하게 분류. 설교·실제 찬양·AI 찬양·간증·성경 공부·추천 앱 9개, 찬양 장르(찬송가·CCM·워십·연주·기도) 필터, 최신 영상 목록, ⭐ 내 관심 통합 피드, 필터링 기준, 성경 공부 6단계 과정, 설교 본문 66권·절기·주제 필터.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#163a63">
-<title>바른말씀 필터 · 4단계 (채널 70 · 4단계 AI 투명 분류 · 최신 영상 · 성경 공부 6과정 · 설교 본문·절기·주제)</title>
+<title>바른말씀 필터 · 5단계 (채널 70 · 4단계 AI 투명 분류 · 최신 영상 · 성경 공부 6과정 · 설교 본문·절기·주제)</title>
 <style>
 /* ===== 기본 변수 (라이트) ===== */
 :root{
@@ -25,6 +25,7 @@
   --chip-on-bg:#e3edfa; --chip-on-ink:#173e6e; --chip-on-line:#1b4f8c;
   --focus:#e09a00;
   --shadow:0 1px 2px rgba(15,30,50,.06), 0 8px 22px rgba(15,30,50,.07);
+  --guide-bg:#fff8e1; --guide-line:#e3c46a; --guide-ink:#4a3a12;
 }
 html[data-theme="dark"]{
   --bg:#0d141c; --bg-soft:#111b26; --card:#16212d;
@@ -42,6 +43,7 @@ html[data-theme="dark"]{
   --chip-on-bg:#1b3049; --chip-on-ink:#cfe3ff; --chip-on-line:#3e7fc7;
   --focus:#ffd27a;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 24px rgba(0,0,0,.25);
+  --guide-bg:#241f10; --guide-line:#6b5a2a; --guide-ink:#ffe9a8;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -118,7 +120,9 @@ html[data-theme="dark"] .btn-outline{background:#eaf2fc;color:#123356}
 .tab:hover{border-color:var(--primary-2)}
 .tab[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
 html[data-theme="dark"] .tab[aria-selected="true"]{background:#2c66a8;border-color:#3e7fc7;color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;min-width:0}
+.chips.rows{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+.chip-row{display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;min-width:0}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.28rem .78rem;font-size:.82rem;font-weight:800;color:var(--text2);cursor:pointer;min-height:2.3rem;white-space:nowrap}
 .chip:hover{border-color:var(--primary-2)}
 .chip[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-line);color:var(--chip-on-ink)}
@@ -152,6 +156,8 @@ html[data-theme="dark"] .btn-videos{border-color:#3e7fc7}
 .badge.ai{background:var(--ai-bg);color:var(--ai-ink)}
 .badge.org{background:var(--neutral-bg);color:var(--text2)}
 .badge.sub{background:var(--warn-bg);color:var(--warn-ink)}
+.badge.genre{background:var(--neutral-bg);color:var(--text2);font-weight:800}
+.badge.chipn{background:var(--primary-soft);color:var(--chip-on-ink)}
 .desc{margin:0;font-size:.93rem;color:var(--text2);line-height:1.6}
 .actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.15rem}
 .btn-primary{flex:1 1 100%;display:inline-flex;justify-content:center;align-items:center;gap:.3rem;min-height:2.85rem;background:var(--primary);color:#fff;border-radius:.8rem;text-decoration:none;font-weight:800;font-size:.95rem;padding:.45rem .8rem;text-align:center}
@@ -343,6 +349,32 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
 .empty .unreg-links a.u1:hover{background:var(--primary-2)}
 .empty .unreg-links a.u2{background:var(--card);color:var(--text);border:1.5px solid var(--line)}
 .empty .unreg-links a.u2:hover{border-color:var(--primary-2)}
+/* ===== 5단계: 초슬림 헤더 · 🔎 링크 점검 알약 · 장르 칩 · 안내 및 범례 박스 ===== */
+.hero{padding:.5rem 0 .58rem}
+.logo{font-size:1.45rem}
+.brand-text h1{font-size:1.24rem}
+.hero .tool{min-height:2.35rem;padding:.25rem .65rem}
+.search-field input{min-height:2.5rem;padding:.42rem 0}
+.chip{display:inline-flex;align-items:center;gap:.18rem;flex:0 0 auto}
+.chip .cn{font-size:.74rem;font-weight:900;color:var(--primary-2);letter-spacing:0}
+.chip[aria-pressed="true"] .cn{color:var(--chip-on-ink)}
+.chip-link{border-color:var(--primary);background:var(--card);color:var(--link);font-weight:900;box-shadow:0 0 0 2px var(--primary-soft),0 1px 2px rgba(15,30,50,.10)}
+.chip-link:hover{border-color:var(--primary-2);background:var(--primary-soft)}
+html[data-theme="dark"] .chip-link{background:#10233a;border-color:#5b9be6;color:#b5d7ff;box-shadow:0 0 0 2px rgba(62,127,199,.28)}
+html[data-theme="dark"] .chip-link:hover{background:#173253}
+.chipcard{gap:.45rem}
+.chipcard-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .55rem}
+.chipcard-head b{font-size:.95rem;font-weight:900;color:var(--text)}
+.chipcard-sub{font-size:.8rem;color:var(--muted);line-height:1.4}
+.chip-hint{display:inline-flex;align-items:center;flex:0 0 auto;min-height:2.3rem;font-size:.84rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.guidebox{margin:1.25rem 0 .2rem;background:var(--guide-bg);border:1.5px solid var(--guide-line);border-radius:1rem;padding:.85rem .9rem .95rem;display:flex;flex-direction:column;gap:.6rem}
+.guide-btn{display:flex;align-items:center;justify-content:center;gap:.35rem;width:100%;min-height:3rem;border:1.5px solid #c99400;border-radius:.8rem;background:linear-gradient(180deg,#ffe9a6,#ffd260);color:#3c2900;font-weight:900;font-size:.95rem;cursor:pointer;padding:.4rem .7rem;text-align:center;line-height:1.35;box-shadow:0 2px 0 #c99400;word-break:keep-all}
+.guide-btn:hover{filter:brightness(.97)}
+html[data-theme="dark"] .guide-btn{background:linear-gradient(180deg,#ffe08a,#e9b53a);color:#2b1d00;border-color:#a97c00;box-shadow:0 2px 0 #a97c00}
+.guide-lead{margin:0;font-size:.9rem;line-height:1.65;color:var(--guide-ink);font-weight:700}
+.guide-lead b{font-weight:900}
+.guidebox .legend{background:transparent;border:0;padding:0;font-size:.79rem;color:var(--guide-ink)}
+.guidebox .legend b{color:var(--guide-ink)}
 </style>
 </head>
 <body>
@@ -352,10 +384,9 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
   <div class="wrap">
     <div class="bar">
       <div class="brand">
-        <span class="logo" aria-hidden="true">✝️</span>
+        <span class="logo" aria-hidden="true">✝</span>
         <div class="brand-text">
           <h1>바른말씀 필터</h1>
-          <span class="pill-sample">4단계 무료 샘플</span>
         </div>
       </div>
       <div class="tools" role="group" aria-label="화면 설정">
@@ -363,15 +394,10 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
         <button type="button" id="themeBtn" class="tool" aria-pressed="false">🌙 <span id="themeLabel">다크</span></button>
       </div>
     </div>
-    <p class="lead">설교 · 실제 찬양 · AI 찬양 · 간증 · 성경 공부 · 추천 앱 — 검증 채널 70곳을 모았습니다. AI 제작 여부는 <b>4단계</b>로 투명하게 표시합니다. <b>무료 · 비영리 · 회원가입 없음</b></p>
     <div class="searchbar">
       <div class="search-field">
         <span aria-hidden="true">🔍</span>
         <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="채널 검색" aria-controls="list" placeholder="채널명·교단·주제 검색">
-      </div>
-      <div class="search-actions">
-        <button type="button" id="criteriaBtn" class="btn-criteria" aria-haspopup="dialog" aria-controls="criteriaModal">🛡 필터링 기준</button>
-        <button type="button" id="openLinkBtn" class="btn-outline">🔎 링크 점검</button>
       </div>
     </div>
   </div>
@@ -395,7 +421,18 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
       <button type="button" class="tab" role="tab" id="tab-bible" data-tab="성경 공부" aria-selected="false" aria-controls="panel" tabindex="-1"><span class="ico" aria-hidden="true">📖</span><span class="tab-label">성경 공부</span></button>
       <button type="button" class="tab" role="tab" id="tab-apps" data-tab="추천 앱" aria-selected="false" aria-controls="panel" tabindex="-1"><span class="ico" aria-hidden="true">📱</span><span class="tab-label">추천 앱</span></button>
     </div>
-    <div id="chips" class="chips" role="group" aria-label="교단·분류 필터"></div>
+    <div id="chips" class="chips" role="group" aria-label="분류·장르 필터"></div>
+  </section>
+
+  <div id="panel" role="tabpanel" aria-labelledby="tab-sermon">
+    <div class="statusline"><span id="status" aria-live="polite"></span><span id="autoStatus" class="autostatus"></span></div>
+    <section id="list" class="grid" aria-live="polite" aria-label="검증된 채널 목록"></section>
+  </div>
+
+  <!-- 5번: 안내 및 범례 박스 (콘텐츠 아래쪽 · 면책 문구 위) -->
+  <section class="guidebox" id="guideBox" aria-label="안내 및 범례">
+    <button type="button" id="criteriaBtn" class="guide-btn" aria-haspopup="dialog" aria-controls="criteriaModal">🛡 필터링 기준 자세히 보기 (4단계 안내)</button>
+    <p class="guide-lead">설교 · 실제 찬양 · AI 찬양 · 간증 · 성경 공부 · 추천 앱 — 검증 채널 <b>70곳</b> · AI 제작 여부는 <b>4단계</b>로 투명 표시 · <b>무료·비영리·회원가입 없음</b></p>
     <div class="legend" aria-label="배지 안내">
       <span><b>✅ 소속 확인됨</b> 공식 채널·교단·기관 확인</span>
       <span><b>🧑 실제 제작</b> 라이브·실명·소속·직접 연주 확인</span>
@@ -406,11 +443,6 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
       <span><b>⭐ 내 관심</b> 누른 채널의 최신 영상을 한 화면에</span>
     </div>
   </section>
-
-  <div id="panel" role="tabpanel" aria-labelledby="tab-sermon">
-    <div class="statusline"><span id="status" aria-live="polite"></span><span id="autoStatus" class="autostatus"></span></div>
-    <section id="list" class="grid" aria-live="polite" aria-label="검증된 채널 목록"></section>
-  </div>
 
   <section class="about" aria-label="이 앱의 원칙">
     <div class="about-box">
@@ -423,7 +455,7 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
         <li>관심 있는 채널을 <b>⭐ 내 관심</b>으로 담아 최신 영상을 날짜순 한 화면에 모아 봅니다.</li>
         <li>공식 홈페이지·스토어에서 직접 확인한 <b>무료 추천 앱 9개</b>를 용도·광고 여부와 함께 안내합니다.</li>
         <li>성경 공부 탭은 <b>6단계 과정</b>별로, 설교 탭은 <b>본문 66권·절기·주제</b>로 최신 설교를 찾아 드립니다.</li>
-        <li>상단 <b>🛡 필터링 기준</b> 버튼에서 4단계 분류 기준과 자동 스캔의 한계를 언제든 확인하실 수 있습니다.</li>
+        <li>아래쪽 <b>안내 및 범례</b> 상자의 <b>🛡 필터링 기준 자세히 보기</b> 버튼에서 4단계 분류 기준과 자동 스캔의 한계를 언제든 확인하실 수 있습니다.</li>
         <li>모르는 링크는 등록 채널과 대조하고, 스스로 확인하는 점검표를 드립니다.</li>
         <li>어르신도 편하게 보시도록 <b>큰 글씨</b>와 라이트·다크 화면을 지원합니다.</li>
       </ul>
@@ -456,7 +488,7 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
 
 <footer class="foot wrap">
   <p class="disclaimer">본 서비스는 무료·비영리 참고용 큐레이션 샘플이며, 채널 소개·영상 설명란·공개 RSS와 주요 교단·기관 공개 정보를 바탕으로 구성되었습니다. AI 분류는 채널이 스스로 밝힌 원문과 공개 신호에 따른 참고 표시이며, 기계적 100% 판별이 아닙니다. 모든 영상의 저작권은 각 채널에 있으며 유튜브로 연결됩니다. 최신 영상 목록은 유튜브 공개 RSS로 수집하며, 추천 앱의 요금·광고는 각 스토어 표시를 따릅니다. 신학적·최종 판단은 소속 교회 목회자와 상의하시기 바랍니다.</p>
-  <p class="footmark">바른말씀 필터 · 4단계 샘플 (2027-01-02)</p>
+  <p class="footmark">바른말씀 필터 · 5단계 샘플 (2027-01-02)</p>
 </footer>
 
 <!-- 모달: 모르는 유튜브 링크 점검 -->
@@ -486,7 +518,7 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
       <label class="check"><input type="checkbox" data-check><span><b>⑥ 목회자에게 먼저 묻기</b> — 조금이라도 의심스러우면 영상을 퍼뜨리지 않고 소속 교회 목회자에게 먼저 물어본다.</span></label>
     </div>
     <div id="checkSummary" aria-live="polite">확인한 항목: 0 / 6</div>
-    <p class="note">⚠️ <b>4단계 샘플은 오디오 리스닝·실시간 서버 AI 판별을 아직 연결하지 않았습니다.</b> 이 화면은 등록 채널 명단과의 대조와 자가 점검표만 제공합니다. 등록되지 않았다고 해서 문제가 있는 채널이라는 뜻은 아니며, 최종 판단은 소속 교회 목회자와 상의하시기 바랍니다.</p>
+    <p class="note">⚠️ <b>5단계 샘플은 오디오 리스닝·실시간 서버 AI 판별을 아직 연결하지 않았습니다.</b> 이 화면은 등록 채널 명단과의 대조와 자가 점검표만 제공합니다. 등록되지 않았다고 해서 문제가 있는 채널이라는 뜻은 아니며, 최종 판단은 소속 교회 목회자와 상의하시기 바랍니다.</p>
   </div>
 </div>
 
@@ -512,7 +544,7 @@ html[data-theme="dark"] .badge.tier-hybrid{background:#0f3530;color:#8fe6d8}
       <button type="button" class="btn-line" data-close>닫기</button>
       <span id="copyOk" class="copy-ok" aria-live="polite"></span>
     </div>
-    <p class="note">🔒 <b>서버 전송 없음</b> — 4단계 샘플은 서버가 없어 여기에 입력한 내용을 <b>전송하거나 저장하지 않습니다.</b> 복사한 문구를 앱을 만든 분이나 소속 교회 담당자에게 직접 보내 주세요. 이름·전화번호 같은 개인정보는 적지 마세요.</p>
+    <p class="note">🔒 <b>서버 전송 없음</b> — 5단계 샘플은 서버가 없어 여기에 입력한 내용을 <b>전송하거나 저장하지 않습니다.</b> 복사한 문구를 앱을 만든 분이나 소속 교회 담당자에게 직접 보내 주세요. 이름·전화번호 같은 개인정보는 적지 마세요.</p>
   </div>
 </div>
 
@@ -785,7 +817,12 @@ const CHANNELS = [
     "aiSignals": [
       "마커스워십 공식 채널 — 예배 찬양 라이브·음원",
       "실명 아티스트·실제 연주·목요예배 실황 중심. AI 생성 표기 없음"
-    ]
+    ],
+    "genres": [
+      "워십·예배실황",
+      "CCM"
+    ],
+    "genreBasis": "소개 '매주 목요일 마커스 목요예배 실황과 찬양' · 제목 '마커스 목요예배', '마커스워십 Live Clip'"
   },
   {
     "id": "jus",
@@ -810,7 +847,12 @@ const CHANNELS = [
     "aiSignals": [
       "제이어스(J-US Ministry) 공식 채널",
       "라이브 워십·실제 연주 중심. AI 생성 표기 없음"
-    ]
+    ],
+    "genres": [
+      "CCM",
+      "워십·예배실황"
+    ],
+    "genreBasis": "소개 '라이브 워십과 찬양 영상' · 제목 '오직 예수 (Acoustic ver.)' 등"
   },
   {
     "id": "anointing",
@@ -835,7 +877,13 @@ const CHANNELS = [
     "aiSignals": [
       "어노인팅(ANOINTING) 공식 채널",
       "실제 예배 실황·실명 아티스트 중심. AI 생성 표기 없음"
-    ]
+    ],
+    "genres": [
+      "워십·예배실황",
+      "찬송가",
+      "CCM"
+    ],
+    "genreBasis": "소개 '앨범·목요예배 실황' · 제목 '어노인팅목요예배', '거룩 거룩 거룩', '기쁘다 구주 오셨네'"
   },
   {
     "id": "cbsrenew",
@@ -1137,7 +1185,12 @@ const CHANNELS = [
     "aiSignals": [
       "Keith & Kristyn Getty (Getty Music) 공식 채널 — 직접 연주·녹음",
       "실명 아티스트·실제 연주·라이브 영상. AI 생성 표기 없음"
-    ]
+    ],
+    "genres": [
+      "찬송가",
+      "워십·예배실황"
+    ],
+    "genreBasis": "소개 '찬송가 작곡가 키스·크리스틴 게티 … 'In Christ Alone' 등 찬송과 Sing! 컨퍼런스 라이브' · 제목 'Live at the Royal Albert Hall'"
   },
   {
     "id": "sgm",
@@ -1162,7 +1215,12 @@ const CHANNELS = [
     "aiSignals": [
       "Sovereign Grace Music 공식 채널 — 교회 찬양 사역팀",
       "실제 교회·찬양팀 제작 영상. AI 생성 표기 없음"
-    ]
+    ],
+    "genres": [
+      "CCM",
+      "워십·예배실황"
+    ],
+    "genreBasis": "소개 ''Sound+Doctrine'를 표방하는 성경적 찬양' · 제목 'Prepare Him Room Live • Official Full Length Concert'"
   },
   {
     "id": "cityalight",
@@ -1187,7 +1245,12 @@ const CHANNELS = [
     "aiSignals": [
       "CityAlight 공식 채널 — 호주 시드니 St Paul's Castle Hill 교회 찬양팀",
       "실제 교회 찬양팀 영상. AI 생성 표기 없음"
-    ]
+    ],
+    "genres": [
+      "CCM",
+      "워십·예배실황"
+    ],
+    "genreBasis": "소개 'St Paul's Castle Hill 교회의 찬양 사역팀 … 성경적 찬양' · 제목 다수 '(Live)'"
   },
   {
     "id": "700club",
@@ -1247,7 +1310,12 @@ const CHANNELS = [
       "채널 소개: '저는 주님을 섬기는 평범한 집사이지만…' 실명 대신 사역명('천국의 찬양단') 표기",
       "영상 설명란: '직접 작사한 가사와 AI 작곡(Suno AI)으로 만들어진 창작 CCM'",
       "구독자 4.96천명 · 동영상 103개 · 가입 2025. 10. 15. · 대한민국"
-    ]
+    ],
+    "genres": [
+      "CCM",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '창작 CCM 채널. 묵상·기도·새벽 찬양' · 채널 소개글 '아침 7시 – 말씀.기도.묵상 찬양'"
   },
   {
     "id": "dadworship",
@@ -1282,7 +1350,11 @@ const CHANNELS = [
       "채널 소개: '직접 작사하고 코드와 구성까지 준비한 후, 보컬 표현은 Suno AI의 도움'",
       "영상 설명란: 'Suno를 활용하여 곡을 제작'",
       "구독자 1.57만명 · 동영상 337개 · 가입 2025. 4. 28. · 대한민국"
-    ]
+    ],
+    "genres": [
+      "CCM"
+    ],
+    "genreBasis": "소개 '창작 CCM 채널. 감사·은혜 찬양 모음' · 제목 '7080 기타 선율의 은혜로운 찬양모음'"
   },
   {
     "id": "praisesoundwaves",
@@ -1321,7 +1393,12 @@ const CHANNELS = [
       "채널 소개: 'Every lyric and melody is heart-crafted by our human team' (가사·멜로디는 사람)",
       "채널 소개: 'Instruments & Vocals: Generated with Suno AI / Visuals: Created with Ai'",
       "구독자 12.8만명 · 동영상 211개 · 가입 2024. 1. 8. · 미국"
-    ]
+    ],
+    "genres": [
+      "CCM",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 'original Christian music' · 제목 'Christian Songs for Prayer & Quiet Time', 'Peaceful Morning Worship'"
   },
   {
     "id": "woki",
@@ -1352,7 +1429,12 @@ const CHANNELS = [
       "채널 소개: 'All of our music is lovingly produced using Suno.ai'",
       "채널명 'WoKi' = Wonderful King — 예수님을 찬양하는 이름",
       "구독자 34명 · 동영상 48개 · 가입 2026. 9. 30. · 독일"
-    ]
+    ],
+    "genres": [
+      "CCM",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 'uplifting and inspiring Christian worship music' · 채널 소개글 'peaceful background music for prayer'"
   },
   {
     "id": "gina",
@@ -1377,7 +1459,13 @@ const CHANNELS = [
     "aiSignals": [
       "홍혜진 자매가 직접 피아노·기타 연주와 노래를 올리는 개인 채널(탄자니아 잔지바르 거주)",
       "실명 사역자(홍혜진)가 직접 피아노·기타를 연주하고 노래한 영상. AI 생성 표기 없음"
-    ]
+    ],
+    "genres": [
+      "찬송가",
+      "CCM",
+      "연주·피아노"
+    ],
+    "genreBasis": "소개 '직접 피아노·기타를 연주하고 노래 … 찬송가·CCM 커버' · 제목 '천부여 의지 없어서 cover by Gina', '예수 나의 모든 것'"
   },
   {
     "id": "jini",
@@ -1402,7 +1490,13 @@ const CHANNELS = [
     "aiSignals": [
       "지니워십 피아노 반주 편곡 악보 사역 채널 — 직접 편곡·연주",
       "직접 편곡한 피아노 반주 연주와 악보 영상. AI 생성 표기 없음"
-    ]
+    ],
+    "genres": [
+      "연주·피아노",
+      "찬송가",
+      "CCM"
+    ],
+    "genreBasis": "소개 '찬송가·CCM을 직접 편곡한 피아노 반주 악보와 키별 연주 영상' · 제목 '찬송가 197장 은혜가 풍성한 하나님은 … 피아노 반주'"
   },
   {
     "id": "jubaragi",
@@ -1443,7 +1537,12 @@ const CHANNELS = [
     "joined": "2025. 3. 28.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@jubaragi_hymn",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '묵상과 찬송을 함께 나누는 채널. 새찬송가 10곡 연속듣기' · 제목 '[찬송가 연속듣기]', '[주바라기 묵상집]'"
   },
   {
     "id": "hymnalways",
@@ -1483,7 +1582,12 @@ const CHANNELS = [
     "joined": "2025. 12. 14.",
     "country": "오스트레일리아",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@HymnAlways",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '찬송가와 창작찬양 … 커버 찬양 채널' · 채널 소개글 '기도의 자리', 해시태그 '#묵상찬양'"
   },
   {
     "id": "tuneswithheart",
@@ -1519,7 +1623,12 @@ const CHANNELS = [
     "joined": "2026. 7. 31.",
     "country": "독일",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@TunesWithHeart",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '찬송가·전통 복음송' · 제목 'Old Hymns … with Lyrics', 채널 소개글 'quiet moments of prayer and reflection'"
   },
   {
     "id": "yeramworship",
@@ -1558,7 +1667,12 @@ const CHANNELS = [
     "joined": "2018. 6. 26.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@yeramworship",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM",
+      "워십·예배실황"
+    ],
+    "genreBasis": "소개 '부산 동래중앙교회 청년부에서 시작한 찬양사역팀 … 창작 찬양과 편곡 찬양' · 제목 '현장에 있으면 몸이 반응하는 찬양'"
   },
   {
     "id": "taekpiano",
@@ -1595,7 +1709,14 @@ const CHANNELS = [
     "joined": "2020. 3. 17.",
     "country": "오스트레일리아",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@taekpiano",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "연주·피아노",
+      "CCM",
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 'CCM·찬송가 피아노 연주' · 제목 '[CCM Playlist] … 피아노 찬양' · 설명란 해시태그 '#기도할때듣는찬양'"
   },
   {
     "id": "saeachim",
@@ -1632,7 +1753,12 @@ const CHANNELS = [
     "joined": "2026. 11. 23.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@새아침찬양",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '1시간 찬송가 연속듣기' · 제목 '송구영신예배 찬송가 모음', '기도음악 · 새찬송가'"
   },
   {
     "id": "echoesoflight",
@@ -1673,7 +1799,12 @@ const CHANNELS = [
     "joined": "2014. 4. 30.",
     "country": "미국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@echoesOfLight777",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 'Old hymns of worship with lyrics' · 채널 소개글 'for prayer, quiet time and rest'"
   },
   {
     "id": "eunhyewachanyang",
@@ -1710,7 +1841,14 @@ const CHANNELS = [
     "joined": "2023. 8. 28.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@은혜와찬양",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "CCM",
+      "연주·피아노",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '찬송가·복음성가·CCM 연주와 찬양 … 오르간 연주 1시간 모음' · 제목 '기도찬양/찬송가 연주/Hymns Organ'"
   },
   {
     "id": "sonkyungmin",
@@ -1751,7 +1889,11 @@ const CHANNELS = [
     "joined": "2018. 10. 22.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@SonKyungminOfficial",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM"
+    ],
+    "genreBasis": "소개 '직접 작사·작곡한 찬양과 성탄찬양' · 제목 '손경민 '은혜' 숲속 라이브 Acoustic Sessions'"
   },
   {
     "id": "fiaworship",
@@ -1792,7 +1934,12 @@ const CHANNELS = [
     "joined": "2019. 2. 12.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@FIAWORSHIP",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "워십·예배실황",
+      "CCM"
+    ],
+    "genreBasis": "소개 '예배 찬양팀 … 찬양 실황과 앨범 음원' · 제목 'F.I.A LIVE WORSHIP', '피아워십 목요예배'"
   },
   {
     "id": "welove",
@@ -1833,7 +1980,12 @@ const CHANNELS = [
     "joined": "2018. 2. 7.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@WELOVECREATIVETEAM",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "워십·예배실황",
+      "CCM"
+    ],
+    "genreBasis": "소개 '예배·찬양 채널 … 실명 아티스트가 참여한 음원과 예배 영상' · 제목 '위대하시다 하라', '예수 닮기를'"
   },
   {
     "id": "abbapraise",
@@ -1873,7 +2025,12 @@ const CHANNELS = [
     "joined": "2015. 3. 26.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@ChristianMusic_Abbapraise",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '직접 편곡·연주·노래·녹음한 찬송가 채널 … 찬송가 1시간 연속듣기' · 설명란 해시태그 '#새벽기도찬양', '기도찬송'"
   },
   {
     "id": "i6tyone",
@@ -1910,7 +2067,12 @@ const CHANNELS = [
     "joined": "2012. 3. 22.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@i6tyone",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "워십·예배실황",
+      "CCM"
+    ],
+    "genreBasis": "소개 '예배·워십 찬양과 All Gen Worship 실황' · 제목 '2026 All Gen Worship | 아이자야씩스티원'"
   },
   {
     "id": "briankim",
@@ -1950,7 +2112,12 @@ const CHANNELS = [
     "joined": "2008. 6. 26.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@BrianKimWorship",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM",
+      "워십·예배실황"
+    ],
+    "genreBasis": "소개 '대표곡과 어쿠스틱 워십' · 제목 'Acoustic Worship', '워십플레이스 Live'"
   },
   {
     "id": "maeumgwa",
@@ -1986,7 +2153,12 @@ const CHANNELS = [
     "joined": "2019. 6. 6.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@은혜로운찬송가",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "CCM"
+    ],
+    "genreBasis": "소개 '부부듀엣 … 찬송가와 복음성가' · 제목 '(찬송가280장) 천부여 의지 없어서', '(은혜로운 복음성가)'"
   },
   {
     "id": "beeontheccm",
@@ -2026,7 +2198,12 @@ const CHANNELS = [
     "joined": "2018. 6. 14.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@BEEONTHECCM",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM",
+      "찬송가"
+    ],
+    "genreBasis": "소개 '라이브 클립과 찬송가 모음 … CCM 채널' · 제목 '[매일 감사 찬송] 한국인이 애창하는 찬송가 BEST', '[씨씨엠 베스트]'"
   },
   {
     "id": "gifted",
@@ -2067,7 +2244,12 @@ const CHANNELS = [
     "joined": "2023. 12. 7.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@GIFTED_kr",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM",
+      "워십·예배실황"
+    ],
+    "genreBasis": "소개 '찬양팀 GIFTED … Live Clip과 앨범 음원' · 제목 'Live Clip', 'Room Live Worship'"
   },
   {
     "id": "yesu_n_saenggak",
@@ -2108,7 +2290,13 @@ const CHANNELS = [
     "joined": "2025. 7. 28.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@예수님생각",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "CCM",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '찬송가·CCM 채널. 찬송가 커버와 창작 CCM' · 제목 '새찬송가 353장 … 30분 집중 묵상하기'"
   },
   {
     "id": "biblemelody",
@@ -2148,7 +2336,13 @@ const CHANNELS = [
     "joined": "2025. 7. 27.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@바이블Melody",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM",
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '성경 본문을 노래로 담는 말씀찬양 … 예배와 묵상 가운데' · 제목 '베스트 CCM … 말씀찬양', '시온의 영광이 빛나는 아침 #찬송가'"
   },
   {
     "id": "golbang",
@@ -2188,7 +2382,12 @@ const CHANNELS = [
     "joined": "2026. 3. 5.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@골방찬양-r8h",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '찬송가 채널. 찬송가 연속듣기' · 채널 소개글 '무릎 꿇고 기도하며 들을 수 있는 묵직한 울림'"
   },
   {
     "id": "sonael",
@@ -2232,7 +2431,12 @@ const CHANNELS = [
     "joined": "2025. 2. 8.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@sonaelworship",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '창작 CCM 채널' · 채널 소개글 해시태그 '#CCM #워십 #기도음악 #묵상음악'"
   },
   {
     "id": "onmaum",
@@ -2276,7 +2480,11 @@ const CHANNELS = [
     "joined": "2026. 8. 27.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@OnmaumCCM",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM"
+    ],
+    "genreBasis": "소개 '기타찬양·CCM 채널' · 제목 '7080 겨울 감성 은혜찬양 … CCM Playlist'"
   },
   {
     "id": "saengmyeongtime",
@@ -2320,7 +2528,12 @@ const CHANNELS = [
     "joined": "2025. 8. 31.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@생명타임",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '워십·말씀찬양 채널' · 제목 '찬양·기도·묵상·집중 | Bible Worship', 'Calm Scripture Worship'"
   },
   {
     "id": "ai_tina",
@@ -2364,7 +2577,12 @@ const CHANNELS = [
     "joined": "2023. 9. 4.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@AI_TINA",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "CCM"
+    ],
+    "genreBasis": "소개 'CCM·찬양을 AI 커버로 만드는 채널' · 제목 '성탄 찬송가 메들리', '아이유 - 나는 주를 섬기는 것에 후회가 없습니다 (피아워십)'"
   },
   {
     "id": "dasinaeil",
@@ -2408,7 +2626,11 @@ const CHANNELS = [
     "joined": "2026. 8. 2.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@다시내일-v2e",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM"
+    ],
+    "genreBasis": "소개 '남성 4중창·여성 4중창·합창 찬양' · 제목 '감사와 기쁨의 찬양 … 남성 4중창'"
   },
   {
     "id": "ai_christian_music",
@@ -2448,7 +2670,12 @@ const CHANNELS = [
     "joined": "2025. 9. 10.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@AI크리스천뮤직",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 'CCM 채널' · 제목 '새벽에 듣는 조용한 기도찬양', '기도·묵상 찬양모음'"
   },
   {
     "id": "holynote",
@@ -2489,7 +2716,12 @@ const CHANNELS = [
     "joined": "2021. 2. 1.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@HOLYNOTE_333",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '찬송가 10~30곡 연속듣기' · 제목 '기도의 찬송가10곡', '#아침찬송'"
   },
   {
     "id": "calmhymnflow",
@@ -2530,7 +2762,12 @@ const CHANNELS = [
     "joined": "2026. 11. 20.",
     "country": "대한민국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@CalmHymnFlow",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '새찬송가를 잔잔하게 들려주는 찬송가 연속듣기 채널' · 제목 '기도하는 이 시간', '잠들기 전 · 기도할 때'"
   },
   {
     "id": "elevation",
@@ -2566,7 +2803,12 @@ const CHANNELS = [
     "joined": "2009. 3. 3.",
     "country": "미국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@elevationworship",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "워십·예배실황",
+      "CCM"
+    ],
+    "genreBasis": "소개 '예배 사역팀 … 라이브 워십과 찬양' · 제목 'Elevation Nights' 등 라이브 워십"
   },
   {
     "id": "hillsongworship",
@@ -2606,7 +2848,12 @@ const CHANNELS = [
     "joined": "2008. 4. 25.",
     "country": "오스트레일리아",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@hillsongworship",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "워십·예배실황",
+      "CCM"
+    ],
+    "genreBasis": "소개 '예배 사역팀 … 30년 넘게 찬양을 쓰고 녹음' · 제목 'Praise The Lord Hallelujah Amen!'"
   },
   {
     "id": "bethelmusic",
@@ -2646,7 +2893,12 @@ const CHANNELS = [
     "joined": "2010. 8. 8.",
     "country": "미국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@BethelMusic",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "워십·예배실황",
+      "CCM"
+    ],
+    "genreBasis": "소개 '예배 사역팀 … 라이브 워십' · 제목 'Holy Forever – Jenn Johnson' 등 라이브 워십"
   },
   {
     "id": "rosemarysiemens",
@@ -2682,7 +2934,13 @@ const CHANNELS = [
     "joined": "2007. 4. 10.",
     "country": "캐나다",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@RosemarySiemens",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "연주·피아노",
+      "기도·묵상"
+    ],
+    "genreBasis": "소개 '바이올린·목소리·피아노로 옛 찬송가를 연주 … Bring Back The Hymns' · 설명 'quiet moments in prayer', 'quiet time'"
   },
   {
     "id": "evermorehymns",
@@ -2722,7 +2980,12 @@ const CHANNELS = [
     "joined": "2026. 9. 26.",
     "country": "인도",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@evermorehymns",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "연주·피아노"
+    ],
+    "genreBasis": "소개 '부부와 아들이 직접 노래하고 기타·피아노로 연주해 녹음한 뒤 AI 도구로 다듬어 완성하는 찬송가 채널'"
   },
   {
     "id": "christianviking",
@@ -2758,7 +3021,11 @@ const CHANNELS = [
     "joined": "2026. 3. 26.",
     "country": "미국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@ChristianVikingMusic",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "CCM"
+    ],
+    "genreBasis": "소개 '기독교 신앙을 주제로 한 워십·찬양 채널' · 제목 'PSALM 27 sung by Christian Vikings'"
   },
   {
     "id": "ai_worship",
@@ -2798,7 +3065,12 @@ const CHANNELS = [
     "joined": "2025. 10. 27.",
     "country": "",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@aiworship-1",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "CCM"
+    ],
+    "genreBasis": "소개 '찬송가와 워십을 헤비메탈로 재해석' · 제목 '10,000 Reasons (Bless The Lord)', 'Hark! The Herald Angels Sing'"
   },
   {
     "id": "worship_ai",
@@ -2838,7 +3110,13 @@ const CHANNELS = [
     "joined": "2026. 1. 1.",
     "country": "에스토니아",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@WorshipA.I",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "CCM",
+      "연주·피아노"
+    ],
+    "genreBasis": "소개 '워십 찬양을 AI로 … 새로운 스타일로 편곡' · 제목 'Great Is Thy Faithfulness Hymn', 'Hymns Instrumental vol2'"
   },
   {
     "id": "specialselection",
@@ -2879,7 +3157,13 @@ const CHANNELS = [
     "joined": "2025. 10. 21.",
     "country": "미국",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@Specialselectionofhymns",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가",
+      "CCM",
+      "연주·피아노"
+    ],
+    "genreBasis": "소개 '찬송가·복음송·기악 워십을 모아 올리는 … 컴필레이션' · 제목 'Best Worship Songs 2026'"
   },
   {
     "id": "timelesshymns",
@@ -2916,7 +3200,11 @@ const CHANNELS = [
     "joined": "2025. 11. 7.",
     "country": "",
     "canonicalUrl": "https://www.youtube.com/www.youtube.com/@TimelessHymns001",
-    "refNote": null
+    "refNote": null,
+    "genres": [
+      "찬송가"
+    ],
+    "genreBasis": "소개 '옛 찬송가를 새로 녹음해 올리는 채널' · 제목 'Shall We Gather at the River | Hymn with Lyrics', 'Joyful, Joyful, We Adore Thee'"
   }
 ];
 
@@ -3067,6 +3355,12 @@ const AI_LEVELS = {
 };
 const AI_TIER_ORDER = ["hybrid", "ai_full", "unverified"];
 const levelOf = (c) => (c && c.ai_level) || ((c && c.prod === "ai") ? "ai_full" : "human");
+/* ===== 5단계: 찬양 장르 태그 (실제 소개란·영상 제목·설명란 근거) ===== */
+const WORSHIP_GENRES = {
+  "실제 찬양": ["찬송가", "CCM", "워십·예배실황", "연주·피아노", "기도·묵상"],
+  "AI 찬양": ["찬송가", "CCM", "연주·피아노", "기도·묵상"]
+};
+const genreListOf = (c) => (c && Array.isArray(c.genres)) ? c.genres : [];
 const CAT_COLOR = {
   "설교": "#1b4f8c",
   "실제 찬양": "#0d6a63",
@@ -3192,7 +3486,7 @@ const TRACKS = [
     channels: ["desiringgod", "gospelinlife", "ligonier", "700club", "cbsrenew", "cgn"],
     keywords: ["부부", "가정", "자녀", "양육", "직장", "일터", "위로", "회복", "치유", "상처", "결혼", "부모", "아이", "kids", "marriage", "family", "parenting", "healing", "comfort", "관계", "쉼", "teens", "devices", "smartphones", "missionary at work", "work to give", "prayer"] }
 ];
-const state = { region: "all", tab: "설교", chip: "전체", q: "", fav: false, track: "all", aiTier: "all", sermon: { open: false, kind: null, key: null } };
+const state = { region: "all", tab: "설교", chip: "전체", genre: "전체", q: "", fav: false, track: "all", aiTier: "all", sermon: { open: false, kind: null, key: null } };
 const FAV_KEY = "bmf_favs";
 let VIDEO_DATA = null;   // videos.json (또는 대체 스냅샷)
 let VIDEO_SRC = "";      // "live" | "fallback" | ""
@@ -3297,21 +3591,138 @@ function applyTheme(theme) {
 function applyBig(on) {
   document.documentElement.classList.toggle("big", on);
   $("#bigBtn").setAttribute("aria-pressed", on ? "true" : "false");
+  relayoutChips();
 }
 
-/* ===== 칩 ===== */
-function renderChips() {
-  const isAI = state.tab === "AI 찬양";
-  const isApps = state.tab === "추천 앱";
-  const isStudy = state.tab === "성경 공부";
-  chipsEl.hidden = isAI || isApps || isStudy || state.fav;
-  if (chipsEl.hidden) return;
+/* ===== 칩 (교단·분류 / 찬양 장르) · `전체` 바로 옆 🔎 링크 점검 알약 ===== */
+const CHIP_LINK_HTML = `<button type="button" id="openLinkBtn" class="chip chip-link" aria-haspopup="dialog" aria-controls="linkModal">🔎 링크 점검</button>`;
+const CHIP_LINK_HINT = `<span class="chip-hint">받은 링크가 의심되면</span>`;
+const CHIP_LINK_HINTED = CHIP_LINK_HINT + CHIP_LINK_HTML;
+function chipBtnHTML(kind, key, n, pressed) {
+  const cnt = (typeof n === "number") ? `<span class="cn">(${n})</span>` : "";
+  const label = esc(key);
+  if (kind === "genre") {
+    return `<button type="button" class="chip genre-chip" data-genre="${label}" aria-pressed="${pressed ? "true" : "false"}">${label}${cnt}</button>`;
+  }
+  return `<button type="button" class="chip" data-chip="${label}" aria-pressed="${pressed ? "true" : "false"}">${label}${cnt}</button>`;
+}
+function worshipPool() {
+  return CHANNELS.filter((c) => c.cat === "실제 찬양" && levelOf(c) === "human" && (state.region === "all" || c.region === state.region));
+}
+function aiPool() {
+  return CHANNELS.filter((c) => c.cat === "AI 찬양" && (state.region === "all" || c.region === state.region) && (state.aiTier === "all" || levelOf(c) === state.aiTier));
+}
+function genrePool() {
+  if (state.tab === "실제 찬양") return worshipPool();
+  if (state.tab === "AI 찬양") return aiPool();
+  return [];
+}
+function availableGenres(tab, pool) {
+  return (WORSHIP_GENRES[tab] || []).filter((g) => pool.some((c) => genreListOf(c).includes(g)));
+}
+function ensureGenre() {
+  if (state.genre === "전체") return;
+  if (state.tab !== "실제 찬양" && state.tab !== "AI 찬양") { state.genre = "전체"; return; }
+  if (!availableGenres(state.tab, genrePool()).includes(state.genre)) state.genre = "전체";
+}
+function genreChipItems(tab) {
+  const pool = genrePool();
+  const gs = availableGenres(tab, pool);
+  if (state.genre !== "전체" && !gs.includes(state.genre)) state.genre = "전체";
+  const items = [chipBtnHTML("genre", "전체", pool.length, state.genre === "전체"), CHIP_LINK_HTML];
+  gs.forEach((g) => items.push(chipBtnHTML("genre", g, pool.filter((c) => genreListOf(c).includes(g)).length, state.genre === g)));
+  return items;
+}
+function chipItems() {
+  const tab = state.tab;
+  if (state.fav) return [CHIP_LINK_HINTED];
+  if (tab === "AI 찬양") return isSearching() ? [CHIP_LINK_HINTED] : [];
+  if (tab === "성경 공부" || tab === "추천 앱") return [CHIP_LINK_HINTED];
+  if (tab === "실제 찬양") return genreChipItems(tab);
   const list = CHIPS[state.region];
   if (!list.includes(state.chip)) state.chip = "전체";
-  chipsEl.innerHTML = list.map((c) =>
-    `<button type="button" class="chip" data-chip="${esc(c)}" aria-pressed="${c === state.chip ? "true" : "false"}">${esc(c)}</button>`
-  ).join("");
+  const items = [chipBtnHTML("chip", "전체", undefined, state.chip === "전체"), CHIP_LINK_HTML];
+  list.slice(1).forEach((c) => items.push(chipBtnHTML("chip", c, undefined, state.chip === c)));
+  return items;
 }
+/* 칩을 균형 잡힌 줄로 나눔: 최소 줄 수 안에서 빈 공간을 균등하게 배분, 한 줄에 1개만 남는 외톨이 줄 금지 */
+function balanceChipRows(el) {
+  const btns = Array.from(el.children);
+  const n = btns.length;
+  el.classList.remove("rows");
+  if (!n) return;
+  const W = el.clientWidth;
+  if (!W) return;
+  const cs = getComputedStyle(el);
+  const gap = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
+  const ws = btns.map((b) => b.getBoundingClientRect().width);
+  const INF = 1e9;
+  const minRows = new Array(n + 1).fill(INF);
+  minRows[0] = 0;
+  const spanW = (a, b) => { let w = 0; for (let k = a; k < b; k++) w += ws[k]; return w + gap * Math.max(0, b - a - 1); };
+  for (let j = 1; j <= n; j++) {
+    for (let i = j - 1; i >= 0; i--) {
+      if (spanW(i, j) > W + 0.5) break;
+      if (j - i === 1 && n > 1) continue;
+      minRows[j] = Math.min(minRows[j], minRows[i] + 1);
+    }
+  }
+  const K = minRows[n];
+  if (!isFinite(K) || K >= INF) return; // 측정 실패 시 기본 줄바꿈 유지
+  const dp = Array.from({ length: K + 1 }, () => new Array(n + 1).fill(Infinity));
+  const from = Array.from({ length: K + 1 }, () => new Array(n + 1).fill(-1));
+  dp[0][0] = 0;
+  for (let r = 1; r <= K; r++) {
+    for (let j = 1; j <= n; j++) {
+      for (let i = j - 1; i >= 0; i--) {
+        if (dp[r - 1][i] === Infinity) continue;
+        const w = spanW(i, j);
+        if (w > W + 0.5) break;
+        if (j - i === 1 && n > 1) continue;
+        const slack = Math.max(0, W - w);
+        const cost = dp[r - 1][i] + slack * slack;
+        if (cost < dp[r][j]) { dp[r][j] = cost; from[r][j] = i; }
+      }
+    }
+  }
+  if (dp[K][n] === Infinity) return;
+  const rows = [];
+  let j = n;
+  for (let r = K; r >= 1; r--) { const i = from[r][j]; rows.unshift([i, j]); j = i; }
+  const frag = document.createDocumentFragment();
+  rows.forEach(([a, b]) => {
+    const row = document.createElement("div");
+    row.className = "chip-row";
+    for (let k = a; k < b; k++) row.appendChild(btns[k]);
+    frag.appendChild(row);
+  });
+  el.innerHTML = "";
+  el.appendChild(frag);
+  el.classList.add("rows");
+}
+function renderChips() {
+  const items = chipItems();
+  if (!items.length) { chipsEl.innerHTML = ""; chipsEl.classList.remove("rows"); chipsEl.hidden = true; return; }
+  chipsEl.hidden = false;
+  chipsEl.innerHTML = items.join("");
+  balanceChipRows(chipsEl);
+}
+function mountGenreBar() {
+  const el = document.getElementById("genreChips");
+  if (!el) return;
+  el.className = "chips";
+  el.innerHTML = genreChipItems("AI 찬양").join("");
+  balanceChipRows(el);
+}
+function relayoutChips() {
+  renderChips();
+  if (document.getElementById("genreChips")) mountGenreBar();
+}
+let chipResizeRaf = null;
+window.addEventListener("resize", () => {
+  if (chipResizeRaf) cancelAnimationFrame(chipResizeRaf);
+  chipResizeRaf = requestAnimationFrame(relayoutChips);
+});
 
 /* ===== 필터 ===== */
 const isSearching = () => norm(state.q).length > 0;
@@ -3327,9 +3738,11 @@ function filterChannels() {
     if (state.tab === "AI 찬양") {
       if (c.cat !== "AI 찬양") return false;
       if (state.aiTier !== "all" && levelOf(c) !== state.aiTier) return false;
+      if (state.genre !== "전체" && !genreListOf(c).includes(state.genre)) return false;
     } else {
       if (c.cat !== state.tab) return false;
       if (state.tab === "실제 찬양" && levelOf(c) !== "human") return false;
+      if (state.tab === "실제 찬양" && state.genre !== "전체" && !genreListOf(c).includes(state.genre)) return false;
       if (state.tab !== "성경 공부" && state.chip !== "전체" && c.chip !== state.chip) return false;
     }
     return true;
@@ -3382,7 +3795,13 @@ function aiTierPanelHTML() {
 }
 function humanNoticeHTML() {
   const n = CHANNELS.filter((c) => c.cat === "실제 찬양" && (state.region === "all" || c.region === state.region)) .length;
-  return `<div class="card full tabnote" id="worshipNotice"><span class="tn-ico" aria-hidden="true">🎵</span><span><b>라이브·실명·소속·직접 연주 확인 완료</b> — 실제 찬양 탭에는 🧑 실제 제작(human) 채널 ${n}곳만 모았습니다. 채널 소개·영상 설명란에서 직접 연주·실명·라이브를 확인한 곳이며, AI 보조·전체 AI·미표기 채널은 <b>AI 찬양 탭</b>에 따로 모아 두었습니다.</span></div>`;
+  return `<div class="card full tabnote" id="worshipNotice"><span class="tn-ico" aria-hidden="true">🎵</span><span><b>라이브·실명·소속·직접 연주 확인 완료</b> — 실제 찬양 탭에는 🧑 실제 제작(human) 채널 ${n}곳만 모았습니다. 채널 소개·영상 설명란에서 직접 연주·실명·라이브를 확인한 곳이며, AI 보조·전체 AI·미표기 채널은 <b>AI 찬양 탭</b>에 따로 모아 두었습니다. 위의 <b>장르 칩</b>(찬송가·CCM·워십·예배실황·연주·피아노·기도·묵상)으로 골라 보실 수 있습니다.</span></div>`;
+}
+function genreBarHTML() {
+  return `<section class="card full chipcard" id="genreBar" aria-label="AI 찬양 장르 필터">
+    <div class="chipcard-head"><b>🎵 장르로 골라 보기</b><span class="chipcard-sub">위 4단계 선택과 함께 좁혀집니다 · 칩 옆 (N)은 지금 고른 단계·지역의 채널 수</span></div>
+    <div id="genreChips" class="chips" role="group" aria-label="AI 찬양 장르 필터"></div>
+  </section>`;
 }
 
 /* ===== 카드 HTML ===== */
@@ -3394,6 +3813,7 @@ function cardHTML(c) {
     ? `<span class="badge org">🔎 공개 채널 확인</span>`
     : `<span class="badge ok">✅ 소속 확인됨</span>`;
   const subBadge = c.sub ? `<span class="badge sub">${esc(c.sub)}</span>` : "";
+  const genreBadges = genreListOf(c).map((g) => `<span class="badge genre">🎵 ${esc(g)}</span>`).join("");
   const proofId = "proof-" + c.id;
   const isFav = FAV.has(c.id);
   const vids = videosOf(c.id);
@@ -3404,6 +3824,7 @@ function cardHTML(c) {
   const statsLine = [c.subsText, c.joined ? ("가입 " + c.joined) : "", c.videoCountText, c.country].filter(Boolean).join(" · ");
   const statsRow = statsLine ? `<div><dt>채널 통계 (확인일 기준)</dt><dd>${esc(statsLine)}</dd></div>` : "";
   const quoteRow = (c.aiQuote || []).length ? `<div><dt>원문 인용 — ${esc(lvInfo.short)} 근거</dt><dd>${quoteHTML(c)}</dd></div>` : "";
+  const genreRow = genreListOf(c).length ? `<div><dt>장르 태그 (채널 소개·영상 제목·설명란 근거)</dt><dd>${genreListOf(c).map((g) => `<span class="badge genre">🎵 ${esc(g)}</span>`).join(" ")}<br><span style="font-size:.8rem;color:var(--muted)">근거: ${esc(c.genreBasis || "")}</span></dd></div>` : "";
   const sigRow = `<div><dt>참고 신호 (객관적 사실)</dt><dd>${signalsHTML(c)}</dd></div>`;
   const autoRow = `<div><dt>자동 감지 신호 (최근 수집 영상 제목·설명란 키워드)</dt><dd><p class="auto-hint">하루 3번 RSS로 모은 최신 영상에서 자동으로 찾은 <b>참고 신호</b>입니다. 단계를 단정하지 않습니다.</p>${autoSignalsHTML(c)}</dd></div>`;
   return `<article class="card" data-id="${esc(c.id)}" data-cat="${esc(c.cat)}" data-region="${esc(c.region)}" data-ai-level="${esc(lv)}">
@@ -3420,6 +3841,7 @@ function cardHTML(c) {
       ${tierBadge}
       <span class="badge org">${esc(c.orgBadge)}</span>
       ${subBadge}
+      ${genreBadges}
     </div>
     <p class="desc">${esc(c.desc)}</p>
     <div class="actions">
@@ -3433,6 +3855,7 @@ function cardHTML(c) {
         <div><dt>소속·제작 주체</dt><dd>${esc(c.org)}</dd></div>
         <div><dt>확인 근거</dt><dd>${esc(c.orgNote)}</dd></div>
         <div><dt>AI 여부 판별 근거 (${esc(lvInfo.label)})</dt><dd>${esc(c.aiNote)}</dd></div>
+        ${genreRow}
         ${quoteRow}
         ${sigRow}
         ${autoRow}
@@ -3826,11 +4249,13 @@ function render() {
     if (state.sermon.kind) html.push(sermonResultsHTML());
   }
   if (isAI && !searching) html.push(aiTierPanelHTML());
+  if (isAI && !searching) html.push(genreBarHTML());
   if (isAI && !searching) html.push(principleHTML());
   if (state.tab === "실제 찬양" && !searching) html.push(humanNoticeHTML());
   shownRows.forEach((c) => html.push(cardHTML(c)));
   if (shownRows.length === 0) html.push(emptyHTML());
   listEl.innerHTML = html.join("");
+  if (isAI && !searching) mountGenreBar();
 
   // 상태 줄
   const parts = [];
@@ -3849,10 +4274,15 @@ function render() {
       if (track.id !== "all") parts.push("제목 일치 영상 " + trackVideoMatches(track).length + "개");
     } else if (isSermon) {
       if (state.sermon.kind) parts.push((state.sermon.kind === "book" ? "본문: " : state.sermon.kind === "season" ? "절기: " : "주제: ") + sermonPickLabel() + " (" + sermonMatches().length + "편)");
+    } else if (state.tab === "실제 찬양") {
+      if (state.genre !== "전체") parts.push("장르: " + state.genre);
     } else if (!isAI && state.chip !== "전체") {
       parts.push("분류: " + state.chip);
     }
-    if (isAI) parts.push("4단계: " + (state.aiTier === "all" ? "전체" : AI_LEVELS[state.aiTier].short));
+    if (isAI) {
+      parts.push("4단계: " + (state.aiTier === "all" ? "전체" : AI_LEVELS[state.aiTier].short));
+      if (state.genre !== "전체") parts.push("장르: " + state.genre);
+    }
   }
   statusEl.innerHTML = parts.join(" · ");
 }
@@ -3864,6 +4294,7 @@ $$(".region button").forEach((b) => {
     state.fav = false;
     state.region = b.dataset.region;
     state.chip = "전체";
+    ensureGenre();
     $$(".region button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
     render();
   });
@@ -3884,6 +4315,7 @@ tabsEl.addEventListener("click", (e) => {
   state.tab = t.dataset.tab;
   state.track = "all";
   state.aiTier = "all";
+  state.genre = "전체";
   state.sermon = { open: false, kind: null, key: null };
   if ((state.tab === "AI 찬양" || state.tab === "성경 공부") || !CHIPS[state.region].includes(state.chip)) state.chip = "전체";
   render();
@@ -3905,15 +4337,24 @@ tabsEl.addEventListener("keydown", (e) => {
     state.tab = tabs[j].dataset.tab;
     state.track = "all";
     state.aiTier = "all";
+    state.genre = "전체";
     state.sermon = { open: false, kind: null, key: null };
     if (state.tab === "AI 찬양" || state.tab === "성경 공부") state.chip = "전체";
     render();
   }
 });
 
-/* ===== 이벤트: 칩 ===== */
+/* ===== 이벤트: 칩 (교단·분류 / 장르) · 🔎 링크 점검 알약 ===== */
 chipsEl.addEventListener("click", (e) => {
-  const b = e.target.closest(".chip");
+  if (e.target.closest("#openLinkBtn")) { openModal(linkModal); return; }
+  const g = e.target.closest(".chip[data-genre]");
+  if (g) {
+    clearSearch();
+    state.genre = g.dataset.genre;
+    render();
+    return;
+  }
+  const b = e.target.closest(".chip[data-chip]");
   if (!b) return;
   clearSearch();
   state.chip = b.dataset.chip;
@@ -3927,6 +4368,14 @@ qEl.addEventListener("input", () => {
 });
 /* ===== 이벤트: 목록 안 토글·제보·리셋 ===== */
 listEl.addEventListener("click", (e) => {
+  if (e.target.closest("#openLinkBtn")) { openModal(linkModal); return; }
+  const gchip = e.target.closest(".chip[data-genre]");
+  if (gchip) {
+    clearSearch();
+    state.genre = gchip.dataset.genre;
+    render();
+    return;
+  }
   const tbtn = e.target.closest(".tier-btn");
   if (tbtn) {
     state.aiTier = tbtn.dataset.tier;
@@ -4004,7 +4453,7 @@ listEl.addEventListener("click", (e) => {
     return;
   }
   if (e.target.closest("#resetFilters")) {
-    state.q = ""; qEl.value = ""; state.region = "all"; state.chip = "전체"; state.fav = false;
+    state.q = ""; qEl.value = ""; state.region = "all"; state.chip = "전체"; state.genre = "전체"; state.aiTier = "all"; state.fav = false;
     $$(".region button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.region === "all" ? "true" : "false"));
     render();
   }
@@ -4103,7 +4552,7 @@ function runLinkCheck() {
     return;
   }
   if (n.type === "video") {
-    showLinkResult("warn", `<span class="res-title">영상 링크입니다</span>4단계 샘플은 영상의 채널 정보를 실시간으로 불러오지 않습니다. <b>채널 링크(@핸들 또는 /channel/…)</b>를 붙여 넣으면 등록 채널인지 바로 대조해 드립니다. 아래 자가 점검표도 함께 확인해 보세요.`);
+    showLinkResult("warn", `<span class="res-title">영상 링크입니다</span>5단계 샘플은 영상의 채널 정보를 실시간으로 불러오지 않습니다. <b>채널 링크(@핸들 또는 /channel/…)</b>를 붙여 넣으면 등록 채널인지 바로 대조해 드립니다. 아래 자가 점검표도 함께 확인해 보세요.`);
     return;
   }
   if (n.type === "legacy") {
@@ -4122,12 +4571,12 @@ function runLinkCheck() {
       showLinkResult("warn", `<span class="res-title">채널명이 여러 곳과 겹칩니다</span>찾으시는 채널: ${hits.map((c) => `<b>${esc(c.name)}</b> (@${esc(c.handle)})`).join(", ")}. 채널 링크나 @핸들을 붙여 넣으면 정확히 대조해 드립니다.`);
       return;
     }
-    showLinkResult("warn", `<span class="res-title">등록 목록에서 찾지 못했습니다</span>이 이름은 4단계 샘플의 등록 목록(채널 70곳)에 없습니다. <b>4단계 샘플은 실시간 서버 AI 판별을 아직 연결하지 않았습니다.</b> 미등록이라고 해서 문제가 있는 채널이라는 뜻은 아닙니다. 아래 자가 점검표로 직접 확인해 보세요.`);
+    showLinkResult("warn", `<span class="res-title">등록 목록에서 찾지 못했습니다</span>이 이름은 5단계 샘플의 등록 목록(채널 70곳)에 없습니다. <b>5단계 샘플은 실시간 서버 AI 판별을 아직 연결하지 않았습니다.</b> 미등록이라고 해서 문제가 있는 채널이라는 뜻은 아닙니다. 아래 자가 점검표로 직접 확인해 보세요.`);
     return;
   }
   const c = findChannel(n);
   if (c) { return matchResult(c); }
-  showLinkResult("warn", `<span class="res-title">등록되지 않은 채널입니다</span>이 링크는 4단계 샘플의 등록 목록(채널 70곳)에 없습니다. <b>4단계 샘플은 실시간 서버 AI 판별을 아직 연결하지 않았습니다.</b> 등록되지 않았다고 해서 문제가 있는 채널이라는 뜻은 아닙니다 — 아래 자가 점검표로 직접 확인해 보세요.`);
+  showLinkResult("warn", `<span class="res-title">등록되지 않은 채널입니다</span>이 링크는 5단계 샘플의 등록 목록(채널 70곳)에 없습니다. <b>5단계 샘플은 실시간 서버 AI 판별을 아직 연결하지 않았습니다.</b> 등록되지 않았다고 해서 문제가 있는 채널이라는 뜻은 아닙니다 — 아래 자가 점검표로 직접 확인해 보세요.`);
 }
 
 function matchResult(c) {
@@ -4136,9 +4585,6 @@ function matchResult(c) {
   showLinkResult("ok", `<span class="res-title">✅ 등록된 공식 채널입니다</span><b>${esc(c.name)}</b> (@${esc(c.handle)})<br>${esc(c.org)}<br>분류: ${esc(c.cat)} · ${esc(c.orgBadge)} · ${esc(lvInfo.label)}<br><a href="${esc(channelUrl(c))}" target="_blank" rel="noopener noreferrer">유튜브에서 열기 ↗</a><br><span style="font-size:.82rem">※ AI 분류는 채널이 밝힌 원문 기준이며, 자세한 내용은 카드의 <b>제작 근거 보기</b>에서 확인하실 수 있습니다. 영상 하나하나의 내용은 직접 확인하시고, 최종 판단은 목회자와 상의하세요.</span>`);
 }
 
-$("#openLinkBtn").addEventListener("click", () => {
-  openModal(linkModal);
-});
 $("#criteriaBtn").addEventListener("click", () => {
   openModal($("#criteriaModal"));
 });
