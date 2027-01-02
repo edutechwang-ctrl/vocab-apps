@@ -4,7 +4,7 @@
 바른말씀 필터 — 최신 영상 수집 스크립트 (YouTube 공개 RSS, API 키 없음)
 
 - Python 표준 라이브러리만 사용 (urllib, xml.etree.ElementTree, json)
-- 등록된 130개 채널의 https://www.youtube.com/feeds/videos.xml?channel_id=<UC...> 를
+- 등록된 150개 채널의 https://www.youtube.com/feeds/videos.xml?channel_id=<UC...> 를
   순차 조회해 채널당 최대 15개 최신 영상을 videos.json 에 저장합니다.
 - RSS(feeds) 가 일시적으로 503 등으로 실패하면 그 채널만 유튜브 채널 '동영상' 페이지 HTML을
   대체로 읽어 최신 영상을 채웁니다(source: html-fallback, 상대시간 기반 근사 날짜 표시).
@@ -31,7 +31,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
-# index.html 의 CHANNELS 와 같은 130개 채널 (id, 이름, YouTube 채널 ID)
+# index.html 의 CHANNELS 와 같은 150개 채널 (id, 이름, YouTube 채널 ID)
 CHANNELS = [
     ("onnuri", "온누리교회", "UC-JbwIkZI1f3Bings3VO3Sg"),
     ("sarang", "사랑의교회", "UCceXHeKTEwpcA7MmDvScXNQ"),
@@ -106,6 +106,26 @@ CHANNELS = [
     ("worship_ai", "Worship A.I.", "UCi5fj9aPk2VcEZXuP6UHO5A"),
     ("specialselection", "Special selection of hymns", "UChscOjjRfPVcmeMhBQQZVYw"),
     ("timelesshymns", "Timeless Hymns", "UC7q1gqhC89CEr69B44ihImg"),
+    ("eunhyegilmok", "은혜길목", "UCkG3dMNPigwCGVpz6ejrmkg"),
+    ("saebyeokccm", "새벽찬양 ccm", "UCi3qVjDpJZyQfBdwbx1l0nw"),
+    ("praisehaven", "Praise Haven", "UCvUxz44l4_Nbgelw9I0XuBA"),
+    ("ailice", "AILice Music", "UCj5sIUGKMlWxbzORwLuzCBg"),
+    ("vialucis", "Via Lucis CCM", "UCMkN1AGlXIMHxZKWVJgZqww"),
+    ("aichansong", "AI 찬송", "UCke2tBiZKouAYJQk1OONyaA"),
+    ("aiguyak", "AI 구약찬양", "UCi3FAT-k888BqoOci1sTq7w"),
+    ("ellisu", "Ellisu", "UCwgKft1PCm1B_IugrY_rXsg"),
+    ("omakase", "워십 오마카세 Worship OMAKASE", "UCsJ9fbyoI86fiDe2DcnNS2g"),
+    ("prayerstation", "기도와 찬양 Prayer Station", "UCgRd-bNer1aCv4ENWetEBIw"),
+    ("eunhaechansong", "은혜 찬송", "UC5WE2gdJfYbKVLy24p7CC7Q"),
+    ("goodhymnbox", "평화롭고 착한 AI 성가 박스", "UC5NpM_CuQFZSmQZqgxOMBog"),
+    ("hymnstoday", "매일찬송", "UCrtouIlwflucAMGJTRJUaIg"),
+    ("girin", "찬양하는 기린", "UCLNb7Hca71YHFevFht2RD4g"),
+    ("anoden", "ANODEN | FROM ABOVE", "UCWJRuPhp3VJ2sftcr0r-X9A"),
+    ("gospelmixai", "Gospel Mix Music Ai", "UC737Hk4OmzjPuVgmAlw5r1g"),
+    ("naara", "Canta con AI Naara", "UC3iwxXzYEbjJE-BgXJj3y8A"),
+    ("aiworshipmetal", "AI Worship Metal", "UCTeYgKa2I85mmkmvn_kBPkA"),
+    ("christianaimusic", "Christian AI Music", "UCPyJ-QVNTEWCYeU_PnkAfmQ"),
+    ("aiworshipmusic_de", "AI Worship Music", "UCLOdvToS1wYEvZqnkq0Jaxg"),
     # --- 6단계: 설교 60곳 추가 (2027-01-02 YouTube 채널 정보 페이지 직접 확인) ---
     ("myeongseong", "명성교회", "UCnCvSPesoxJJgVtWxHuVEPQ"),
     ("somang", "소망교회", "UCIItIEnZPjKo0eqvq9qIJAg"),
